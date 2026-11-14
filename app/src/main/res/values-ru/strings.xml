@@ -466,4 +466,6 @@
     <string name="scan_option_pkpass">Из .pkpass</string>
     <string name="new_card_scan_camera">Сканировать камерой</string>
     <string name="new_card_from_file">Из картинки или PDF</string>
+    <string name="tab_favorites">Избранное</string>
+    <string name="tab_archive">Архив</string>
 </resources>

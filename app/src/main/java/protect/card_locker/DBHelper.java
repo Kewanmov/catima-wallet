@@ -896,7 +896,14 @@ public class DBHelper extends SQLiteOpenHelper {
      * @return Cursor
      */
     public static Cursor getLoyaltyCardCursor(SQLiteDatabase database, String filter, Group group, LoyaltyCardOrder order, LoyaltyCardOrderDirection direction, LoyaltyCardArchiveFilter archiveFilter) {
+        return getLoyaltyCardCursor(database, filter, group, order, direction, archiveFilter, false);
+    }
+
+    public static Cursor getLoyaltyCardCursor(SQLiteDatabase database, String filter, Group group, LoyaltyCardOrder order, LoyaltyCardOrderDirection direction, LoyaltyCardArchiveFilter archiveFilter, boolean starredOnly) {
         StringBuilder groupFilter = new StringBuilder();
+        if (starredOnly) {
+            groupFilter.append("AND " + LoyaltyCardDbIds.TABLE + "." + LoyaltyCardDbIds.STAR_STATUS + " = 1 ");
+        }
         String limitString = "";
 
         if (group != null) {
@@ -946,6 +953,14 @@ public class DBHelper extends SQLiteOpenHelper {
      */
     public static int getLoyaltyCardCount(SQLiteDatabase database) {
         return (int) DatabaseUtils.queryNumEntries(database, LoyaltyCardDbIds.TABLE);
+    }
+
+    public static boolean hasStarredCards(SQLiteDatabase database) {
+        return DatabaseUtils.queryNumEntries(database, LoyaltyCardDbIds.TABLE, LoyaltyCardDbIds.STAR_STATUS + " = 1 AND " + LoyaltyCardDbIds.ARCHIVE_STATUS + " = 0") > 0;
+    }
+
+    public static boolean hasArchivedCards(SQLiteDatabase database) {
+        return DatabaseUtils.queryNumEntries(database, LoyaltyCardDbIds.TABLE, LoyaltyCardDbIds.ARCHIVE_STATUS + " != 0") > 0;
     }
 
     /**

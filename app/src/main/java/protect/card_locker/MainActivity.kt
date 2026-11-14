@@ -395,11 +395,8 @@ class MainActivity : CatimaAppCompatActivity(), CardAdapterListener {
                 Intent(applicationContext, LoyaltyCardEditActivity::class.java).apply {
                     putExtras(Bundle().apply {
                         putBoolean(LoyaltyCardEditActivity.BUNDLE_NEW_CARD, true)
-                        if (selectedTab != 0) {
-                            putString(
-                                LoyaltyCardEditActivity.BUNDLE_ADDGROUP,
-                                groupsTabLayout.getTabAt(selectedTab)!!.text.toString()
-                            )
+                        (groupsTabLayout.getTabAt(selectedTab)?.tag as? Group)?.let {
+                            putString(LoyaltyCardEditActivity.BUNDLE_ADDGROUP, it._id)
                         }
                     })
                 }
@@ -481,9 +478,11 @@ class MainActivity : CatimaAppCompatActivity(), CardAdapterListener {
     }
 
     private fun updateLoyaltyCardList(updateCount: Boolean) {
-        var group: Group? = null
-        if (mGroup != null) {
-            group = mGroup as Group
+        val group = mGroup as? Group
+        val archiveFilter = when {
+            mGroup === ArchiveTab -> DBHelper.LoyaltyCardArchiveFilter.Archived
+            mAdapter.showingArchivedCards() -> DBHelper.LoyaltyCardArchiveFilter.All
+            else -> DBHelper.LoyaltyCardArchiveFilter.Unarchived
         }
 
         mAdapter.swapCursor(
@@ -493,7 +492,8 @@ class MainActivity : CatimaAppCompatActivity(), CardAdapterListener {
                 group,
                 mOrder,
                 mOrderDirection,
-                if (mAdapter.showingArchivedCards()) DBHelper.LoyaltyCardArchiveFilter.All else DBHelper.LoyaltyCardArchiveFilter.Unarchived
+                archiveFilter,
+                mGroup === FavoritesTab
             )
         )
 
@@ -649,8 +649,10 @@ class MainActivity : CatimaAppCompatActivity(), CardAdapterListener {
 
     fun updateTabGroups(groupsTabLayout: TabLayout) {
         val newGroups = DBHelper.getGroups(mDatabase)
+        val hasStarred = DBHelper.hasStarredCards(mDatabase)
+        val hasArchived = DBHelper.hasArchivedCards(mDatabase)
 
-        if (newGroups.isEmpty()) {
+        if (newGroups.isEmpty() && !hasStarred && !hasArchived) {
             groupsTabLayout.removeAllTabs()
             groupsTabLayout.visibility = View.GONE
             return
@@ -665,11 +667,31 @@ class MainActivity : CatimaAppCompatActivity(), CardAdapterListener {
             false
         )
 
+        if (hasStarred) {
+            groupsTabLayout.addTab(
+                groupsTabLayout.newTab().apply {
+                    setText(R.string.tab_favorites)
+                    tag = FavoritesTab
+                },
+                false
+            )
+        }
+
         for (group in newGroups) {
             groupsTabLayout.addTab(
                 groupsTabLayout.newTab().apply {
                     text = group._id
                     tag = group
+                },
+                false
+            )
+        }
+
+        if (hasArchived) {
+            groupsTabLayout.addTab(
+                groupsTabLayout.newTab().apply {
+                    setText(R.string.tab_archive)
+                    tag = ArchiveTab
                 },
                 false
             )
@@ -1029,6 +1051,10 @@ class MainActivity : CatimaAppCompatActivity(), CardAdapterListener {
             )
         }
     }
+
+    private object FavoritesTab
+
+    private object ArchiveTab
 
     companion object {
         private const val TAG = "Catima"

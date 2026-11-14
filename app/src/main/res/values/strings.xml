@@ -539,4 +539,6 @@
     <string name="scan_option_pkpass">From .pkpass</string>
     <string name="new_card_scan_camera">Scan with camera</string>
     <string name="new_card_from_file">From image or PDF</string>
+    <string name="tab_favorites">Favorites</string>
+    <string name="tab_archive">Archive</string>
 </resources>

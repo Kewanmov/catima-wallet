@@ -40,6 +40,31 @@ public class DatabaseTest {
     }
 
     @Test
+    public void starredAndArchivedFilters() {
+        assertFalse(DBHelper.hasStarredCards(mDatabase));
+        assertFalse(DBHelper.hasArchivedCards(mDatabase));
+
+        DBHelper.insertLoyaltyCard(mDatabase, mActivity, "plain", "", null, null, new BigDecimal("0"), null, "1", null, CatimaBarcode.fromBarcode(BarcodeFormat.UPC_A), StandardCharsets.ISO_8859_1, DEFAULT_HEADER_COLOR, 0, null, 0);
+        DBHelper.insertLoyaltyCard(mDatabase, mActivity, "starred", "", null, null, new BigDecimal("0"), null, "2", null, CatimaBarcode.fromBarcode(BarcodeFormat.UPC_A), StandardCharsets.ISO_8859_1, DEFAULT_HEADER_COLOR, 1, null, 0);
+        DBHelper.insertLoyaltyCard(mDatabase, mActivity, "archived", "", null, null, new BigDecimal("0"), null, "3", null, CatimaBarcode.fromBarcode(BarcodeFormat.UPC_A), StandardCharsets.ISO_8859_1, DEFAULT_HEADER_COLOR, 0, null, 1);
+
+        assertTrue(DBHelper.hasStarredCards(mDatabase));
+        assertTrue(DBHelper.hasArchivedCards(mDatabase));
+
+        try (Cursor starred = DBHelper.getLoyaltyCardCursor(mDatabase, "", null, DBHelper.LoyaltyCardOrder.Alpha, DBHelper.LoyaltyCardOrderDirection.Ascending, DBHelper.LoyaltyCardArchiveFilter.Unarchived, true)) {
+            assertEquals(1, starred.getCount());
+            starred.moveToFirst();
+            assertEquals("starred", LoyaltyCard.fromCursor(mActivity, starred).store);
+        }
+
+        try (Cursor archived = DBHelper.getLoyaltyCardCursor(mDatabase, "", null, DBHelper.LoyaltyCardOrder.Alpha, DBHelper.LoyaltyCardOrderDirection.Ascending, DBHelper.LoyaltyCardArchiveFilter.Archived, false)) {
+            assertEquals(1, archived.getCount());
+            archived.moveToFirst();
+            assertEquals("archived", LoyaltyCard.fromCursor(mActivity, archived).store);
+        }
+    }
+
+    @Test
     public void addRemoveOneGiftCard() {
         assertEquals(0, DBHelper.getLoyaltyCardCount(mDatabase));
         long id = DBHelper.insertLoyaltyCard(mDatabase, mActivity, "store", "note", null, null, new BigDecimal("0"), null, "cardId", null, CatimaBarcode.fromBarcode(BarcodeFormat.UPC_A), StandardCharsets.ISO_8859_1, DEFAULT_HEADER_COLOR, 0, null,0);
