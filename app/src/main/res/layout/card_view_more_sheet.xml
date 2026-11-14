@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingTop="8dp"
+    android:paddingBottom="16dp">
+
+    <TextView
+        android:id="@+id/sheet_share"
+        style="@style/Widget.Catima.SheetItem"
+        android:drawableStart="@drawable/ic_share"
+        android:text="@string/share" />
+
+    <TextView
+        android:id="@+id/sheet_duplicate"
+        style="@style/Widget.Catima.SheetItem"
+        android:drawableStart="@drawable/ic_content_copy_24"
+        android:text="@string/duplicateCard" />
+
+    <TextView
+        android:id="@+id/sheet_archive"
+        style="@style/Widget.Catima.SheetItem"
+        android:drawableStart="@drawable/loyalty_card_icon_archived"
+        android:text="@string/archive" />
+
+    <TextView
+        android:id="@+id/sheet_delete"
+        style="@style/Widget.Catima.SheetItem"
+        android:drawableStart="@drawable/ic_delete_white_24dp"
+        android:text="@string/delete"
+        android:textColor="?attr/colorError"
+        android:drawableTint="?attr/colorError" />
+</LinearLayout>

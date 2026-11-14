@@ -43,6 +43,18 @@
         app:useSimpleSummaryProvider="true" />
 
     <Preference
+        android:key="settings_link_sort"
+        android:title="@string/sort_by"
+        app:iconSpaceReserved="false"
+        app:singleLineTitle="false" />
+
+    <Preference
+        android:key="settings_link_display_options"
+        android:title="@string/action_display_options"
+        app:iconSpaceReserved="false"
+        app:singleLineTitle="false" />
+
+    <Preference
         android:key="settings_link_reorder_cards"
         android:title="@string/reorder_cards"
         app:iconSpaceReserved="false"

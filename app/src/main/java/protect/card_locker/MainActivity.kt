@@ -479,10 +479,12 @@ class MainActivity : CatimaAppCompatActivity(), CardAdapterListener {
     }
 
     private fun displayCardSetupOptions(menu: Menu, shouldShow: Boolean) {
-        for (id in intArrayOf(R.id.action_display_options, R.id.action_sort)) {
-            menu.findItem(id).isVisible = shouldShow
+        for (id in intArrayOf(
+            R.id.action_search, R.id.action_display_options, R.id.action_sort, R.id.action_reorder_cards,
+            R.id.action_manage_groups, R.id.action_import_export, R.id.action_about
+        )) {
+            menu.findItem(id).isVisible = false
         }
-        menu.findItem(R.id.action_search).isVisible = false
         binding.searchBar.visibility = if (shouldShow) View.VISIBLE else View.GONE
     }
 

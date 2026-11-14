@@ -82,6 +82,7 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
     SQLiteDatabase database;
     ImportURIHelper importURIHelper;
     private GestureDetector swipeDetector;
+    private Menu optionsMenu;
     Settings settings;
 
     String cardIdString;
@@ -335,6 +336,32 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
             return true;
         }
         return super.dispatchTouchEvent(event);
+    }
+
+    private void showMoreSheet() {
+        com.google.android.material.bottomsheet.BottomSheetDialog sheet = new com.google.android.material.bottomsheet.BottomSheetDialog(this);
+        View content = getLayoutInflater().inflate(R.layout.card_view_more_sheet, null);
+        TextView archive = content.findViewById(R.id.sheet_archive);
+        boolean archived = loyaltyCard != null && loyaltyCard.archiveStatus != 0;
+        archive.setText(archived ? R.string.unarchive : R.string.archive);
+
+        int[][] actions = {
+                {R.id.sheet_share, R.id.action_share},
+                {R.id.sheet_duplicate, R.id.action_duplicate},
+                {R.id.sheet_archive, archived ? R.id.action_unarchive : R.id.action_archive},
+                {R.id.sheet_delete, R.id.action_delete}
+        };
+        for (int[] action : actions) {
+            int menuId = action[1];
+            content.findViewById(action[0]).setOnClickListener(v -> {
+                sheet.dismiss();
+                if (optionsMenu != null && optionsMenu.findItem(menuId) != null) {
+                    onOptionsItemSelected(optionsMenu.findItem(menuId));
+                }
+            });
+        }
+        sheet.setContentView(content);
+        sheet.show();
     }
 
     private void openEditActivity() {
@@ -906,6 +933,7 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.card_view_menu, menu);
+        optionsMenu = menu;
 
         return super.onCreateOptionsMenu(menu);
     }
@@ -941,6 +969,10 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
 
         if (id == android.R.id.home) {
             finish();
+        } else if (id == R.id.action_overflow) {
+            showMoreSheet();
+
+            return true;
         } else if (id == R.id.action_edit) {
             openEditActivity();
 

@@ -250,6 +250,7 @@ class SettingsActivity : CatimaAppCompatActivity(), ColorPickerDialogListener {
 
             setupSections()
             setupResetAppearance()
+            setupHomeLinks()
             setupCardStylePreferences()
             setupDataLinks()
             setupThemePreference()
@@ -694,6 +695,57 @@ class SettingsActivity : CatimaAppCompatActivity(), ColorPickerDialogListener {
                     true
                 }
             }
+        }
+
+        private fun setupHomeLinks() {
+            findPreference<Preference>("settings_link_sort")?.let { preference ->
+                updateSortSummary(preference)
+                preference.setOnPreferenceClickListener {
+                    showSortDialog(preference)
+                    true
+                }
+            }
+            findPreference<Preference>("settings_link_display_options")?.setOnPreferenceClickListener {
+                (activity as? SettingsActivity)?.reloadMain = true
+                protect.card_locker.LoyaltyCardListDisplayOptionsManager(requireContext(), {}, null).showDisplayOptionsDialog()
+                true
+            }
+        }
+
+        private fun updateSortSummary(preference: Preference) {
+            val orders = protect.card_locker.DBHelper.LoyaltyCardOrder.entries
+            val names = resources.getStringArray(R.array.sort_types_array)
+            val index = orders.indexOf(Utils.getLoyaltyCardOrder(requireContext()))
+            val name = if (index in names.indices) names[index] else ""
+            val reversed = Utils.getLoyaltyCardOrderDirection(requireContext()) == protect.card_locker.DBHelper.LoyaltyCardOrderDirection.Descending
+            preference.summary = if (reversed) "$name, ${getString(R.string.reverse)}" else name
+        }
+
+        private fun showSortDialog(preference: Preference) {
+            val context = requireContext()
+            val orders = protect.card_locker.DBHelper.LoyaltyCardOrder.entries
+            var selected = orders.indexOf(Utils.getLoyaltyCardOrder(context)).coerceAtLeast(0)
+            val sortingBinding = protect.card_locker.databinding.SortingOptionBinding.inflate(LayoutInflater.from(context), null, false)
+            sortingBinding.checkBoxReverse.isChecked =
+                Utils.getLoyaltyCardOrderDirection(context) == protect.card_locker.DBHelper.LoyaltyCardOrderDirection.Descending
+            MaterialAlertDialogBuilder(context)
+                .setTitle(R.string.sort_by)
+                .setView(sortingBinding.root)
+                .setSingleChoiceItems(R.array.sort_types_array, selected) { _, which -> selected = which }
+                .setPositiveButton(R.string.sort) { dialog, _ ->
+                    context.getSharedPreferences(getString(R.string.sharedpreference_sort), Context.MODE_PRIVATE).edit()
+                        .putString(getString(R.string.sharedpreference_sort_order), orders[selected].name)
+                        .putString(
+                            getString(R.string.sharedpreference_sort_direction),
+                            (if (sortingBinding.checkBoxReverse.isChecked) protect.card_locker.DBHelper.LoyaltyCardOrderDirection.Descending else protect.card_locker.DBHelper.LoyaltyCardOrderDirection.Ascending).name
+                        )
+                        .apply()
+                    protect.card_locker.ListWidget().updateAll(context)
+                    updateSortSummary(preference)
+                    dialog.dismiss()
+                }
+                .setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
+                .show()
         }
 
         private fun listEntry(keyRes: Int, defaultRes: Int, valuesRes: Int, namesRes: Int): String {
