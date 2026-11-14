@@ -434,4 +434,17 @@
     <string name="card_view_format">Формат</string>
     <string name="card_view_note">Заметка</string>
     <string name="card_view_brightness_hint">Яркость экрана повышена, чтобы сканер на кассе считал код</string>
+    <string name="settings_theme_presets_title">Готовые темы</string>
+    <string name="settings_reset_appearance">Сбросить оформление</string>
+    <string name="settings_reset_appearance_title">Сбросить оформление?</string>
+    <string name="settings_reset_appearance_message">Тема, фон, стиль и узор карт вернутся к стандартным. Карты и остальные настройки не изменятся.</string>
+    <string name="settings_reset">Сбросить</string>
+    <string name="settings_group_theme">Тема</string>
+    <string name="settings_group_card_look">Вид карт</string>
+    <string name="settings_group_connections">Подключения</string>
+    <string-array name="settings_preview_card_names">
+        <item>Супермаркет</item>
+        <item>Спортмагазин</item>
+        <item>Аптека</item>
+    </string-array>
 </resources>

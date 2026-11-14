@@ -2,7 +2,16 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <ListPreference
+    <protect.card_locker.preferences.MiniPreviewPreference
+        android:key="settings_preview_look"
+        app:iconSpaceReserved="false" />
+
+    <PreferenceCategory
+        android:key="settings_category_theme"
+        android:title="@string/settings_group_theme"
+        app:iconSpaceReserved="false">
+
+    <protect.card_locker.preferences.SegmentedPreference
         android:defaultValue="@string/settings_key_system_theme"
         android:entries="@array/theme_value_strings"
         android:entryValues="@array/theme_values"
@@ -29,8 +38,14 @@
         android:title="@string/settings_dynamic_colors"
         app:iconSpaceReserved="false"
         app:singleLineTitle="false" />
+    </PreferenceCategory>
 
-    <ListPreference
+    <PreferenceCategory
+        android:key="settings_category_background"
+        android:title="@string/settings_app_background"
+        app:iconSpaceReserved="false">
+
+    <protect.card_locker.preferences.ColorSwatchPreference
         android:defaultValue="@string/settings_key_bg_steel"
         android:entries="@array/app_background_value_strings"
         android:entryValues="@array/app_background_values"
@@ -64,4 +79,5 @@
         app:min="0"
         app:showSeekBarValue="true"
         app:singleLineTitle="false" />
+    </PreferenceCategory>
 </PreferenceScreen>

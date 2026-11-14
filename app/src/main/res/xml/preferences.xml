@@ -2,42 +2,48 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <ListPreference
-        android:entries="@array/theme_preset_value_strings"
-        android:entryValues="@array/theme_preset_values"
+    <protect.card_locker.preferences.ThemePresetsPreference
         android:key="@string/settings_key_theme_preset"
-        android:title="@string/settings_theme_preset"
-        android:summary="@string/settings_theme_preset_summary"
-        app:iconSpaceReserved="false"
-        app:singleLineTitle="false" />
+        android:title="@string/settings_theme_presets_title"
+        app:iconSpaceReserved="false" />
 
     <Preference
         android:key="settings_section_look"
+        android:layout="@layout/preference_section_row"
         android:title="@string/settings_category_title_appearance"
         android:icon="@drawable/ic_settings_section_look"
         app:singleLineTitle="false" />
 
     <Preference
         android:key="settings_section_cards"
+        android:layout="@layout/preference_section_row"
         android:title="@string/settings_section_cards"
         android:icon="@drawable/ic_settings_section_cards"
         app:singleLineTitle="false" />
 
     <Preference
         android:key="settings_section_home"
+        android:layout="@layout/preference_section_row"
         android:title="@string/settings_section_home"
         android:icon="@drawable/ic_settings_section_home"
         app:singleLineTitle="false" />
 
     <Preference
         android:key="settings_section_show"
+        android:layout="@layout/preference_section_row"
         android:title="@string/settings_section_show"
         android:icon="@drawable/ic_settings_section_show"
         app:singleLineTitle="false" />
 
     <Preference
         android:key="settings_section_data"
+        android:layout="@layout/preference_section_row"
         android:title="@string/settings_section_data"
         android:icon="@drawable/ic_settings_section_data"
         app:singleLineTitle="false" />
+
+    <protect.card_locker.preferences.ResetAppearancePreference
+        android:key="settings_reset_appearance"
+        android:title="@string/settings_reset_appearance"
+        app:iconSpaceReserved="false" />
 </PreferenceScreen>

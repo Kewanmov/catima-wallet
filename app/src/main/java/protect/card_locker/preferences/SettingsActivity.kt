@@ -28,6 +28,7 @@ import androidx.preference.ListPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.SwitchPreferenceCompat
+import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 import androidx.activity.result.contract.ActivityResultContracts
@@ -62,6 +63,7 @@ class SettingsActivity : CatimaAppCompatActivity(), ColorPickerDialogListener {
         val toolbar = binding.toolbar
         setSupportActionBar(toolbar)
         enableToolbarBackButton()
+        toolbar.isTitleCentered = true
 
         if (Utils.isPhotoBackground(this)) {
             val container = binding.settingsContainer
@@ -191,12 +193,61 @@ class SettingsActivity : CatimaAppCompatActivity(), ColorPickerDialogListener {
             requireContext().unregisterReceiver(devicesChangedReceiver)
         }
 
+        override fun onCreateRecyclerView(inflater: LayoutInflater, parent: ViewGroup, savedInstanceState: Bundle?): RecyclerView {
+            val recyclerView = super.onCreateRecyclerView(inflater, parent, savedInstanceState)
+            val horizontal = (16 * resources.displayMetrics.density).toInt()
+            val vertical = (8 * resources.displayMetrics.density).toInt()
+            recyclerView.setPadding(horizontal, vertical, horizontal, vertical)
+            recyclerView.clipToPadding = false
+            recyclerView.addItemDecoration(SettingsGroupDecoration(requireContext()) { preferenceScreen })
+            return recyclerView
+        }
+
+        override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+            super.onViewCreated(view, savedInstanceState)
+            setDivider(null)
+        }
+
+        private fun refreshPreviews() {
+            view?.post { listView?.adapter?.notifyDataSetChanged() }
+        }
+
+        private fun setupResetAppearance() {
+            findPreference<Preference>("settings_reset_appearance")?.setOnPreferenceClickListener {
+                MaterialAlertDialogBuilder(requireContext())
+                    .setTitle(R.string.settings_reset_appearance_title)
+                    .setMessage(R.string.settings_reset_appearance_message)
+                    .setPositiveButton(R.string.settings_reset) { _, _ ->
+                        val keys = listOf(
+                            R.string.settings_key_theme,
+                            R.string.settings_key_oled_dark,
+                            R.string.settings_key_dynamic_colors,
+                            R.string.settings_key_app_background,
+                            R.string.settings_key_bg_custom_color,
+                            R.string.settings_key_bg_photo_dim,
+                            R.string.settings_key_card_style,
+                            R.string.settings_key_card_pattern,
+                            R.string.settings_key_theme_preset
+                        )
+                        val editor = preferenceManager.sharedPreferences!!.edit()
+                        keys.forEach { editor.remove(getString(it)) }
+                        editor.apply()
+                        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
+                        refreshActivity()
+                    }
+                    .setNegativeButton(R.string.cancel, null)
+                    .show()
+                true
+            }
+        }
+
         override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
             wearSyncPermissionRequester = WearSyncPermissionRequester(this, requireContext())
 
             addPreferencesFromResource(requireArguments().getInt(ARG_XML))
 
             setupSections()
+            setupResetAppearance()
             setupCardStylePreferences()
             setupDataLinks()
             setupThemePreference()
@@ -269,7 +320,7 @@ class SettingsActivity : CatimaAppCompatActivity(), ColorPickerDialogListener {
             findPreference<Preference>("settings_bg_photo_pick")?.isVisible = background == getString(R.string.settings_key_bg_photo)
             findPreference<Preference>(getString(R.string.settings_key_bg_photo_dim))?.isVisible = background == getString(R.string.settings_key_bg_photo)
 
-            findPreference<ListPreference>(getString(R.string.settings_key_theme_preset))?.setOnPreferenceChangeListener { _, value ->
+            findPreference<Preference>(getString(R.string.settings_key_theme_preset))?.setOnPreferenceChangeListener { _, value ->
                 val prefs = preferenceManager.sharedPreferences!!
                 val theme: Int
                 val background: Int
@@ -607,6 +658,7 @@ class SettingsActivity : CatimaAppCompatActivity(), ColorPickerDialogListener {
             listOf(R.string.settings_key_card_style, R.string.settings_key_card_pattern).forEach { key ->
                 findPreference<Preference>(getString(key))?.setOnPreferenceChangeListener { _, _ ->
                     (activity as? SettingsActivity)?.reloadMain = true
+                    refreshPreviews()
                     true
                 }
             }

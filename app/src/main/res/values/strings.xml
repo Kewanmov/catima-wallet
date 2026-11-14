@@ -507,4 +507,17 @@
     <string name="card_view_format">Format</string>
     <string name="card_view_note">Note</string>
     <string name="card_view_brightness_hint">Screen brightness is raised so the checkout scanner can read the code</string>
+    <string name="settings_theme_presets_title">Theme presets</string>
+    <string name="settings_reset_appearance">Reset appearance</string>
+    <string name="settings_reset_appearance_title">Reset appearance?</string>
+    <string name="settings_reset_appearance_message">Theme, background, card style and pattern will return to defaults. Cards and other settings stay as they are.</string>
+    <string name="settings_reset">Reset</string>
+    <string name="settings_group_theme">Theme</string>
+    <string name="settings_group_card_look">Card look</string>
+    <string name="settings_group_connections">Connections</string>
+    <string-array name="settings_preview_card_names">
+        <item>Supermarket</item>
+        <item>Sports store</item>
+        <item>Pharmacy</item>
+    </string-array>
 </resources>
