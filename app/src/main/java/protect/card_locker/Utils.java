@@ -96,6 +96,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import protect.card_locker.preferences.Settings;
+import android.graphics.drawable.Drawable;
 import protect.card_locker.shared.ForegroundColorHelper;
 
 public class Utils {
@@ -963,7 +964,15 @@ public class Utils {
     // Force correct color
     // Fixes OLED dark mode in MainActivity
     public static void postPatchColors(AppCompatActivity activity) {
-        activity.findViewById(android.R.id.content).setBackgroundColor(resolveBackgroundColor(activity));
+        View content = activity.findViewById(android.R.id.content);
+        content.setBackgroundColor(resolveBackgroundColor(activity));
+        Settings settings = new Settings(activity);
+        if (AppBackgrounds.PHOTO.equals(settings.getAppBackground()) && !settings.getDynamicColors()) {
+            Drawable photo = AppBackgroundPhoto.load(activity, settings.getAppBackgroundPhotoDim(), android.graphics.Color.BLACK);
+            if (photo != null) {
+                content.setBackground(photo);
+            }
+        }
     }
 
     // Either pass an Activity on which to call getWindow() or an existing Window (may be null) returned by that function.
@@ -981,7 +990,21 @@ public class Utils {
         }
     }
 
+    public static boolean isPhotoBackground(Context context) {
+        Settings settings = new Settings(context);
+        return AppBackgrounds.PHOTO.equals(settings.getAppBackground()) && !settings.getDynamicColors() && AppBackgroundPhoto.file(context).exists();
+    }
+
     public static int resolveBackgroundColor(AppCompatActivity activity) {
+        Settings settings = new Settings(activity);
+        boolean dark = isDarkModeEnabled(activity);
+        if (AppBackgrounds.CUSTOM.equals(settings.getAppBackground()) && !settings.getDynamicColors() && !(dark && settings.getOledDark())) {
+            return AppBackgrounds.customBackground(settings.getAppBackgroundCustomColor());
+        }
+        return resolveThemeBackgroundColor(activity);
+    }
+
+    private static int resolveThemeBackgroundColor(AppCompatActivity activity) {
         TypedValue typedValue = new TypedValue();
         activity.getTheme().resolveAttribute(android.R.attr.colorBackground, typedValue, true);
         return typedValue.data;

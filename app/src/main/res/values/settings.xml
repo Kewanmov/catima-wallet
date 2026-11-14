@@ -19,6 +19,8 @@
         <item>@string/settings_key_bg_ocean</item>
         <item>@string/settings_key_bg_lilac</item>
         <item>@string/settings_key_bg_graphite</item>
+        <item>@string/settings_key_bg_custom</item>
+        <item>@string/settings_key_bg_photo</item>
     </string-array>
 
     <string-array name="app_background_value_strings">
@@ -34,6 +36,8 @@
         <item>@string/settings_bg_ocean</item>
         <item>@string/settings_bg_lilac</item>
         <item>@string/settings_bg_graphite</item>
+        <item>@string/settings_bg_custom</item>
+        <item>@string/settings_bg_photo</item>
     </string-array>
 
     <string-array name="card_style_values">

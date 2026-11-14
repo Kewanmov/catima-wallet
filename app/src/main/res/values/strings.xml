@@ -126,6 +126,10 @@
     <string name="settings_key_bg_ocean" translatable="false">ocean</string>
     <string name="settings_key_bg_lilac" translatable="false">lilac</string>
     <string name="settings_key_bg_graphite" translatable="false">graphite</string>
+    <string name="settings_key_bg_custom" translatable="false">custom</string>
+    <string name="settings_key_bg_photo" translatable="false">photo</string>
+    <string name="settings_key_bg_custom_color" translatable="false">pref_bg_custom_color</string>
+    <string name="settings_key_bg_photo_dim" translatable="false">pref_bg_photo_dim</string>
     <string name="settings_key_card_style" translatable="false">pref_card_style</string>
     <string name="settings_key_card_pattern" translatable="false">pref_card_pattern</string>
     <string name="settings_key_card_style_flat" translatable="false">flat</string>
@@ -275,6 +279,12 @@
     <string name="settings_bg_ocean">Ocean</string>
     <string name="settings_bg_lilac">Lilac</string>
     <string name="settings_bg_graphite">Graphite</string>
+    <string name="settings_bg_custom">Custom color</string>
+    <string name="settings_bg_photo">Own photo</string>
+    <string name="settings_bg_color_pick">Change color</string>
+    <string name="settings_bg_photo_pick">Choose another photo</string>
+    <string name="settings_bg_photo_dim">Photo dimming</string>
+    <string name="settings_bg_photo_error">Could not load the photo</string>
     <string name="main_title_cards">Cards</string>
     <string name="settings_dynamic_colors_summary">Use the system color palette instead of the app palette (Android 12+)</string>
     <string name="settings_key_locale" translatable="false">pref_locale</string>

@@ -9,6 +9,11 @@ object AppBackgrounds {
         Background(key, Color.parseColor(lb), Color.parseColor(ls), Color.parseColor(db), Color.parseColor(ds))
 
     const val DEFAULT = "steel"
+    const val CUSTOM = "custom"
+    const val PHOTO = "photo"
+
+    @JvmStatic
+    fun customBackground(color: Int): Int = color or 0xFF000000.toInt()
 
     val all: List<Background> = listOf(
         bg("steel", "#E9EBEE", "#F7F8FA", "#0D0D0F", "#17171B"),
@@ -29,7 +34,7 @@ object AppBackgrounds {
     fun find(key: String?): Background = all.firstOrNull { it.key == key } ?: all.first()
 
     @JvmStatic
-    fun styleFor(key: String?): Int = when (find(key).key) {
+    fun styleFor(key: String?): Int = if (key == PHOTO) R.style.AppBackground_Photo else when (find(key).key) {
         "sand" -> R.style.AppBackground_Sand
         "mint" -> R.style.AppBackground_Mint
         "lavender" -> R.style.AppBackground_Lavender

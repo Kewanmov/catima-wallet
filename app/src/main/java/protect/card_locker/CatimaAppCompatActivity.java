@@ -40,7 +40,7 @@ public class CatimaAppCompatActivity extends AppCompatActivity {
             boolean darkMode = Utils.isDarkModeEnabled(this);
             View decorView = window.getDecorView();
             WindowInsetsControllerCompat wic = new WindowInsetsControllerCompat(window, decorView);
-            wic.setAppearanceLightStatusBars(!darkMode);
+            wic.setAppearanceLightStatusBars(!darkMode && !Utils.isPhotoBackground(this));
             window.setStatusBarColor(Color.TRANSPARENT);
         }
         // XXX android 9 and below has a nasty rendering bug if the theme was patched earlier
@@ -51,7 +51,11 @@ public class CatimaAppCompatActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         if (!activityOverridesNavBarColor) {
-            Utils.setNavigationBarColor(this, null, Utils.resolveBackgroundColor(this), !Utils.isDarkModeEnabled(this));
+            if (Utils.isPhotoBackground(this)) {
+                Utils.setNavigationBarColor(this, null, Color.TRANSPARENT, false);
+            } else {
+                Utils.setNavigationBarColor(this, null, Utils.resolveBackgroundColor(this), !Utils.isDarkModeEnabled(this));
+            }
         }
     }
 

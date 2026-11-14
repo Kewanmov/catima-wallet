@@ -132,13 +132,16 @@ fun CatimaTheme(content: @Composable () -> Unit) {
 
     val background = protect.card_locker.AppBackgrounds.find(settings.appBackground)
 
+    val custom = settings.appBackground == protect.card_locker.AppBackgrounds.CUSTOM
+    val customColor = settings.appBackgroundCustomColor
+
     val lightTheme = if (useDynamicColor) dynamicLightColorScheme(context) else appLightScheme().copy(
-        background = Color(background.lightBg),
+        background = Color(if (custom) protect.card_locker.AppBackgrounds.customBackground(customColor) else background.lightBg),
         surface = Color(background.lightSurface)
     )
 
     var darkTheme = if (useDynamicColor) dynamicDarkColorScheme(context) else appDarkScheme().copy(
-        background = Color(background.darkBg),
+        background = Color(if (custom) protect.card_locker.AppBackgrounds.customBackground(customColor) else background.darkBg),
         surface = Color(background.darkSurface)
     )
 

@@ -14,6 +14,9 @@ import android.provider.Settings
 import android.view.LayoutInflater
 import android.view.View
 import android.view.MenuItem
+import android.view.ViewGroup
+import android.graphics.drawable.GradientDrawable
+import com.google.android.material.color.MaterialColors
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
@@ -27,7 +30,11 @@ import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.SwitchPreferenceCompat
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
+import androidx.activity.result.contract.ActivityResultContracts
+import com.jaredrummler.android.colorpicker.ColorPickerDialog
+import com.jaredrummler.android.colorpicker.ColorPickerDialogListener
 import protect.card_locker.AboutActivity
+import protect.card_locker.AppBackgroundPhoto
 import protect.card_locker.BuildConfig
 import protect.card_locker.ImportExportActivity
 import protect.card_locker.ManageGroupsActivity
@@ -41,7 +48,7 @@ import protect.card_locker.shared.WearBluetoothSecurity
 import protect.card_locker.wearos.BluetoothPairingNotificationManager
 import protect.card_locker.wearos.WearSyncPermissionRequester
 
-class SettingsActivity : CatimaAppCompatActivity() {
+class SettingsActivity : CatimaAppCompatActivity(), ColorPickerDialogListener {
 
     private lateinit var binding: SettingsActivityBinding
     var reloadMain: Boolean = false
@@ -55,6 +62,21 @@ class SettingsActivity : CatimaAppCompatActivity() {
         val toolbar = binding.toolbar
         setSupportActionBar(toolbar)
         enableToolbarBackButton()
+
+        if (Utils.isPhotoBackground(this)) {
+            val container = binding.settingsContainer
+            val margin = (16 * resources.displayMetrics.density).toInt()
+            (container.layoutParams as ViewGroup.MarginLayoutParams).apply {
+                leftMargin = margin
+                rightMargin = margin
+                bottomMargin = margin
+            }
+            container.background = GradientDrawable().apply {
+                setColor(MaterialColors.getColor(container, com.google.android.material.R.attr.colorSurface))
+                cornerRadius = 20 * resources.displayMetrics.density
+            }
+            container.clipToOutline = true
+        }
 
         if (savedInstanceState == null) {
             supportFragmentManager.beginTransaction()
@@ -94,6 +116,18 @@ class SettingsActivity : CatimaAppCompatActivity() {
             finishSettingsActivity()
         }
     }
+
+    override fun onColorSelected(dialogId: Int, color: Int) {
+        val prefs = androidx.preference.PreferenceManager.getDefaultSharedPreferences(this)
+        prefs.edit()
+            .putInt(getString(R.string.settings_key_bg_custom_color), color)
+            .putString(getString(R.string.settings_key_app_background), getString(R.string.settings_key_bg_custom))
+            .apply()
+        reloadMain = true
+        recreate()
+    }
+
+    override fun onDialogDismissed(dialogId: Int) {}
 
     fun openSection(xmlRes: Int, titleRes: Int) {
         supportFragmentManager.beginTransaction()
@@ -202,10 +236,38 @@ class SettingsActivity : CatimaAppCompatActivity() {
         }
 
         private fun setupAppearancePreferences() {
-            findPreference<Preference>(getString(R.string.settings_key_app_background))?.setOnPreferenceChangeListener { _, _ ->
-                refreshActivity()
+            findPreference<Preference>(getString(R.string.settings_key_app_background))?.setOnPreferenceChangeListener { _, value ->
+                when (value.toString()) {
+                    getString(R.string.settings_key_bg_custom) -> {
+                        showBackgroundColorPicker()
+                        false
+                    }
+                    getString(R.string.settings_key_bg_photo) -> {
+                        pickBackgroundPhoto.launch("image/*")
+                        false
+                    }
+                    else -> {
+                        refreshActivity()
+                        true
+                    }
+                }
+            }
+            findPreference<Preference>(getString(R.string.settings_key_bg_custom_color))?.setOnPreferenceClickListener {
+                showBackgroundColorPicker()
                 true
             }
+            findPreference<Preference>("settings_bg_photo_pick")?.setOnPreferenceClickListener {
+                pickBackgroundPhoto.launch("image/*")
+                true
+            }
+            findPreference<Preference>(getString(R.string.settings_key_bg_photo_dim))?.setOnPreferenceChangeListener { _, _ ->
+                view?.post { refreshActivity() }
+                true
+            }
+            val background = preferenceManager.sharedPreferences?.getString(getString(R.string.settings_key_app_background), null)
+            findPreference<Preference>(getString(R.string.settings_key_bg_custom_color))?.isVisible = background == getString(R.string.settings_key_bg_custom)
+            findPreference<Preference>("settings_bg_photo_pick")?.isVisible = background == getString(R.string.settings_key_bg_photo)
+            findPreference<Preference>(getString(R.string.settings_key_bg_photo_dim))?.isVisible = background == getString(R.string.settings_key_bg_photo)
 
             findPreference<ListPreference>(getString(R.string.settings_key_theme_preset))?.setOnPreferenceChangeListener { _, value ->
                 val prefs = preferenceManager.sharedPreferences!!
@@ -511,6 +573,29 @@ class SettingsActivity : CatimaAppCompatActivity() {
                     )
                 )
             }.show()
+        }
+
+        private val pickBackgroundPhoto = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+            if (uri == null) return@registerForActivityResult
+            val saved = try {
+                AppBackgroundPhoto.save(requireContext(), uri)
+            } catch (_: Exception) {
+                false
+            }
+            if (!saved) {
+                Snackbar.make(requireView(), R.string.settings_bg_photo_error, Snackbar.LENGTH_LONG).show()
+                return@registerForActivityResult
+            }
+            preferenceManager.sharedPreferences?.edit()
+                ?.putString(getString(R.string.settings_key_app_background), getString(R.string.settings_key_bg_photo))
+                ?.apply()
+            refreshActivity()
+        }
+
+        private fun showBackgroundColorPicker() {
+            val color = Settings(requireContext()).appBackgroundCustomColor
+            ColorPickerDialog.newBuilder().setColor(color).create()
+                .show(requireActivity().supportFragmentManager, "background-color-picker")
         }
 
         private fun refreshActivity() {

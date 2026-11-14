@@ -67,13 +67,13 @@
     </style>
 
     <style name="Widget.App.AppBarLayout" parent="Widget.Material3.AppBarLayout">
-        <item name="android:background">?android:attr/colorBackground</item>
+        <item name="android:background">@android:color/transparent</item>
         <item name="liftOnScroll">false</item>
         <item name="elevation">0dp</item>
     </style>
 
     <style name="Widget.App.Toolbar" parent="Widget.Material3.Toolbar">
-        <item name="android:background">?android:attr/colorBackground</item>
+        <item name="android:background">@android:color/transparent</item>
         <item name="titleTextAppearance">@style/TextAppearance.App.ToolbarTitle</item>
     </style>
 
@@ -163,6 +163,24 @@
     </style>
 
     <style name="AppBackground" />
+
+    <style name="AppBackground.Photo">
+        <item name="toolbarStyle">@style/Widget.App.Toolbar.OnPhoto</item>
+    </style>
+
+    <style name="Widget.App.Toolbar.OnPhoto">
+        <item name="android:theme">@style/ThemeOverlay.App.OnPhoto</item>
+        <item name="titleTextColor">@android:color/white</item>
+        <item name="subtitleTextColor">@android:color/white</item>
+    </style>
+
+    <style name="ThemeOverlay.App.OnPhoto" parent="">
+        <item name="colorControlNormal">@android:color/white</item>
+        <item name="android:textColorPrimary">@android:color/white</item>
+        <item name="android:textColorSecondary">@android:color/white</item>
+        <item name="colorOnSurface">@android:color/white</item>
+        <item name="colorOnBackground">@android:color/white</item>
+    </style>
 
     <style name="AppBackground.Sand">
         <item name="android:colorBackground">#EFE9DF</item>

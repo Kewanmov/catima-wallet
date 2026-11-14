@@ -222,6 +222,12 @@
     <string name="settings_bg_ocean">Океан</string>
     <string name="settings_bg_lilac">Сирень</string>
     <string name="settings_bg_graphite">Графит</string>
+    <string name="settings_bg_custom">Свой цвет</string>
+    <string name="settings_bg_photo">Своё фото</string>
+    <string name="settings_bg_color_pick">Изменить цвет</string>
+    <string name="settings_bg_photo_pick">Выбрать другое фото</string>
+    <string name="settings_bg_photo_dim">Затемнение фото</string>
+    <string name="settings_bg_photo_error">Не удалось загрузить фото</string>
     <string name="main_title_cards">Карты</string>
     <string name="settings_dynamic_colors_summary">Использовать системную палитру вместо палитры приложения (Android 12+)</string>
     <string name="include_if_asking_support">Если вы хотите запросить поддержку, укажите следующую информацию:</string>

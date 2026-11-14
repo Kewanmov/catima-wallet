@@ -103,6 +103,14 @@ public class Settings {
         return getString(R.string.settings_key_app_background, getResString(R.string.settings_key_bg_steel));
     }
 
+    public int getAppBackgroundCustomColor() {
+        return mSettings.getInt(getResString(R.string.settings_key_bg_custom_color), 0xFF8FA3BF);
+    }
+
+    public int getAppBackgroundPhotoDim() {
+        return mSettings.getInt(getResString(R.string.settings_key_bg_photo_dim), 40);
+    }
+
     public String getCardStyle() {
         return getString(R.string.settings_key_card_style, getResString(R.string.settings_key_card_style_flat));
     }

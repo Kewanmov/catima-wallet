@@ -5,7 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?android:attr/colorBackground"
+    android:background="@android:color/transparent"
     android:fitsSystemWindows="true"
     tools:context="protect.card_locker.MainActivity">
 
@@ -22,7 +22,7 @@
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="?android:attr/colorBackground"
+        android:background="@android:color/transparent"
         app:elevation="0dp"
         app:liftOnScroll="false"
         android:fitsSystemWindows="true">
@@ -31,7 +31,7 @@
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="72dp"
-            android:background="?android:attr/colorBackground"
+            android:background="@android:color/transparent"
             app:title="@string/main_title_cards"
             app:titleTextAppearance="@style/TextAppearance.App.MainTitle"
             app:titleMarginStart="20dp"

@@ -39,4 +39,29 @@
         app:iconSpaceReserved="false"
         app:singleLineTitle="false"
         app:useSimpleSummaryProvider="true" />
+
+    <Preference
+        android:key="@string/settings_key_bg_custom_color"
+        android:title="@string/settings_bg_color_pick"
+        app:iconSpaceReserved="false"
+        app:isPreferenceVisible="false"
+        app:singleLineTitle="false" />
+
+    <Preference
+        android:key="settings_bg_photo_pick"
+        android:title="@string/settings_bg_photo_pick"
+        app:iconSpaceReserved="false"
+        app:isPreferenceVisible="false"
+        app:singleLineTitle="false" />
+
+    <SeekBarPreference
+        android:defaultValue="40"
+        android:key="@string/settings_key_bg_photo_dim"
+        android:max="80"
+        android:title="@string/settings_bg_photo_dim"
+        app:iconSpaceReserved="false"
+        app:isPreferenceVisible="false"
+        app:min="0"
+        app:showSeekBarValue="true"
+        app:singleLineTitle="false" />
 </PreferenceScreen>
