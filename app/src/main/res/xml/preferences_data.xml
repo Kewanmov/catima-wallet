@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <ListPreference
+        android:defaultValue=""
+        android:entries="@array/locale_values"
+        android:entryValues="@array/locale_values"
+        android:key="@string/settings_key_locale"
+        android:title="@string/settings_locale"
+        app:iconSpaceReserved="false"
+        app:singleLineTitle="false"
+        app:useSimpleSummaryProvider="true" />
+
+    <SwitchPreferenceCompat
+        android:widgetLayout="@layout/preference_material_switch"
+        android:defaultValue="true"
+        android:key="acra.enable"
+        android:title="@string/pref_enable_acra"
+        android:summary="@string/pref_enable_acra_summary"
+        app:iconSpaceReserved="false"
+        app:singleLineTitle="false"/>
+
+    <Preference
+        android:key="settings_link_groups"
+        android:title="@string/groups"
+        app:iconSpaceReserved="false"
+        app:singleLineTitle="false" />
+
+    <Preference
+        android:key="settings_link_import_export"
+        android:title="@string/importExport"
+        android:summary="@string/settings_import_export_summary"
+        app:iconSpaceReserved="false"
+        app:singleLineTitle="false" />
+
+    <Preference
+        android:key="settings_link_about"
+        android:title="@string/about"
+        app:iconSpaceReserved="false"
+        app:singleLineTitle="false" />
+</PreferenceScreen>

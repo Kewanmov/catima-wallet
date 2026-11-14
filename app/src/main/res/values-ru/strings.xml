@@ -394,4 +394,16 @@
     <string name="wear_bt_failed_foreground_notification_title">Невозможно запустить службу синхронизации Wear OS</string>
     <string name="wear_bt_critical_error_channel_name">Критическая ошибка синхронизации Wear OS</string>
     <string name="android_blocked_startup">Android блокирует запуск службы Wear OS</string>
+    <string name="settings_section_cards">Карты</string>
+    <string name="settings_section_home">Главный экран</string>
+    <string name="settings_section_show">Показ карты</string>
+    <string name="settings_section_data">Данные</string>
+    <string name="settings_import_export_summary">Резервная копия и перенос карт</string>
+    <string name="settings_section_cards_summary">Wear OS: %1$s</string>
+    <string name="settings_section_data_summary">Группы, импорт, экспорт, язык</string>
+    <string name="settings_state_on">вкл.</string>
+    <string name="settings_state_off">выкл.</string>
+    <string name="settings_summary_max_brightness">Макс. яркость</string>
+    <string name="settings_summary_screen_on">экран не гаснет</string>
+    <string name="settings_summary_default">По умолчанию</string>
 </resources>

@@ -27,7 +27,10 @@ import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.SwitchPreferenceCompat
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
+import protect.card_locker.AboutActivity
 import protect.card_locker.BuildConfig
+import protect.card_locker.ImportExportActivity
+import protect.card_locker.ManageGroupsActivity
 import protect.card_locker.CatimaAppCompatActivity
 import protect.card_locker.MainActivity
 import protect.card_locker.R
@@ -41,7 +44,7 @@ import protect.card_locker.wearos.WearSyncPermissionRequester
 class SettingsActivity : CatimaAppCompatActivity() {
 
     private lateinit var binding: SettingsActivityBinding
-    private lateinit var fragment: SettingsFragment
+    var reloadMain: Boolean = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -53,42 +56,54 @@ class SettingsActivity : CatimaAppCompatActivity() {
         setSupportActionBar(toolbar)
         enableToolbarBackButton()
 
-        // Display the fragment as the main content.
-        fragment = SettingsFragment()
-        supportFragmentManager.beginTransaction()
-            .replace(R.id.settings_container, fragment)
-            .commit()
-
-        // restore reload main state
-        if (savedInstanceState != null) {
-            fragment.mReloadMain = savedInstanceState.getBoolean(RELOAD_MAIN_STATE)
+        if (savedInstanceState == null) {
+            supportFragmentManager.beginTransaction()
+                .replace(R.id.settings_container, SettingsFragment.newInstance(R.xml.preferences, R.string.settings))
+                .commit()
+        } else {
+            reloadMain = savedInstanceState.getBoolean(RELOAD_MAIN_STATE)
         }
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-                finishSettingsActivity()
+                navigateBack()
             }
         })
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
-        outState.putBoolean(RELOAD_MAIN_STATE, fragment.mReloadMain)
+        outState.putBoolean(RELOAD_MAIN_STATE, reloadMain)
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         val id = item.itemId
 
         if (id == android.R.id.home) {
-            finishSettingsActivity()
+            navigateBack()
             return true
         }
 
         return super.onOptionsItemSelected(item)
     }
 
+    private fun navigateBack() {
+        if (supportFragmentManager.backStackEntryCount > 0) {
+            supportFragmentManager.popBackStack()
+        } else {
+            finishSettingsActivity()
+        }
+    }
+
+    fun openSection(xmlRes: Int, titleRes: Int) {
+        supportFragmentManager.beginTransaction()
+            .replace(R.id.settings_container, SettingsFragment.newInstance(xmlRes, titleRes))
+            .addToBackStack(null)
+            .commit()
+    }
+
     private fun finishSettingsActivity() {
-        if (fragment.mReloadMain) {
+        if (reloadMain) {
             val intent = Intent()
             intent.putExtra(MainActivity.RESTART_ACTIVITY_INTENT, true)
             setResult(RESULT_OK, intent)
@@ -99,8 +114,6 @@ class SettingsActivity : CatimaAppCompatActivity() {
     }
 
     class SettingsFragment : PreferenceFragmentCompat() {
-        var mReloadMain: Boolean = false
-
         private lateinit var wearSyncPermissionRequester: WearSyncPermissionRequester
         private var currentDevicesDialog: AlertDialog? = null
         private var currentDevicesDialogIsBlocked: Boolean = false
@@ -127,6 +140,8 @@ class SettingsActivity : CatimaAppCompatActivity() {
         override fun onResume() {
             super.onResume()
             wearSyncPermissionRequester.synchronize()
+            requireActivity().setTitle(requireArguments().getInt(ARG_TITLE))
+            updateSectionSummaries()
             findPreference<Preference>(getString(R.string.settings_key_wear_sync_devices))?.let { updateWearSyncAllowedDevicesSummary(it) }
             findPreference<Preference>(getString(R.string.settings_key_wear_sync_blocked_devices))?.let { updateWearSyncBlockedDevicesSummary(it) }
             ContextCompat.registerReceiver(
@@ -145,9 +160,10 @@ class SettingsActivity : CatimaAppCompatActivity() {
         override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
             wearSyncPermissionRequester = WearSyncPermissionRequester(this, requireContext())
 
-            // Load the preferences from an XML resource
-            addPreferencesFromResource(R.xml.preferences)
+            addPreferencesFromResource(requireArguments().getInt(ARG_XML))
 
+            setupSections()
+            setupDataLinks()
             setupThemePreference()
             setupOledDarkPreference()
             setupDynamicColorsPreference()
@@ -160,7 +176,7 @@ class SettingsActivity : CatimaAppCompatActivity() {
 
         private fun setupThemePreference() {
             val themePreference = findPreference<ListPreference>(getString(R.string.settings_key_theme))
-            themePreference!!.setOnPreferenceChangeListener { _, o ->
+            themePreference?.setOnPreferenceChangeListener { _, o ->
                 when (o.toString()) {
                     getString(R.string.settings_key_light_theme) -> {
                         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
@@ -178,19 +194,19 @@ class SettingsActivity : CatimaAppCompatActivity() {
 
         private fun setupOledDarkPreference() {
             val oledDarkPreference = findPreference<Preference>(getString(R.string.settings_key_oled_dark))
-            oledDarkPreference!!.setOnPreferenceChangeListener { _, _ ->
+            oledDarkPreference?.setOnPreferenceChangeListener { _, _ ->
                 refreshActivity()
                 true
             }
         }
 
         private fun setupAppearancePreferences() {
-            findPreference<Preference>(getString(R.string.settings_key_app_background))!!.setOnPreferenceChangeListener { _, _ ->
+            findPreference<Preference>(getString(R.string.settings_key_app_background))?.setOnPreferenceChangeListener { _, _ ->
                 refreshActivity()
                 true
             }
 
-            findPreference<ListPreference>(getString(R.string.settings_key_theme_preset))!!.setOnPreferenceChangeListener { _, value ->
+            findPreference<ListPreference>(getString(R.string.settings_key_theme_preset))?.setOnPreferenceChangeListener { _, value ->
                 val prefs = preferenceManager.sharedPreferences!!
                 val theme: Int
                 val background: Int
@@ -242,7 +258,7 @@ class SettingsActivity : CatimaAppCompatActivity() {
         }
 
         private fun setupDynamicColorsPreference() {
-            val dynamicColorsPreference = findPreference<Preference>(getString(R.string.settings_key_dynamic_colors))!!
+            val dynamicColorsPreference = findPreference<Preference>(getString(R.string.settings_key_dynamic_colors)) ?: return
             dynamicColorsPreference.isVisible = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
             dynamicColorsPreference.setOnPreferenceChangeListener { _, _ ->
                 refreshActivity()
@@ -252,7 +268,7 @@ class SettingsActivity : CatimaAppCompatActivity() {
 
         private fun setupLocalePreference() {
             val localePreference =
-                findPreference<ListPreference>(getString(R.string.settings_key_locale))!!
+                findPreference<ListPreference>(getString(R.string.settings_key_locale)) ?: return
             localePreference.let {
                 val entryValues = it.entryValues
                 val entries = entryValues.map { entry ->
@@ -304,12 +320,12 @@ class SettingsActivity : CatimaAppCompatActivity() {
         private fun setupCrashReporterPreference() {
             // Hide crash reporter settings on builds it's not enabled on
             val crashReporterPreference = findPreference<Preference>("acra.enable")
-            crashReporterPreference!!.isVisible = BuildConfig.useAcraCrashReporter
+            crashReporterPreference?.isVisible = BuildConfig.useAcraCrashReporter
         }
 
         private fun setupWearSyncPreference() {
             val wearSyncPreference = findPreference<SwitchPreferenceCompat>(getString(R.string.settings_key_wear_sync))
-            wearSyncPreference!!.setOnPreferenceChangeListener { preference, newValue ->
+            wearSyncPreference?.setOnPreferenceChangeListener { preference, newValue ->
                 val enabled = newValue as Boolean
                 if (enabled) {
                     wearSyncPermissionRequester.onWearSyncChanged(true) { granted ->
@@ -328,15 +344,15 @@ class SettingsActivity : CatimaAppCompatActivity() {
         }
 
         private fun setupWearSyncDevicePreferences() {
-            val allowedPreference = findPreference<Preference>(getString(R.string.settings_key_wear_sync_devices))
-            allowedPreference!!.setOnPreferenceClickListener {
+            val allowedPreference = findPreference<Preference>(getString(R.string.settings_key_wear_sync_devices)) ?: return
+            allowedPreference.setOnPreferenceClickListener {
                 showWearSyncAllowedDevicesDialog()
                 true
             }
             updateWearSyncAllowedDevicesSummary(allowedPreference)
 
-            val blockedPreference = findPreference<Preference>(getString(R.string.settings_key_wear_sync_blocked_devices))
-            blockedPreference!!.setOnPreferenceClickListener {
+            val blockedPreference = findPreference<Preference>(getString(R.string.settings_key_wear_sync_blocked_devices)) ?: return
+            blockedPreference.setOnPreferenceClickListener {
                 showWearSyncBlockedDevicesDialog()
                 true
             }
@@ -497,8 +513,86 @@ class SettingsActivity : CatimaAppCompatActivity() {
         }
 
         private fun refreshActivity() {
-            mReloadMain = true
+            (activity as? SettingsActivity)?.reloadMain = true
             activity?.recreate()
+        }
+
+        private fun setupSections() {
+            val sections = listOf(
+                Triple("settings_section_look", R.xml.preferences_look, R.string.settings_category_title_appearance),
+                Triple("settings_section_cards", R.xml.preferences_cards, R.string.settings_section_cards),
+                Triple("settings_section_home", R.xml.preferences_home, R.string.settings_section_home),
+                Triple("settings_section_show", R.xml.preferences_show, R.string.settings_section_show),
+                Triple("settings_section_data", R.xml.preferences_data, R.string.settings_section_data)
+            )
+            sections.forEach { (key, xml, title) ->
+                findPreference<Preference>(key)?.setOnPreferenceClickListener {
+                    (activity as? SettingsActivity)?.openSection(xml, title)
+                    true
+                }
+            }
+        }
+
+        private fun setupDataLinks() {
+            mapOf(
+                "settings_link_groups" to ManageGroupsActivity::class.java,
+                "settings_link_import_export" to ImportExportActivity::class.java,
+                "settings_link_about" to AboutActivity::class.java
+            ).forEach { (key, cls) ->
+                findPreference<Preference>(key)?.setOnPreferenceClickListener {
+                    startActivity(Intent(requireContext(), cls))
+                    true
+                }
+            }
+        }
+
+        private fun listEntry(keyRes: Int, defaultRes: Int, valuesRes: Int, namesRes: Int): String {
+            val prefs = preferenceManager.sharedPreferences ?: return ""
+            val value = prefs.getString(getString(keyRes), getString(defaultRes))
+            val index = resources.getStringArray(valuesRes).indexOf(value)
+            val names = resources.getStringArray(namesRes)
+            return if (index in names.indices) names[index] else ""
+        }
+
+        private fun updateSectionSummaries() {
+            val prefs = preferenceManager.sharedPreferences ?: return
+            findPreference<Preference>("settings_section_look")?.summary = listOf(
+                listEntry(R.string.settings_key_theme, R.string.settings_key_system_theme, R.array.theme_values, R.array.theme_value_strings),
+                listEntry(R.string.settings_key_app_background, R.string.settings_key_bg_steel, R.array.app_background_values, R.array.app_background_value_strings)
+            ).filter { it.isNotEmpty() }.joinToString(", ")
+            val wearOn = prefs.getBoolean(getString(R.string.settings_key_wear_sync), false)
+            findPreference<Preference>("settings_section_cards")?.summary = getString(
+                R.string.settings_section_cards_summary,
+                getString(if (wearOn) R.string.settings_state_on else R.string.settings_state_off)
+            )
+            findPreference<Preference>("settings_section_home")?.summary = listOf(
+                listEntry(R.string.settings_key_card_list_style, R.string.settings_key_card_list_style_stack, R.array.card_list_style_values, R.array.card_list_style_value_strings),
+                listEntry(R.string.settings_key_stack_density, R.string.settings_key_density_normal, R.array.stack_density_values, R.array.stack_density_value_strings)
+            ).filter { it.isNotEmpty() }.joinToString(", ")
+            val showParts = mutableListOf<String>()
+            if (prefs.getBoolean(getString(R.string.settings_key_display_barcode_max_brightness), true)) {
+                showParts.add(getString(R.string.settings_summary_max_brightness))
+            }
+            if (prefs.getBoolean(getString(R.string.settings_key_keep_screen_on), true)) {
+                showParts.add(getString(R.string.settings_summary_screen_on))
+            }
+            findPreference<Preference>("settings_section_show")?.summary =
+                if (showParts.isEmpty()) getString(R.string.settings_summary_default) else showParts.joinToString(", ")
+            findPreference<Preference>("settings_section_data")?.summary = getString(R.string.settings_section_data_summary)
+        }
+
+        companion object {
+            private const val ARG_XML = "xml"
+            private const val ARG_TITLE = "title"
+
+            fun newInstance(xmlRes: Int, titleRes: Int): SettingsFragment {
+                val fragment = SettingsFragment()
+                fragment.arguments = Bundle().apply {
+                    putInt(ARG_XML, xmlRes)
+                    putInt(ARG_TITLE, titleRes)
+                }
+                return fragment
+            }
         }
     }
 

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <ListPreference
+        android:defaultValue="@string/settings_key_card_list_style_stack"
+        android:entries="@array/card_list_style_value_strings"
+        android:entryValues="@array/card_list_style_values"
+        android:key="@string/settings_key_card_list_style"
+        android:title="@string/settings_card_list_style"
+        app:iconSpaceReserved="false"
+        app:singleLineTitle="false"
+        app:useSimpleSummaryProvider="true" />
+
+    <ListPreference
+        android:defaultValue="@string/settings_key_density_normal"
+        android:entries="@array/stack_density_value_strings"
+        android:entryValues="@array/stack_density_values"
+        android:key="@string/settings_key_stack_density"
+        android:title="@string/settings_stack_density"
+        app:iconSpaceReserved="false"
+        app:singleLineTitle="false"
+        app:useSimpleSummaryProvider="true" />
+
+    <ListPreference
+        android:key="@string/setting_key_column_count_portrait"
+        android:title="@string/settings_column_count_portrait"
+        android:defaultValue="@string/settings_key_automatic_column_count"
+        android:entries="@array/column_count_portrait_value_strings"
+        android:entryValues="@array/column_count_portrait_values"
+        app:iconSpaceReserved="false"
+        app:singleLineTitle="false"
+        app:useSimpleSummaryProvider="true" />
+
+    <ListPreference
+        android:key="@string/setting_key_column_count_landscape"
+        android:title="@string/settings_column_count_landscape"
+        android:defaultValue="@string/settings_key_automatic_column_count"
+        android:entries="@array/column_count_landscape_value_strings"
+        android:entryValues="@array/column_count_landscape_values"
+        app:iconSpaceReserved="false"
+        app:singleLineTitle="false"
+        app:useSimpleSummaryProvider="true" />
+</PreferenceScreen>

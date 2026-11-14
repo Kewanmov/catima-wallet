@@ -453,4 +453,16 @@
     <string name="wear_bt_failed_foreground_notification_title">Failed to start Wear OS sync service</string>
     <string name="wear_bt_critical_error_channel_name">Wear OS sync critical error</string>
     <string name="android_blocked_startup">Android blocked starting the Wear OS service</string>
+    <string name="settings_section_cards">Cards</string>
+    <string name="settings_section_home">Home screen</string>
+    <string name="settings_section_show">Card display</string>
+    <string name="settings_section_data">Data</string>
+    <string name="settings_import_export_summary">Back up or move your cards</string>
+    <string name="settings_section_cards_summary">Wear OS: %1$s</string>
+    <string name="settings_section_data_summary">Groups, import, export, language</string>
+    <string name="settings_state_on">on</string>
+    <string name="settings_state_off">off</string>
+    <string name="settings_summary_max_brightness">Max brightness</string>
+    <string name="settings_summary_screen_on">screen stays on</string>
+    <string name="settings_summary_default">Default</string>
 </resources>

@@ -2,213 +2,42 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <PreferenceCategory
+    <ListPreference
+        android:entries="@array/theme_preset_value_strings"
+        android:entryValues="@array/theme_preset_values"
+        android:key="@string/settings_key_theme_preset"
+        android:title="@string/settings_theme_preset"
+        android:summary="@string/settings_theme_preset_summary"
+        app:iconSpaceReserved="false"
+        app:singleLineTitle="false" />
+
+    <Preference
+        android:key="settings_section_look"
         android:title="@string/settings_category_title_appearance"
-        app:iconSpaceReserved="false">
+        android:icon="@drawable/ic_settings_section_look"
+        app:singleLineTitle="false" />
 
-        <ListPreference
-            android:entries="@array/theme_preset_value_strings"
-            android:entryValues="@array/theme_preset_values"
-            android:key="@string/settings_key_theme_preset"
-            android:title="@string/settings_theme_preset"
-            android:summary="@string/settings_theme_preset_summary"
-            app:iconSpaceReserved="false"
-            app:singleLineTitle="false" />
+    <Preference
+        android:key="settings_section_cards"
+        android:title="@string/settings_section_cards"
+        android:icon="@drawable/ic_settings_section_cards"
+        app:singleLineTitle="false" />
 
-        <ListPreference
-            android:defaultValue="@string/settings_key_system_theme"
-            android:entries="@array/theme_value_strings"
-            android:entryValues="@array/theme_values"
-            android:key="@string/settings_key_theme"
-            android:title="@string/settings_theme"
-            app:iconSpaceReserved="false"
-            app:singleLineTitle="false"
-            app:useSimpleSummaryProvider="true" />
+    <Preference
+        android:key="settings_section_home"
+        android:title="@string/settings_section_home"
+        android:icon="@drawable/ic_settings_section_home"
+        app:singleLineTitle="false" />
 
-        <SwitchPreferenceCompat
-            android:widgetLayout="@layout/preference_material_switch"
-            android:defaultValue="false"
-            android:key="@string/settings_key_oled_dark"
-            android:summary="@string/settings_oled_dark_summary"
-            android:title="@string/settings_oled_dark"
-            app:iconSpaceReserved="false"
-            app:singleLineTitle="false" />
+    <Preference
+        android:key="settings_section_show"
+        android:title="@string/settings_section_show"
+        android:icon="@drawable/ic_settings_section_show"
+        app:singleLineTitle="false" />
 
-        <ListPreference
-            android:defaultValue="@string/settings_key_card_list_style_stack"
-            android:entries="@array/card_list_style_value_strings"
-            android:entryValues="@array/card_list_style_values"
-            android:key="@string/settings_key_card_list_style"
-            android:title="@string/settings_card_list_style"
-            app:iconSpaceReserved="false"
-            app:singleLineTitle="false"
-            app:useSimpleSummaryProvider="true" />
-
-        <SwitchPreferenceCompat
-            android:widgetLayout="@layout/preference_material_switch"
-            android:defaultValue="false"
-            android:key="@string/settings_key_dynamic_colors"
-            android:summary="@string/settings_dynamic_colors_summary"
-            android:title="@string/settings_dynamic_colors"
-            app:iconSpaceReserved="false"
-            app:singleLineTitle="false" />
-
-        <ListPreference
-            android:defaultValue="@string/settings_key_bg_steel"
-            android:entries="@array/app_background_value_strings"
-            android:entryValues="@array/app_background_values"
-            android:key="@string/settings_key_app_background"
-            android:title="@string/settings_app_background"
-            app:iconSpaceReserved="false"
-            app:singleLineTitle="false"
-            app:useSimpleSummaryProvider="true" />
-
-        <ListPreference
-            android:defaultValue="@string/settings_key_density_normal"
-            android:entries="@array/stack_density_value_strings"
-            android:entryValues="@array/stack_density_values"
-            android:key="@string/settings_key_stack_density"
-            android:title="@string/settings_stack_density"
-            app:iconSpaceReserved="false"
-            app:singleLineTitle="false"
-            app:useSimpleSummaryProvider="true" />
-    </PreferenceCategory>
-
-    <PreferenceCategory
-        android:title="@string/settings_category_title_general"
-        app:iconSpaceReserved="false">
-
-
-        <ListPreference
-            android:defaultValue=""
-            android:entries="@array/locale_values"
-            android:entryValues="@array/locale_values"
-            android:key="@string/settings_key_locale"
-            android:title="@string/settings_locale"
-            app:iconSpaceReserved="false"
-            app:singleLineTitle="false"
-            app:useSimpleSummaryProvider="true" />
-
-        <SwitchPreferenceCompat
-            android:widgetLayout="@layout/preference_material_switch"
-            android:defaultValue="true"
-            android:key="acra.enable"
-            android:title="@string/pref_enable_acra"
-            android:summary="@string/pref_enable_acra_summary"
-            app:iconSpaceReserved="false"
-            app:singleLineTitle="false"/>
-    </PreferenceCategory>
-
-    <PreferenceCategory
-        android:title="@string/settings_category_title_cards_overview"
-        app:iconSpaceReserved="false">
-
-        <ListPreference
-            android:key="@string/setting_key_column_count_portrait"
-            android:title="@string/settings_column_count_portrait"
-            android:defaultValue="@string/settings_key_automatic_column_count"
-            android:entries="@array/column_count_portrait_value_strings"
-            android:entryValues="@array/column_count_portrait_values"
-            app:iconSpaceReserved="false"
-            app:singleLineTitle="false"
-            app:useSimpleSummaryProvider="true" />
-
-        <ListPreference
-            android:key="@string/setting_key_column_count_landscape"
-            android:title="@string/settings_column_count_landscape"
-            android:defaultValue="@string/settings_key_automatic_column_count"
-            android:entries="@array/column_count_landscape_value_strings"
-            android:entryValues="@array/column_count_landscape_values"
-            app:iconSpaceReserved="false"
-            app:singleLineTitle="false"
-            app:useSimpleSummaryProvider="true" />
-    </PreferenceCategory>
-
-    <PreferenceCategory
-        android:title="@string/settings_category_title_cards"
-        app:iconSpaceReserved="false">
-
-        <SwitchPreferenceCompat
-            android:widgetLayout="@layout/preference_material_switch"
-            android:defaultValue="false"
-            android:key="@string/settings_key_use_volume_keys_navigation"
-            android:summary="@string/settings_use_volume_keys_navigation_summary"
-            android:title="@string/settings_use_volume_keys_navigation"
-            app:iconSpaceReserved="false"
-            app:singleLineTitle="false" />
-
-        <SwitchPreferenceCompat
-            android:widgetLayout="@layout/preference_material_switch"
-            android:defaultValue="true"
-            android:key="@string/settings_key_display_barcode_max_brightness"
-            android:summary="@string/settings_display_barcode_max_brightness_summary"
-            android:title="@string/settings_display_barcode_max_brightness"
-            app:iconSpaceReserved="false"
-            app:singleLineTitle="false" />
-
-        <SwitchPreferenceCompat
-            android:widgetLayout="@layout/preference_material_switch"
-            android:defaultValue="true"
-            android:key="@string/settings_key_keep_screen_on"
-            android:summary="@string/settings_keep_screen_on_summary"
-            android:title="@string/settings_keep_screen_on"
-            app:iconSpaceReserved="false"
-            app:singleLineTitle="false" />
-
-        <SwitchPreferenceCompat
-            android:widgetLayout="@layout/preference_material_switch"
-            android:defaultValue="true"
-            android:key="@string/settings_key_disable_lockscreen_while_viewing_card"
-            android:summary="@string/settings_disable_lockscreen_while_viewing_card_summary"
-            android:title="@string/settings_disable_lockscreen_while_viewing_card"
-            app:iconSpaceReserved="false"
-            app:singleLineTitle="false" />
-
-        <SwitchPreferenceCompat
-            android:widgetLayout="@layout/preference_material_switch"
-            android:defaultValue="true"
-            android:key="@string/settings_key_disable_nfc_while_viewing_card"
-            android:summary="@string/settings_disable_nfc_while_viewing_card_summary"
-            android:title="@string/settings_disable_nfc_while_viewing_card"
-            app:iconSpaceReserved="false"
-            app:singleLineTitle="false" />
-    </PreferenceCategory>
-
-    <PreferenceCategory
-        android:title="@string/settings_category_title_smartwatch"
-        app:iconSpaceReserved="false">
-
-        <SwitchPreferenceCompat
-            android:widgetLayout="@layout/preference_material_switch"
-            android:defaultValue="true"
-            android:key="@string/settings_key_allow_content_provider_read"
-            android:summary="@string/settings_allow_content_provider_read_summary"
-            android:title="@string/settings_allow_content_provider_read_title"
-            app:iconSpaceReserved="false"
-            app:singleLineTitle="false" />
-
-        <SwitchPreferenceCompat
-            android:widgetLayout="@layout/preference_material_switch"
-            android:defaultValue="false"
-            android:key="@string/settings_key_wear_sync"
-            android:summary="@string/settings_wear_sync_summary"
-            android:title="@string/settings_wear_sync"
-            app:iconSpaceReserved="false"
-            app:singleLineTitle="false" />
-
-        <Preference
-            android:key="@string/settings_key_wear_sync_devices"
-            android:title="@string/settings_wear_sync_devices"
-            android:summary="@string/settings_wear_sync_devices_summary"
-            app:iconSpaceReserved="false"
-            app:singleLineTitle="false" />
-
-        <Preference
-            android:key="@string/settings_key_wear_sync_blocked_devices"
-            android:title="@string/settings_wear_sync_blocked_devices"
-            android:summary="@string/settings_wear_sync_blocked_devices_summary"
-            app:iconSpaceReserved="false"
-            app:singleLineTitle="false" />
-    </PreferenceCategory>
-
+    <Preference
+        android:key="settings_section_data"
+        android:title="@string/settings_section_data"
+        android:icon="@drawable/ic_settings_section_data"
+        app:singleLineTitle="false" />
 </PreferenceScreen>
