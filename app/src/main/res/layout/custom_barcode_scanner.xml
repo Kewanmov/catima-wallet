@@ -9,6 +9,7 @@
         android:layout_gravity="end|bottom"
         app:icon="@drawable/ic_baseline_unfold_more_24"
         android:text="@string/action_more_options"
+        android:visibility="gone"
         android:layout_margin="16dp" />
 
     <com.journeyapps.barcodescanner.BarcodeView

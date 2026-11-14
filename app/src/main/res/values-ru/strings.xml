@@ -458,4 +458,10 @@
     <string name="reorder_move_down">Опустить <xliff:g>%s</xliff:g></string>
     <string name="sort_by_custom">Свой порядок</string>
     <string name="clear_search">Очистить поиск</string>
+    <string name="add_card_title">Новая карта</string>
+    <string name="scan_hint">Наведите камеру на штрихкод карты</string>
+    <string name="scan_option_image">Из картинки</string>
+    <string name="scan_option_pdf">Из PDF</string>
+    <string name="scan_option_manual">Ввести вручную</string>
+    <string name="scan_option_pkpass">Из .pkpass</string>
 </resources>

@@ -93,13 +93,20 @@ class ScanActivity : CatimaAppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ScanActivityBinding.inflate(layoutInflater)
         customBarcodeScannerBinding = CustomBarcodeScannerBinding.bind(binding.zxingBarcodeScanner)
-        setTitle(R.string.scanCardBarcode)
+        setTitle(R.string.add_card_title)
         setContentView(binding.root)
         Utils.applyWindowInsets(binding.root)
         setSupportActionBar(binding.toolbar)
         enableToolbarBackButton()
+        binding.toolbar.isTitleCentered = true
 
         extractIntentFields(intent)
+
+        binding.optionImage.setOnClickListener { setScannerActive(false); addFromImage() }
+        binding.optionPdf.setOnClickListener { setScannerActive(false); addFromPdf() }
+        binding.optionManual.setOnClickListener { setScannerActive(false); addManually() }
+        binding.optionPkpass.setOnClickListener { setScannerActive(false); addFromPkPass() }
+        binding.optionWithoutBarcode.setOnClickListener { setScannerActive(false); addWithoutBarcode() }
 
         manualAddLauncher =
             registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->

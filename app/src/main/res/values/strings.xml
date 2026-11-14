@@ -531,4 +531,10 @@
     <string name="reorder_move_down">Move <xliff:g>%s</xliff:g> down</string>
     <string name="sort_by_custom">Custom order</string>
     <string name="clear_search">Clear search</string>
+    <string name="add_card_title">New card</string>
+    <string name="scan_hint">Point the camera at the barcode on the card</string>
+    <string name="scan_option_image">From image</string>
+    <string name="scan_option_pdf">From PDF</string>
+    <string name="scan_option_manual">Enter manually</string>
+    <string name="scan_option_pkpass">From .pkpass</string>
 </resources>
