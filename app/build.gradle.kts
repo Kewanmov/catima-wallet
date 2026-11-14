@@ -37,7 +37,7 @@ android {
 
     val signingProps = Properties().apply {
         val file = rootProject.file("local.properties")
-        if (file.exists()) file.inputStream().use { load(it) }
+        if (file.exists()) file.reader(Charsets.UTF_8).use { load(it) }
     }
     val releaseStoreFile = signingProps.getProperty("release.storeFile") ?: System.getenv("CATIMA_RELEASE_STORE_FILE")
 
