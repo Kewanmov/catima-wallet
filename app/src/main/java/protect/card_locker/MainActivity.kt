@@ -66,7 +66,6 @@ class MainActivity : CatimaAppCompatActivity(), CardAdapterListener {
     private var selectedTab: Int = 0
     private lateinit var groupsTabLayout: TabLayout
     private lateinit var mUpdateLoyaltyCardListRunnable: Runnable
-    private lateinit var mBarcodeScannerLauncher: ActivityResultLauncher<Intent>
     private lateinit var mSettingsLauncher: ActivityResultLauncher<Intent>
     private lateinit var mWearSyncPermissionRequester: WearSyncPermissionRequester
 
@@ -316,21 +315,6 @@ class MainActivity : CatimaAppCompatActivity(), CardAdapterListener {
             updateLoyaltyCardList(false)
         }
 
-        mBarcodeScannerLauncher = registerForActivityResult(
-            StartActivityForResult(),
-            ActivityResultCallback registerForActivityResult@{ result: ActivityResult? ->
-                // Exit early if the user cancelled the scan (pressed back/home)
-                if (result == null || result.resultCode != RESULT_OK) {
-                    return@registerForActivityResult
-                }
-
-                startActivity(
-                    Intent(applicationContext, LoyaltyCardEditActivity::class.java).apply {
-                        putExtras(result.data!!.extras!!)
-                    }
-                )
-            })
-
         mSettingsLauncher = registerForActivityResult(
             StartActivityForResult()
         ) { result: ActivityResult? ->
@@ -407,9 +391,10 @@ class MainActivity : CatimaAppCompatActivity(), CardAdapterListener {
         // End of active tab logic
 
         binding.fabAdd.setOnClickListener {
-            mBarcodeScannerLauncher.launch(
-                Intent(applicationContext, ScanActivity::class.java).apply {
+            startActivity(
+                Intent(applicationContext, LoyaltyCardEditActivity::class.java).apply {
                     putExtras(Bundle().apply {
+                        putBoolean(LoyaltyCardEditActivity.BUNDLE_NEW_CARD, true)
                         if (selectedTab != 0) {
                             putString(
                                 LoyaltyCardEditActivity.BUNDLE_ADDGROUP,

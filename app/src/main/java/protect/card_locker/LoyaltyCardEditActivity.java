@@ -118,6 +118,7 @@ public class LoyaltyCardEditActivity extends CatimaAppCompatActivity implements 
     public static final String BUNDLE_UPDATE = "update";
     public static final String BUNDLE_OPEN_SET_ICON_MENU = "openSetIconMenu";
     public static final String BUNDLE_ADDGROUP = "addGroup";
+    public static final String BUNDLE_NEW_CARD = "newCard";
 
     ImageView thumbnail;
     ImageView thumbnailEditIcon;
@@ -682,6 +683,18 @@ public class LoyaltyCardEditActivity extends CatimaAppCompatActivity implements 
                     return;
                 }
 
+                if (binding.newCardSources.getVisibility() == View.VISIBLE && storeFieldEdit.getText().toString().trim().isEmpty() && cardIdFieldView.getText().toString().trim().isEmpty() && noteFieldEdit.getText().toString().trim().isEmpty()) {
+                    Intent restart = new Intent(getApplicationContext(), LoyaltyCardEditActivity.class);
+                    restart.putExtras(resultIntentBundle);
+                    if (viewModel.getAddGroup() != null) {
+                        restart.putExtra(BUNDLE_ADDGROUP, viewModel.getAddGroup());
+                    }
+                    startActivity(restart);
+                    finish();
+                    return;
+                }
+                binding.newCardSources.setVisibility(View.GONE);
+
                 LoyaltyCard loyaltyCard = viewModel.getLoyaltyCard();
                 loyaltyCard.updateFromBundle(resultIntentBundle, false);
                 viewModel.setLoyaltyCard(loyaltyCard);
@@ -818,7 +831,7 @@ public class LoyaltyCardEditActivity extends CatimaAppCompatActivity implements 
         if (viewModel.getUpdateLoyaltyCard()) {
             setTitle(R.string.editCardTitle);
         } else {
-            setTitle(R.string.addCardTitle);
+            setTitle(getIntent().getBooleanExtra(BUNDLE_NEW_CARD, false) ? R.string.add_card_title : R.string.addCardTitle);
         }
 
         boolean hadChanges = viewModel.getHasChanged();
@@ -902,6 +915,16 @@ public class LoyaltyCardEditActivity extends CatimaAppCompatActivity implements 
         generateBarcode();
 
         enterButton.setOnClickListener(new EditCardIdAndBarcode());
+
+        Bundle startExtras = getIntent().getExtras();
+        boolean newCardMode = startExtras != null && startExtras.getBoolean(BUNDLE_NEW_CARD, false);
+        binding.newCardSources.setVisibility(newCardMode ? View.VISIBLE : View.GONE);
+        binding.newCardScan.setOnClickListener(v -> launchScanner(null));
+        binding.newCardFile.setOnClickListener(v -> new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.new_card_from_file)
+                .setItems(new CharSequence[]{getString(R.string.scan_option_image), getString(R.string.scan_option_pdf), getString(R.string.scan_option_pkpass)}, (dialog, which) ->
+                        launchScanner(which == 0 ? ScanActivity.SOURCE_IMAGE : which == 1 ? ScanActivity.SOURCE_PDF : ScanActivity.SOURCE_PKPASS))
+                .show());
         barcodeImage.setOnClickListener(new EditCardIdAndBarcode());
 
         cardImageFrontHolder.setOnClickListener(new ChooseCardImage());
@@ -1206,6 +1229,15 @@ public class LoyaltyCardEditActivity extends CatimaAppCompatActivity implements 
             barcodeImageLayout.setVisibility(View.GONE);
             Toast.makeText(LoyaltyCardEditActivity.this, getString(R.string.wrongValueForBarcodeType), Toast.LENGTH_LONG).show();
         }
+    }
+
+    private void launchScanner(String source) {
+        Intent i = new Intent(getApplicationContext(), ScanActivity.class);
+        i.putExtra(ScanActivity.EXTRA_FROM_FORM, true);
+        if (source != null) {
+            i.putExtra(ScanActivity.EXTRA_SOURCE, source);
+        }
+        mCardIdAndBarCodeEditorLauncher.launch(i);
     }
 
     class EditCardIdAndBarcode implements View.OnClickListener {

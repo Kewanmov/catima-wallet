@@ -56,6 +56,11 @@ class ScanActivity : CatimaAppCompatActivity() {
 
     companion object {
         private const val TAG = "Catima"
+        const val EXTRA_SOURCE = "scanSource"
+        const val EXTRA_FROM_FORM = "scanFromForm"
+        const val SOURCE_IMAGE = "image"
+        const val SOURCE_PDF = "pdf"
+        const val SOURCE_PKPASS = "pkpass"
 
         private const val MEDIUM_SCALE_FACTOR_DIP = 460
         private const val COMPAT_SCALE_FACTOR_DIP = 320
@@ -71,6 +76,7 @@ class ScanActivity : CatimaAppCompatActivity() {
     private lateinit var barcodeScannerView: DecoratedBarcodeView
     private var cardId: String? = null
     private var addGroup: String? = null
+    private var startSource: String? = null
     private var torch = false
 
     private lateinit var manualAddLauncher: ActivityResultLauncher<Intent>
@@ -86,6 +92,7 @@ class ScanActivity : CatimaAppCompatActivity() {
         val b = intent.extras
         cardId = b?.getString(LoyaltyCard.BUNDLE_LOYALTY_CARD_CARD_ID)
         addGroup = b?.getString(LoyaltyCardEditActivity.BUNDLE_ADDGROUP)
+        startSource = b?.getString(EXTRA_SOURCE)
         Log.d(TAG, "Scan activity: id=$cardId")
     }
 
@@ -93,7 +100,7 @@ class ScanActivity : CatimaAppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ScanActivityBinding.inflate(layoutInflater)
         customBarcodeScannerBinding = CustomBarcodeScannerBinding.bind(binding.zxingBarcodeScanner)
-        setTitle(R.string.add_card_title)
+        setTitle(if (intent.getBooleanExtra(EXTRA_FROM_FORM, false)) R.string.scanCardBarcode else R.string.add_card_title)
         setContentView(binding.root)
         Utils.applyWindowInsets(binding.root)
         setSupportActionBar(binding.toolbar)
@@ -229,6 +236,14 @@ class ScanActivity : CatimaAppCompatActivity() {
 
             override fun possibleResultPoints(resultPoints: List<ResultPoint?>?) {}
         })
+
+        if (savedInstanceState == null) {
+            when (startSource) {
+                SOURCE_IMAGE -> { setScannerActive(false); addFromImage() }
+                SOURCE_PDF -> { setScannerActive(false); addFromPdf() }
+                SOURCE_PKPASS -> { setScannerActive(false); addFromPkPass() }
+            }
+        }
     }
 
     override fun onResume() {
@@ -332,6 +347,11 @@ class ScanActivity : CatimaAppCompatActivity() {
 
     private fun handleActivityResult(requestCode: Int, resultCode: Int, intent: Intent?) {
         super.onActivityResult(resultCode, resultCode, intent)
+
+        if (startSource != null && resultCode != RESULT_OK) {
+            finish()
+            return
+        }
 
         lifecycleScope.launch(Dispatchers.IO) {
             val parseResultList =

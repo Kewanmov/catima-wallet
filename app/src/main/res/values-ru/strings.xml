@@ -464,4 +464,6 @@
     <string name="scan_option_pdf">Из PDF</string>
     <string name="scan_option_manual">Ввести вручную</string>
     <string name="scan_option_pkpass">Из .pkpass</string>
+    <string name="new_card_scan_camera">Сканировать камерой</string>
+    <string name="new_card_from_file">Из картинки или PDF</string>
 </resources>

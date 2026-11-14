@@ -537,4 +537,6 @@
     <string name="scan_option_pdf">From PDF</string>
     <string name="scan_option_manual">Enter manually</string>
     <string name="scan_option_pkpass">From .pkpass</string>
+    <string name="new_card_scan_camera">Scan with camera</string>
+    <string name="new_card_from_file">From image or PDF</string>
 </resources>

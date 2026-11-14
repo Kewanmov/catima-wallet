@@ -69,6 +69,40 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
+            <LinearLayout
+                android:id="@+id/newCardSources"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="4dp"
+                android:layout_marginEnd="20dp"
+                android:layout_marginBottom="12dp"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/newCardScan"
+                    style="@style/Widget.Catima.ScanOption"
+                    android:layout_marginEnd="5dp">
+
+                    <TextView
+                        style="@style/Widget.Catima.ScanOptionText"
+                        android:drawableTop="@drawable/ic_scan_24"
+                        android:text="@string/new_card_scan_camera" />
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/newCardFile"
+                    style="@style/Widget.Catima.ScanOption"
+                    android:layout_marginStart="5dp">
+
+                    <TextView
+                        style="@style/Widget.Catima.ScanOptionText"
+                        android:drawableTop="@drawable/baseline_image_24"
+                        android:text="@string/new_card_from_file" />
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/editPreviewCard"
                 android:layout_width="match_parent"
@@ -561,9 +595,10 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="8dp"
                                 android:layout_marginEnd="8dp"
-                                android:layout_marginBottom="4dp"
+                                android:layout_marginTop="8dp"
+                                android:layout_marginBottom="10dp"
                                 android:text="@string/frontImageDescription"
-                                android:textAppearance="?attr/textAppearanceHeadlineSmall"
+                                android:textAppearance="?attr/textAppearanceBodyMedium"
                                 android:gravity="center"
                                 app:layout_constraintTop_toBottomOf="@id/frontImage"
                                 app:layout_constraintBottom_toBottomOf="parent"
@@ -609,9 +644,10 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="8dp"
                                 android:layout_marginEnd="8dp"
-                                android:layout_marginBottom="4dp"
+                                android:layout_marginTop="8dp"
+                                android:layout_marginBottom="10dp"
                                 android:text="@string/backImageDescription"
-                                android:textAppearance="?attr/textAppearanceHeadlineSmall"
+                                android:textAppearance="?attr/textAppearanceBodyMedium"
                                 android:gravity="center"
                                 app:layout_constraintTop_toBottomOf="@id/backImage"
                                 app:layout_constraintBottom_toBottomOf="parent"

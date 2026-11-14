@@ -261,13 +261,15 @@ public class MainActivityTest {
     }
 
     @Test
-    public void clickAddStartsScan() {
+    public void clickAddOpensNewCardForm() {
         final MainActivity activity = Robolectric.setupActivity(MainActivity.class);
 
         activity.findViewById(R.id.fabAdd).performClick();
 
         ShadowActivity shadowActivity = shadowOf(activity);
-        assertEquals(shadowActivity.peekNextStartedActivityForResult().intent.getComponent(), new ComponentName(activity, ScanActivity.class));
+        Intent next = shadowActivity.peekNextStartedActivity();
+        assertEquals(next.getComponent(), new ComponentName(activity, LoyaltyCardEditActivity.class));
+        assertTrue(next.getBooleanExtra(LoyaltyCardEditActivity.BUNDLE_NEW_CARD, false));
     }
 
     @Test
