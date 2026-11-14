@@ -950,14 +950,6 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
                 menu.findItem(R.id.action_star_unstar).setIcon(R.drawable.ic_unstarred);
                 menu.findItem(R.id.action_star_unstar).setTitle(R.string.star);
             }
-
-            if (loyaltyCard.archiveStatus != 0) {
-                menu.findItem(R.id.action_unarchive).setVisible(true);
-                menu.findItem(R.id.action_archive).setVisible(false);
-            } else {
-                menu.findItem(R.id.action_unarchive).setVisible(false);
-                menu.findItem(R.id.action_archive).setVisible(true);
-            }
         }
 
         return true;

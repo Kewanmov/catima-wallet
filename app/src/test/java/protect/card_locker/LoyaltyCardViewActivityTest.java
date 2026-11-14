@@ -1102,7 +1102,7 @@ public class LoyaltyCardViewActivityTest {
         assertTrue(menu != null);
 
         // The star, edit and overflow options should be present
-        assertEquals(menu.size(), 3);
+        assertEquals(menu.size(), 8);
 
         assertEquals("Edit", menu.findItem(R.id.action_edit).getTitle().toString());
         assertEquals("Share", menu.findItem(R.id.action_share).getTitle().toString());
@@ -1263,7 +1263,7 @@ public class LoyaltyCardViewActivityTest {
         assertTrue(menu != null);
 
         // The star, edit and overflow options should be present
-        assertEquals(menu.size(), 3);
+        assertEquals(menu.size(), 8);
 
         assertEquals("Add to favorites", menu.findItem(R.id.action_star_unstar).getTitle().toString());
 
