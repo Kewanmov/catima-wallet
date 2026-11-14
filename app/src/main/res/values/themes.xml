@@ -150,9 +150,62 @@
 
     <!-- Splash Screen Theme-->
     <style name="Theme.App.Starting" parent="Theme.SplashScreen">
-        <item name="windowSplashScreenBackground">@color/ic_launcher_background</item>
+        <item name="windowSplashScreenBackground">@color/splash_bg_steel</item>
+        <item name="windowSplashScreenIconBackgroundColor">@color/ic_launcher_background</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
         <item name="postSplashScreenTheme">@style/AppTheme</item>
+    </style>
+
+    <style name="Theme.App.Starting.Sand">
+        <item name="windowSplashScreenBackground">@color/splash_bg_sand</item>
+    </style>
+
+    <style name="Theme.App.Starting.Mint">
+        <item name="windowSplashScreenBackground">@color/splash_bg_mint</item>
+    </style>
+
+    <style name="Theme.App.Starting.Lavender">
+        <item name="windowSplashScreenBackground">@color/splash_bg_lavender</item>
+    </style>
+
+    <style name="Theme.App.Starting.Sky">
+        <item name="windowSplashScreenBackground">@color/splash_bg_sky</item>
+    </style>
+
+    <style name="Theme.App.Starting.Rose">
+        <item name="windowSplashScreenBackground">@color/splash_bg_rose</item>
+    </style>
+
+    <style name="Theme.App.Starting.Peach">
+        <item name="windowSplashScreenBackground">@color/splash_bg_peach</item>
+    </style>
+
+    <style name="Theme.App.Starting.Lemon">
+        <item name="windowSplashScreenBackground">@color/splash_bg_lemon</item>
+    </style>
+
+    <style name="Theme.App.Starting.Sage">
+        <item name="windowSplashScreenBackground">@color/splash_bg_sage</item>
+    </style>
+
+    <style name="Theme.App.Starting.Ocean">
+        <item name="windowSplashScreenBackground">@color/splash_bg_ocean</item>
+    </style>
+
+    <style name="Theme.App.Starting.Lilac">
+        <item name="windowSplashScreenBackground">@color/splash_bg_lilac</item>
+    </style>
+
+    <style name="Theme.App.Starting.Graphite">
+        <item name="windowSplashScreenBackground">@color/splash_bg_graphite</item>
+    </style>
+
+    <style name="Theme.App.Starting.Oled">
+        <item name="windowSplashScreenBackground">@color/splash_bg_oled</item>
+    </style>
+
+    <style name="Theme.App.Starting.Dynamic">
+        <item name="windowSplashScreenBackground">@color/splash_bg_dynamic</item>
     </style>
 
     <style name="AppTheme.Transparent" parent="AppTheme.NoActionBar">

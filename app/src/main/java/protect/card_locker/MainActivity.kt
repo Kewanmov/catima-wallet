@@ -360,6 +360,9 @@ class MainActivity : CatimaAppCompatActivity(), CardAdapterListener {
 
     override fun onResume() {
         super.onResume()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            splashScreen.setSplashScreenTheme(AppBackgrounds.splashThemeFor(Settings(this), Utils.isDarkModeEnabled(this)))
+        }
 
         if (mCurrentActionMode != null) {
             mAdapter.clearSelections()

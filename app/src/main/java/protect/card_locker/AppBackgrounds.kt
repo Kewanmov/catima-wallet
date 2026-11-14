@@ -1,6 +1,7 @@
 package protect.card_locker
 
 import android.graphics.Color
+import protect.card_locker.preferences.Settings
 
 object AppBackgrounds {
     data class Background(val key: String, val lightBg: Int, val lightSurface: Int, val darkBg: Int, val darkSurface: Int)
@@ -47,5 +48,25 @@ object AppBackgrounds {
         "lilac" -> R.style.AppBackground_Lilac
         "graphite" -> R.style.AppBackground_Graphite
         else -> 0
+    }
+
+    @JvmStatic
+    fun splashThemeFor(settings: Settings, dark: Boolean): Int = when {
+        dark && settings.oledDark -> R.style.Theme_App_Starting_Oled
+        settings.dynamicColors -> R.style.Theme_App_Starting_Dynamic
+        else -> when (settings.appBackground) {
+            "sand" -> R.style.Theme_App_Starting_Sand
+            "mint" -> R.style.Theme_App_Starting_Mint
+            "lavender" -> R.style.Theme_App_Starting_Lavender
+            "sky" -> R.style.Theme_App_Starting_Sky
+            "rose" -> R.style.Theme_App_Starting_Rose
+            "peach" -> R.style.Theme_App_Starting_Peach
+            "lemon" -> R.style.Theme_App_Starting_Lemon
+            "sage" -> R.style.Theme_App_Starting_Sage
+            "ocean" -> R.style.Theme_App_Starting_Ocean
+            "lilac" -> R.style.Theme_App_Starting_Lilac
+            "graphite" -> R.style.Theme_App_Starting_Graphite
+            else -> R.style.Theme_App_Starting
+        }
     }
 }

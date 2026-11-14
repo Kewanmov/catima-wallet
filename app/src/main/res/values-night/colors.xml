@@ -2,4 +2,18 @@
 <resources>
     <color name="card_view_warn_bg">#3B1A18</color>
     <color name="card_view_warn_text">#F9DEDC</color>
+    <color name="splash_bg_steel">#0D0D0F</color>
+    <color name="splash_bg_sand">#16130F</color>
+    <color name="splash_bg_mint">#0D1513</color>
+    <color name="splash_bg_lavender">#110F18</color>
+    <color name="splash_bg_sky">#0C111A</color>
+    <color name="splash_bg_rose">#170E10</color>
+    <color name="splash_bg_peach">#18110D</color>
+    <color name="splash_bg_lemon">#15140C</color>
+    <color name="splash_bg_sage">#111410</color>
+    <color name="splash_bg_ocean">#0A1416</color>
+    <color name="splash_bg_lilac">#150E17</color>
+    <color name="splash_bg_graphite">#1C1E22</color>
+    <color name="splash_bg_oled">#000000</color>
+    <color name="splash_bg_dynamic">@color/splash_bg_steel</color>
 </resources>
