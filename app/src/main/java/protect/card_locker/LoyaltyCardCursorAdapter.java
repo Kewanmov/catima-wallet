@@ -193,15 +193,30 @@ public class LoyaltyCardCursorAdapter extends BaseCursorAdapter<LoyaltyCardCurso
         holder.mBarcodeStrip.setPaddingRelative(horizontalPadding, holder.dp(8), horizontalPadding, holder.dp(8));
         holder.mBarcodeStrip.setLayoutParams(params);
         holder.mBarcodeStrip.setVisibility(View.VISIBLE);
+        holder.mBarcodeFallback.setVisibility(View.GONE);
+        holder.mBarcodeImage.setVisibility(View.VISIBLE);
         String value = card.barcodeId != null ? card.barcodeId : card.cardId;
         holder.mBarcodeImage.post(() -> {
             if (holder.mBarcodeImage.getWidth() <= 0 || holder.mBarcodeImage.getHeight() <= 0) {
                 return;
             }
+            if (!card.barcodeType.isSupported()) {
+                holder.mBarcodeImage.setVisibility(View.GONE);
+                holder.mBarcodeFallback.setText(card.cardId);
+                holder.mBarcodeFallback.setVisibility(View.VISIBLE);
+                return;
+            }
             mBarcodeTasks.flushTaskList(TaskHandler.TYPE.BARCODE, true, false, false);
             mBarcodeTasks.executeTask(TaskHandler.TYPE.BARCODE, new BarcodeImageWriterTask(
                     mContext.getApplicationContext(), holder.mBarcodeImage, value, card.barcodeType,
-                    card.barcodeEncoding, null, false, null, false, false));
+                    card.barcodeEncoding, null, false, success -> {
+                        if (!success) {
+                            holder.mBarcodeImage.setImageDrawable(null);
+                            holder.mBarcodeImage.setVisibility(View.GONE);
+                            holder.mBarcodeFallback.setText(card.cardId);
+                            holder.mBarcodeFallback.setVisibility(View.VISIBLE);
+                        }
+                    }, false, false));
         });
     }
 
@@ -289,6 +304,7 @@ public class LoyaltyCardCursorAdapter extends BaseCursorAdapter<LoyaltyCardCurso
         public MaterialCardView mIconLayout;
         public View mBarcodeStrip;
         public ImageView mBarcodeImage;
+        public TextView mBarcodeFallback;
         private final android.content.res.ColorStateList mDefaultRowColor;
         private final float mDefaultRowElevation;
 
@@ -314,6 +330,7 @@ public class LoyaltyCardCursorAdapter extends BaseCursorAdapter<LoyaltyCardCurso
             mIconLayout = loyaltyCardLayoutBinding.iconLayout;
             mBarcodeStrip = loyaltyCardLayoutBinding.barcodeStrip;
             mBarcodeImage = loyaltyCardLayoutBinding.barcodeImage;
+            mBarcodeFallback = loyaltyCardLayoutBinding.barcodeFallback;
             mDefaultRowColor = mRow.getCardBackgroundColor();
             mDefaultRowElevation = mRow.getCardElevation();
             inputView.setOnLongClickListener(view -> {
