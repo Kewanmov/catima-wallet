@@ -227,6 +227,8 @@ class SettingsActivity : CatimaAppCompatActivity(), ColorPickerDialogListener {
                             R.string.settings_key_bg_photo_dim,
                             R.string.settings_key_card_style,
                             R.string.settings_key_card_pattern,
+                            R.string.settings_key_card_list_style,
+                            R.string.settings_key_stack_density,
                             R.string.settings_key_theme_preset
                         )
                         val editor = preferenceManager.sharedPreferences!!.edit()

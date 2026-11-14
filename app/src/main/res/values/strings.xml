@@ -510,7 +510,7 @@
     <string name="settings_theme_presets_title">Theme presets</string>
     <string name="settings_reset_appearance">Reset appearance</string>
     <string name="settings_reset_appearance_title">Reset appearance?</string>
-    <string name="settings_reset_appearance_message">Theme, background, card style and pattern will return to defaults. Cards and other settings stay as they are.</string>
+    <string name="settings_reset_appearance_message">Theme, background, card style and pattern, card list view and density will return to defaults. Cards and other settings stay as they are.</string>
     <string name="settings_reset">Reset</string>
     <string name="settings_group_theme">Theme</string>
     <string name="settings_group_card_look">Card look</string>
@@ -530,4 +530,5 @@
     <string name="reorder_move_up">Move <xliff:g>%s</xliff:g> up</string>
     <string name="reorder_move_down">Move <xliff:g>%s</xliff:g> down</string>
     <string name="sort_by_custom">Custom order</string>
+    <string name="clear_search">Clear search</string>
 </resources>

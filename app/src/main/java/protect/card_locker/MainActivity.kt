@@ -307,6 +307,7 @@ class MainActivity : CatimaAppCompatActivity(), CardAdapterListener {
         }
         contentMainBinding.emptyShowAllButton.setOnClickListener {
             mSearchMenuItem?.collapseActionView()
+            binding.searchInput.setText("")
             mFilter = ""
             currentQuery = ""
             if (groupsTabLayout.tabCount > 0) {
@@ -345,7 +346,10 @@ class MainActivity : CatimaAppCompatActivity(), CardAdapterListener {
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-                if (mSearchView != null && !mSearchView!!.isIconified) {
+                if (binding.searchInput.hasFocus() || binding.searchInput.text.isNotEmpty()) {
+                    binding.searchInput.setText("")
+                    hideSearchKeyboard(binding.searchInput)
+                } else if (mSearchView != null && !mSearchView!!.isIconified) {
                     mSearchView!!.isIconified = true
                 } else {
                     finish()
@@ -364,6 +368,8 @@ class MainActivity : CatimaAppCompatActivity(), CardAdapterListener {
 
         if (mSearchView != null && !mSearchView!!.isIconified) {
             mFilter = mSearchView!!.query.toString()
+        } else if (binding.searchInput.text.isNotEmpty()) {
+            mFilter = binding.searchInput.text.toString()
         }
         // Start of active tab logic
         updateTabGroups(groupsTabLayout)
@@ -413,9 +419,25 @@ class MainActivity : CatimaAppCompatActivity(), CardAdapterListener {
         }
         binding.fabAdd.bringToFront()
         binding.addButton.setOnClickListener { binding.fabAdd.performClick() }
-        binding.searchBar.setOnClickListener {
-            mSearchMenuItem?.expandActionView()
-            mSearchView?.requestFocus()
+        binding.searchInput.addTextChangedListener(object : android.text.TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+            override fun afterTextChanged(s: android.text.Editable?) {
+                val text = s?.toString() ?: ""
+                binding.searchClear.visibility = if (text.isEmpty()) View.GONE else View.VISIBLE
+                applySearchText(text)
+            }
+        })
+        binding.searchInput.setOnEditorActionListener { view, actionId, _ ->
+            if (actionId == android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH) {
+                hideSearchKeyboard(view)
+                true
+            } else {
+                false
+            }
+        }
+        binding.searchClear.setOnClickListener {
+            binding.searchInput.setText("")
         }
 
         // Apply column count setting to card list
@@ -437,10 +459,30 @@ class MainActivity : CatimaAppCompatActivity(), CardAdapterListener {
         mWearSyncPermissionRequester.synchronize()
     }
 
+    private fun applySearchText(text: String) {
+        val searchView = mSearchView
+        if (searchView != null) {
+            if (searchView.query.toString() != text) {
+                searchView.setQuery(text, false)
+            }
+        } else {
+            mFilter = text
+            currentQuery = text
+            updateLoyaltyCardList(false)
+        }
+    }
+
+    private fun hideSearchKeyboard(view: View) {
+        val imm = getSystemService(INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager
+        imm.hideSoftInputFromWindow(view.windowToken, 0)
+        view.clearFocus()
+    }
+
     private fun displayCardSetupOptions(menu: Menu, shouldShow: Boolean) {
-        for (id in intArrayOf(R.id.action_search, R.id.action_display_options, R.id.action_sort)) {
+        for (id in intArrayOf(R.id.action_display_options, R.id.action_sort)) {
             menu.findItem(id).isVisible = shouldShow
         }
+        menu.findItem(R.id.action_search).isVisible = false
         binding.searchBar.visibility = if (shouldShow) View.VISIBLE else View.GONE
     }
 
@@ -736,11 +778,11 @@ class MainActivity : CatimaAppCompatActivity(), CardAdapterListener {
             })
             // Check if we came from a picked card back to search, in that case we want to show the search view with previous search query
             if (!finalQuery.isEmpty()) {
-                // Expand the search view to show the query
-                searchMenuItem.expandActionView()
-                // Setting the query text to empty String due to behaviour of onQueryTextChange after coming back from picked card - onQueryTextChange is called automatically without users interaction
                 finalQuery = ""
                 mSearchView!!.setQuery(currentQuery, false)
+                if (binding.searchInput.text.toString() != currentQuery) {
+                    binding.searchInput.setText(currentQuery)
+                }
             }
         }
 

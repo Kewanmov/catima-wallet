@@ -437,7 +437,7 @@
     <string name="settings_theme_presets_title">Готовые темы</string>
     <string name="settings_reset_appearance">Сбросить оформление</string>
     <string name="settings_reset_appearance_title">Сбросить оформление?</string>
-    <string name="settings_reset_appearance_message">Тема, фон, стиль и узор карт вернутся к стандартным. Карты и остальные настройки не изменятся.</string>
+    <string name="settings_reset_appearance_message">Тема, фон, стиль и узор карт, вид и плотность списка вернутся к стандартным. Карты и остальные настройки не изменятся.</string>
     <string name="settings_reset">Сбросить</string>
     <string name="settings_group_theme">Тема</string>
     <string name="settings_group_card_look">Вид карт</string>
@@ -457,4 +457,5 @@
     <string name="reorder_move_up">Поднять <xliff:g>%s</xliff:g></string>
     <string name="reorder_move_down">Опустить <xliff:g>%s</xliff:g></string>
     <string name="sort_by_custom">Свой порядок</string>
+    <string name="clear_search">Очистить поиск</string>
 </resources>

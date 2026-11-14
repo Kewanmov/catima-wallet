@@ -12,7 +12,6 @@ import android.graphics.Color;
 import android.view.View;
 import android.widget.TextView;
 
-import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.preference.PreferenceManager;
 
 import com.google.zxing.BarcodeFormat;
@@ -146,8 +145,8 @@ public class LoyaltyCardCursorAdapterTest {
         LoyaltyCard loyaltyCard = LoyaltyCard.fromCursor(activity.getApplicationContext(), cursor);
         assertEquals("storeD", loyaltyCard.store);
         View view = createView(cursor);
-        ConstraintLayout star = view.findViewById(R.id.star);
-        ConstraintLayout archive = view.findViewById(R.id.archivedIcon);
+        View star = view.findViewById(R.id.star);
+        View archive = view.findViewById(R.id.archivedIcon);
         assertEquals(View.VISIBLE, star.getVisibility());
         assertEquals(View.GONE, archive.getVisibility());
 

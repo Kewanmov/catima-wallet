@@ -298,7 +298,7 @@ public class LoyaltyCardCursorAdapter extends BaseCursorAdapter<LoyaltyCardCurso
         public TextView mCardText, mStoreField, mNoteField, mCardIdField, mBalanceField, mValidFromField, mExpiryField;
         public ImageView mCardIcon, mTickIcon;
         public MaterialCardView mRow;
-        public ConstraintLayout mStar, mArchived;
+        public android.view.View mStar, mArchived;
         public View mDivider;
         public TextView mOverlayNumber, mOverlayBalance, mExpiredBadge;
         public MaterialCardView mIconLayout;

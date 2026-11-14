@@ -147,56 +147,45 @@
                 app:srcCompat="@drawable/ic_done"
                 android:background="@color/md_theme_dark_onSelected" />
 
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/star"
+            <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_gravity="end"
-                tools:ignore="ExtraText">
+                android:layout_gravity="top|end"
+                android:layout_marginTop="18dp"
+                android:layout_marginEnd="18dp"
+                android:orientation="horizontal">
 
-                <ImageView
-                    android:id="@+id/star_background"
-                    android:layout_width="@dimen/cardThumbnailSize"
-                    android:layout_height="@dimen/cardThumbnailSize"
-                    android:layout_gravity="end"
-                    android:alpha="0.8"
-                    android:contentDescription="@string/starred"
-                    android:elevation="4dp"
-                    android:rotationX="2"
-                    android:visibility="visible"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:srcCompat="@drawable/loyalty_card_icon_starred"
-                    tools:ignore="ImageContrastCheck"/>
+                <FrameLayout
+                    android:id="@+id/archivedIcon"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp">
 
-            </androidx.constraintlayout.widget.ConstraintLayout>
+                    <ImageView
+                        android:id="@+id/archive_background"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:alpha="0.9"
+                        android:contentDescription="@string/archived"
+                        app:srcCompat="@drawable/loyalty_card_icon_archived"
+                        app:tint="#FFFFFF" />
+                </FrameLayout>
 
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/archivedIcon"
-                android:layout_width="match_parent"
-                android:layout_height="149dp"
-                android:layout_gravity="end"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintHorizontal_bias="0.5"
-                app:layout_constraintStart_toEndOf="@+id/thumbnail"
-                tools:layout_editor_absoluteX="355dp">
+                <FrameLayout
+                    android:id="@+id/star"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
 
-                <ImageView
-                    android:id="@+id/archive_background"
-                    android:layout_width="@dimen/cardThumbnailSize"
-                    android:layout_height="@dimen/cardThumbnailSize"
-                    android:layout_gravity="end"
-                    android:alpha="0.8"
-                    android:contentDescription="@string/archived"
-                    android:elevation="4dp"
-                    android:rotationX="2"
-                    android:visibility="visible"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:srcCompat="@drawable/loyalty_card_icon_archived"
-                    tools:ignore="ImageContrastCheck" />
-
-            </androidx.constraintlayout.widget.ConstraintLayout>
+                    <ImageView
+                        android:id="@+id/star_background"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:alpha="0.95"
+                        android:contentDescription="@string/starred"
+                        app:srcCompat="@drawable/loyalty_card_icon_starred"
+                        app:tint="#FFFFFF" />
+                </FrameLayout>
+            </LinearLayout>
 
         </com.google.android.material.card.MaterialCardView>
 
