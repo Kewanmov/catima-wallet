@@ -48,6 +48,10 @@ class SegmentedPreference(context: Context, attrs: AttributeSet?) : ListPreferen
         super.onBindViewHolder(holder)
         holder.itemView.isClickable = false
         holder.itemView.background = null
+        holder.findViewById(android.R.id.summary)?.visibility = View.GONE
+        if (parent is PreferenceCategory && parent?.title?.toString() == title?.toString()) {
+            holder.findViewById(android.R.id.title)?.visibility = View.GONE
+        }
         val group = holder.findViewById(R.id.segmented_group) as LinearLayout
         group.removeAllViews()
         group.background = GradientDrawable().apply {
@@ -96,6 +100,8 @@ class ColorSwatchPreference(context: Context, attrs: AttributeSet?) : ListPrefer
         super.onBindViewHolder(holder)
         holder.itemView.isClickable = false
         holder.itemView.background = null
+        holder.findViewById(android.R.id.title)?.visibility = View.GONE
+        holder.findViewById(android.R.id.summary)?.visibility = View.GONE
         val rows = holder.findViewById(R.id.swatch_rows) as LinearLayout
         val nameView = holder.findViewById(R.id.swatch_name) as TextView
         rows.removeAllViews()
@@ -179,6 +185,7 @@ class ThemePresetsPreference(context: Context, attrs: AttributeSet?) : Preferenc
     override fun onBindViewHolder(holder: PreferenceViewHolder) {
         super.onBindViewHolder(holder)
         holder.itemView.background = null
+        holder.findViewById(android.R.id.summary)?.visibility = View.GONE
         val values = context.resources.getStringArray(R.array.theme_preset_values)
         val names = context.resources.getStringArray(R.array.theme_preset_value_strings)
         val current = sharedPreferences?.getString(key, null)
@@ -200,7 +207,9 @@ class ThemePresetsPreference(context: Context, attrs: AttributeSet?) : Preferenc
                     background = GradientDrawable().apply {
                         shape = GradientDrawable.OVAL
                         setColor(color)
-                        setStroke(context.dp(2f), card.attrColor(com.google.android.material.R.attr.colorSurface))
+                        val surface = card.attrColor(com.google.android.material.R.attr.colorSurface)
+                        val lowContrast = androidx.core.graphics.ColorUtils.calculateContrast(color, surface or 0xFF000000.toInt()) < 1.6
+                        setStroke(context.dp(if (lowContrast) 1.5f else 2f), if (lowContrast) card.attrColor(com.google.android.material.R.attr.colorOutline) else surface)
                     }
                 }
                 val params = LinearLayout.LayoutParams(context.dp(26f), context.dp(26f))
@@ -261,6 +270,8 @@ class ResetAppearancePreference(context: Context, attrs: AttributeSet?) : Prefer
     override fun onBindViewHolder(holder: PreferenceViewHolder) {
         super.onBindViewHolder(holder)
         holder.itemView.background = null
+        holder.findViewById(android.R.id.title)?.visibility = View.GONE
+        holder.findViewById(android.R.id.summary)?.visibility = View.GONE
         val button = holder.findViewById(R.id.reset_button)
         button.setOnClickListener { performClick() }
     }
