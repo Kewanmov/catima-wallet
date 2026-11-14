@@ -1,5 +1,6 @@
 import com.android.build.gradle.internal.tasks.factory.dependsOn
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import java.util.Properties
 
 plugins {
     alias(libs.plugins.com.android.application)
@@ -16,7 +17,7 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "me.hackerchick.catima"
+        applicationId = "app.catimafork.wallet"
         minSdk = 23
         targetSdk = 37
         versionCode = 1006
@@ -34,8 +35,28 @@ android {
         buildConfigField("boolean", "useAcraCrashReporter", "true")
     }
 
+    val signingProps = Properties().apply {
+        val file = rootProject.file("local.properties")
+        if (file.exists()) file.inputStream().use { load(it) }
+    }
+    val releaseStoreFile = signingProps.getProperty("release.storeFile") ?: System.getenv("CATIMA_RELEASE_STORE_FILE")
+
+    signingConfigs {
+        if (releaseStoreFile != null) {
+            create("release") {
+                storeFile = file(releaseStoreFile)
+                storePassword = signingProps.getProperty("release.storePassword") ?: System.getenv("CATIMA_RELEASE_STORE_PASSWORD")
+                keyAlias = signingProps.getProperty("release.keyAlias") ?: System.getenv("CATIMA_RELEASE_KEY_ALIAS") ?: "release"
+                keyPassword = signingProps.getProperty("release.keyPassword") ?: System.getenv("CATIMA_RELEASE_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
+            if (releaseStoreFile != null) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             isMinifyEnabled = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),

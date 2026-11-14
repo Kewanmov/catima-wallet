@@ -13,7 +13,7 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "me.hackerchick.catima"
+        applicationId = "app.catimafork.wallet"
         minSdk = 26
         targetSdk = 37
         versionCode = 202
