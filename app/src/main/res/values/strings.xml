@@ -126,6 +126,16 @@
     <string name="settings_key_bg_ocean" translatable="false">ocean</string>
     <string name="settings_key_bg_lilac" translatable="false">lilac</string>
     <string name="settings_key_bg_graphite" translatable="false">graphite</string>
+    <string name="settings_key_card_style" translatable="false">pref_card_style</string>
+    <string name="settings_key_card_pattern" translatable="false">pref_card_pattern</string>
+    <string name="settings_key_card_style_flat" translatable="false">flat</string>
+    <string name="settings_key_card_style_gradient" translatable="false">gradient</string>
+    <string name="settings_key_card_style_glass" translatable="false">glass</string>
+    <string name="settings_key_card_style_outline" translatable="false">outline</string>
+    <string name="settings_key_card_pattern_none" translatable="false">none</string>
+    <string name="settings_key_card_pattern_dots" translatable="false">dots</string>
+    <string name="settings_key_card_pattern_lines" translatable="false">lines</string>
+    <string name="settings_key_card_pattern_waves" translatable="false">waves</string>
     <string name="settings_key_density_compact" translatable="false">compact</string>
     <string name="settings_key_density_normal" translatable="false">normal</string>
     <string name="settings_key_density_loose" translatable="false">loose</string>
@@ -465,4 +475,14 @@
     <string name="settings_summary_max_brightness">Max brightness</string>
     <string name="settings_summary_screen_on">screen stays on</string>
     <string name="settings_summary_default">Default</string>
+    <string name="settings_card_style">Card style</string>
+    <string name="settings_card_style_flat">Flat</string>
+    <string name="settings_card_style_gradient">Gradient</string>
+    <string name="settings_card_style_glass">Glare</string>
+    <string name="settings_card_style_outline">Outline</string>
+    <string name="settings_card_pattern">Pattern</string>
+    <string name="settings_card_pattern_none">None</string>
+    <string name="settings_card_pattern_dots">Dots</string>
+    <string name="settings_card_pattern_lines">Lines</string>
+    <string name="settings_card_pattern_waves">Waves</string>
 </resources>

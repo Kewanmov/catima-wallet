@@ -103,6 +103,14 @@ public class Settings {
         return getString(R.string.settings_key_app_background, getResString(R.string.settings_key_bg_steel));
     }
 
+    public String getCardStyle() {
+        return getString(R.string.settings_key_card_style, getResString(R.string.settings_key_card_style_flat));
+    }
+
+    public String getCardPattern() {
+        return getString(R.string.settings_key_card_pattern, getResString(R.string.settings_key_card_pattern_none));
+    }
+
     public float getStackPeekDp() {
         String value = getString(R.string.settings_key_stack_density, getResString(R.string.settings_key_density_normal));
         if (value.equals(getResString(R.string.settings_key_density_compact))) {

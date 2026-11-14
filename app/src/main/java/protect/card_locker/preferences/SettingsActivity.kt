@@ -163,6 +163,7 @@ class SettingsActivity : CatimaAppCompatActivity() {
             addPreferencesFromResource(requireArguments().getInt(ARG_XML))
 
             setupSections()
+            setupCardStylePreferences()
             setupDataLinks()
             setupThemePreference()
             setupOledDarkPreference()
@@ -517,6 +518,15 @@ class SettingsActivity : CatimaAppCompatActivity() {
             activity?.recreate()
         }
 
+        private fun setupCardStylePreferences() {
+            listOf(R.string.settings_key_card_style, R.string.settings_key_card_pattern).forEach { key ->
+                findPreference<Preference>(getString(key))?.setOnPreferenceChangeListener { _, _ ->
+                    (activity as? SettingsActivity)?.reloadMain = true
+                    true
+                }
+            }
+        }
+
         private fun setupSections() {
             val sections = listOf(
                 Triple("settings_section_look", R.xml.preferences_look, R.string.settings_category_title_appearance),
@@ -561,10 +571,11 @@ class SettingsActivity : CatimaAppCompatActivity() {
                 listEntry(R.string.settings_key_app_background, R.string.settings_key_bg_steel, R.array.app_background_values, R.array.app_background_value_strings)
             ).filter { it.isNotEmpty() }.joinToString(", ")
             val wearOn = prefs.getBoolean(getString(R.string.settings_key_wear_sync), false)
-            findPreference<Preference>("settings_section_cards")?.summary = getString(
-                R.string.settings_section_cards_summary,
-                getString(if (wearOn) R.string.settings_state_on else R.string.settings_state_off)
-            )
+            findPreference<Preference>("settings_section_cards")?.summary = listOf(
+                listEntry(R.string.settings_key_card_style, R.string.settings_key_card_style_flat, R.array.card_style_values, R.array.card_style_value_strings),
+                listEntry(R.string.settings_key_card_pattern, R.string.settings_key_card_pattern_none, R.array.card_pattern_values, R.array.card_pattern_value_strings),
+                getString(R.string.settings_section_cards_summary, getString(if (wearOn) R.string.settings_state_on else R.string.settings_state_off))
+            ).filter { it.isNotEmpty() }.joinToString(", ")
             findPreference<Preference>("settings_section_home")?.summary = listOf(
                 listEntry(R.string.settings_key_card_list_style, R.string.settings_key_card_list_style_stack, R.array.card_list_style_values, R.array.card_list_style_value_strings),
                 listEntry(R.string.settings_key_stack_density, R.string.settings_key_density_normal, R.array.stack_density_values, R.array.stack_density_value_strings)

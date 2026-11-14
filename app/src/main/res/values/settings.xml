@@ -36,6 +36,34 @@
         <item>@string/settings_bg_graphite</item>
     </string-array>
 
+    <string-array name="card_style_values">
+        <item>@string/settings_key_card_style_flat</item>
+        <item>@string/settings_key_card_style_gradient</item>
+        <item>@string/settings_key_card_style_glass</item>
+        <item>@string/settings_key_card_style_outline</item>
+    </string-array>
+
+    <string-array name="card_style_value_strings">
+        <item>@string/settings_card_style_flat</item>
+        <item>@string/settings_card_style_gradient</item>
+        <item>@string/settings_card_style_glass</item>
+        <item>@string/settings_card_style_outline</item>
+    </string-array>
+
+    <string-array name="card_pattern_values">
+        <item>@string/settings_key_card_pattern_none</item>
+        <item>@string/settings_key_card_pattern_dots</item>
+        <item>@string/settings_key_card_pattern_lines</item>
+        <item>@string/settings_key_card_pattern_waves</item>
+    </string-array>
+
+    <string-array name="card_pattern_value_strings">
+        <item>@string/settings_card_pattern_none</item>
+        <item>@string/settings_card_pattern_dots</item>
+        <item>@string/settings_card_pattern_lines</item>
+        <item>@string/settings_card_pattern_waves</item>
+    </string-array>
+
     <string-array name="stack_density_values">
         <item>@string/settings_key_density_compact</item>
         <item>@string/settings_key_density_normal</item>

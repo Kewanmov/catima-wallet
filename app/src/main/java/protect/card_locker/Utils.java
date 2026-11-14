@@ -1065,8 +1065,8 @@ public class Utils {
 
             textWhenNoImage.setVisibility(View.GONE);
         } else {
-            // Use header colour as background colour
-            backgroundOrIcon.setBackgroundColor(headerColor);
+            Settings cardSettings = new Settings(context);
+            backgroundOrIcon.setBackground(new CardStyleDrawable(headerColor, cardSettings.getCardStyle(), cardSettings.getCardPattern(), context.getResources().getDisplayMetrics().density));
 
             // Manually calculate how many lines will be needed
             // This is necessary because Android's auto sizing will split over lines way before reaching the minimum font size and store names split over multiple lines are harder to scan with a quick glance so we should try to prevent it

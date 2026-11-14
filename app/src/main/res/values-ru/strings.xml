@@ -406,4 +406,14 @@
     <string name="settings_summary_max_brightness">Макс. яркость</string>
     <string name="settings_summary_screen_on">экран не гаснет</string>
     <string name="settings_summary_default">По умолчанию</string>
+    <string name="settings_card_style">Стиль карт</string>
+    <string name="settings_card_style_flat">Плоский</string>
+    <string name="settings_card_style_gradient">Градиент</string>
+    <string name="settings_card_style_glass">Блик</string>
+    <string name="settings_card_style_outline">Контур</string>
+    <string name="settings_card_pattern">Узор</string>
+    <string name="settings_card_pattern_none">Нет</string>
+    <string name="settings_card_pattern_dots">Точки</string>
+    <string name="settings_card_pattern_lines">Линии</string>
+    <string name="settings_card_pattern_waves">Волны</string>
 </resources>

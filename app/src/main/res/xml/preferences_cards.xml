@@ -2,6 +2,26 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
+    <ListPreference
+        android:defaultValue="@string/settings_key_card_style_flat"
+        android:entries="@array/card_style_value_strings"
+        android:entryValues="@array/card_style_values"
+        android:key="@string/settings_key_card_style"
+        android:title="@string/settings_card_style"
+        app:iconSpaceReserved="false"
+        app:singleLineTitle="false"
+        app:useSimpleSummaryProvider="true" />
+
+    <ListPreference
+        android:defaultValue="@string/settings_key_card_pattern_none"
+        android:entries="@array/card_pattern_value_strings"
+        android:entryValues="@array/card_pattern_values"
+        android:key="@string/settings_key_card_pattern"
+        android:title="@string/settings_card_pattern"
+        app:iconSpaceReserved="false"
+        app:singleLineTitle="false"
+        app:useSimpleSummaryProvider="true" />
+
     <SwitchPreferenceCompat
         android:widgetLayout="@layout/preference_material_switch"
         android:defaultValue="true"
