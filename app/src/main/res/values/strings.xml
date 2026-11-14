@@ -520,4 +520,8 @@
         <item>Sports store</item>
         <item>Pharmacy</item>
     </string-array>
+    <string name="edit_section_store">Store</string>
+    <string name="edit_section_barcode">Barcode</string>
+    <string name="edit_section_balance">Balance and dates</string>
+    <string name="edit_section_photos">Card photos</string>
 </resources>

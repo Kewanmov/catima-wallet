@@ -447,4 +447,8 @@
         <item>Спортмагазин</item>
         <item>Аптека</item>
     </string-array>
+    <string name="edit_section_store">Магазин</string>
+    <string name="edit_section_barcode">Штрихкод</string>
+    <string name="edit_section_balance">Баланс и сроки</string>
+    <string name="edit_section_photos">Фото сторон</string>
 </resources>

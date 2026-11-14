@@ -175,6 +175,7 @@ public class LoyaltyCardEditActivity extends CatimaAppCompatActivity implements 
 
     protected void setLoyaltyCardStore(@NonNull String store) {
         viewModel.getLoyaltyCard().setStore(store);
+        updateEditPreview();
 
         viewModel.setHasChanged(true);
     }
@@ -199,12 +200,14 @@ public class LoyaltyCardEditActivity extends CatimaAppCompatActivity implements 
 
     protected void setLoyaltyCardBalanceType(@Nullable Currency balanceType) {
         viewModel.getLoyaltyCard().setBalanceType(balanceType);
+        updateEditPreview();
 
         viewModel.setHasChanged(true);
     }
 
     protected void setLoyaltyCardBalance(@NonNull BigDecimal balance) {
         viewModel.getLoyaltyCard().setBalance(balance);
+        updateEditPreview();
 
         viewModel.setHasChanged(true);
     }
@@ -243,6 +246,7 @@ public class LoyaltyCardEditActivity extends CatimaAppCompatActivity implements 
 
     protected void setLoyaltyCardHeaderColor(@Nullable Integer headerColor) {
         viewModel.getLoyaltyCard().setHeaderColor(headerColor);
+        updateEditPreview();
 
         viewModel.setHasChanged(true);
     }
@@ -471,6 +475,12 @@ public class LoyaltyCardEditActivity extends CatimaAppCompatActivity implements 
                     balanceField.setError(getString(R.string.balanceParsingFailed));
                     validBalance = false;
                 }
+            }
+        });
+
+        cardIdFieldView.setOnFocusChangeListener((v, hasFocus) -> {
+            if (!hasFocus && tempStoredOldBarcodeValue != null) {
+                askBarcodeChange(null);
             }
         });
 
@@ -902,6 +912,7 @@ public class LoyaltyCardEditActivity extends CatimaAppCompatActivity implements 
         saveButton.bringToFront();
 
         generateIcon(storeFieldEdit.getText().toString().trim());
+        updateEditPreview();
 
         Integer headerColor = viewModel.getLoyaltyCard().headerColor;
         if (headerColor != null) {
@@ -1569,6 +1580,9 @@ public class LoyaltyCardEditActivity extends CatimaAppCompatActivity implements 
         if (id == android.R.id.home) {
             askBeforeQuitIfChanged();
             return true;
+        } else if (id == R.id.action_save) {
+            doSave();
+            return true;
         }
 
         return super.onOptionsItemSelected(item);
@@ -1710,24 +1724,51 @@ public class LoyaltyCardEditActivity extends CatimaAppCompatActivity implements 
         View optionsPart = binding.optionsPart;
         View picturesPart = binding.picturesPart;
 
-        if (getString(R.string.card).equals(part)) {
-            cardPart.setVisibility(View.VISIBLE);
-            optionsPart.setVisibility(View.GONE);
-            picturesPart.setVisibility(View.GONE);
+        cardPart.setVisibility(View.VISIBLE);
+        optionsPart.setVisibility(View.VISIBLE);
+        picturesPart.setVisibility(View.VISIBLE);
 
-            // Redraw barcode due to size change (Visibility.GONE sets it to 0)
-            generateBarcode();
+        View target;
+        if (getString(R.string.card).equals(part)) {
+            target = null;
         } else if (getString(R.string.options).equals(part)) {
-            cardPart.setVisibility(View.GONE);
-            optionsPart.setVisibility(View.VISIBLE);
-            picturesPart.setVisibility(View.GONE);
+            target = optionsPart;
         } else if (getString(R.string.photos).equals(part)) {
-            cardPart.setVisibility(View.GONE);
-            optionsPart.setVisibility(View.GONE);
-            picturesPart.setVisibility(View.VISIBLE);
+            target = picturesPart;
         } else {
             throw new UnsupportedOperationException();
         }
+
+        generateBarcode();
+
+        if (target != null) {
+            binding.formScroll.post(() -> binding.formScroll.smoothScrollTo(0, target.getTop()));
+        }
+    }
+
+    private void updateEditPreview() {
+        if (binding == null) {
+            return;
+        }
+
+        LoyaltyCard card = viewModel.getLoyaltyCard();
+        int color = card.headerColor != null ? card.headerColor : Utils.getHeaderColor(this, card);
+        int foreground = ForegroundColorHelper.Companion.needsDarkForeground(color) ? Color.BLACK : Color.WHITE;
+
+        binding.editPreviewCard.setCardBackgroundColor(color);
+
+        String store = card.store == null ? "" : card.store.trim();
+        binding.editPreviewName.setText(store.isEmpty() ? getString(R.string.storeName) : store);
+        binding.editPreviewName.setTextColor(foreground);
+        binding.editPreviewName.setAlpha(store.isEmpty() ? 0.6f : 1f);
+
+        if (card.balance != null && card.balance.compareTo(BigDecimal.ZERO) != 0) {
+            binding.editPreviewBalance.setText(Utils.formatBalance(this, card.balance, card.balanceType));
+            binding.editPreviewBalance.setVisibility(View.VISIBLE);
+        } else {
+            binding.editPreviewBalance.setVisibility(View.GONE);
+        }
+        binding.editPreviewBalance.setTextColor(foreground);
     }
 
     private void currencyPrioritizeLocaleSymbols(ArrayList<String> currencyList, Locale locale) {
