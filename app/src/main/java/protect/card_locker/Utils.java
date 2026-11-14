@@ -949,6 +949,9 @@ public class Utils {
         Resources.Theme theme = activity.getTheme();
         if (settings.getDynamicColors()) {
             DynamicColors.applyToActivityIfAvailable(activity);
+            if (DynamicColors.isDynamicColorAvailable()) {
+                theme.applyStyle(R.style.DynamicSurface, true);
+            }
         }
 
         int backgroundStyle = AppBackgrounds.styleFor(settings.getAppBackground());

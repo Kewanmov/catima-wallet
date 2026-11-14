@@ -765,7 +765,7 @@ class SettingsActivity : CatimaAppCompatActivity(), ColorPickerDialogListener {
             val wearOn = prefs.getBoolean(getString(R.string.settings_key_wear_sync), false)
             findPreference<Preference>("settings_section_cards")?.summary = listOf(
                 listEntry(R.string.settings_key_card_style, R.string.settings_key_card_style_flat, R.array.card_style_values, R.array.card_style_value_strings),
-                listEntry(R.string.settings_key_card_pattern, R.string.settings_key_card_pattern_none, R.array.card_pattern_values, R.array.card_pattern_value_strings),
+                if (prefs.getString(getString(R.string.settings_key_card_pattern), getString(R.string.settings_key_card_pattern_none)) == getString(R.string.settings_key_card_pattern_none)) "" else listEntry(R.string.settings_key_card_pattern, R.string.settings_key_card_pattern_none, R.array.card_pattern_values, R.array.card_pattern_value_strings),
                 getString(R.string.settings_section_cards_summary, getString(if (wearOn) R.string.settings_state_on else R.string.settings_state_off))
             ).filter { it.isNotEmpty() }.joinToString(", ")
             findPreference<Preference>("settings_section_home")?.summary = listOf(

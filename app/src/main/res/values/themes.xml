@@ -217,6 +217,10 @@
 
     <style name="AppBackground" />
 
+    <style name="DynamicSurface">
+        <item name="colorSurface">?attr/colorSurfaceContainerHigh</item>
+    </style>
+
     <style name="AppBackground.Photo">
         <item name="toolbarStyle">@style/Widget.App.Toolbar.OnPhoto</item>
     </style>
