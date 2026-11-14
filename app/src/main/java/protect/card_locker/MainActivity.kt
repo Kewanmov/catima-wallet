@@ -953,6 +953,12 @@ class MainActivity : CatimaAppCompatActivity(), CardAdapterListener {
                 return
             }
 
+            if (Settings(this).getCardListStack() && LoyaltyCardCursorAdapter.canExpand(loyaltyCard) && !mAdapter.isExpanded(inputPosition)) {
+                mAdapter.setExpandedId(loyaltyCard.id.toLong())
+                contentMainBinding.list.invalidateItemDecorations()
+                return
+            }
+
             startActivity(
                 Intent(this, LoyaltyCardViewActivity::class.java).apply {
                     action = ""

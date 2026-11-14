@@ -32,6 +32,7 @@ import java.math.BigDecimal;
 import java.text.DateFormat;
 import java.util.ArrayList;
 
+import protect.card_locker.async.TaskHandler;
 import protect.card_locker.databinding.LoyaltyCardLayoutBinding;
 import protect.card_locker.preferences.Settings;
 import protect.card_locker.shared.ForegroundColorHelper;
@@ -45,6 +46,8 @@ public class LoyaltyCardCursorAdapter extends BaseCursorAdapter<LoyaltyCardCurso
     protected SparseBooleanArray mSelectedItems;
     protected SparseBooleanArray mAnimationItemsIndex;
     private boolean mReverseAllAnimations = false;
+    private long mExpandedId = -1;
+    private final TaskHandler mBarcodeTasks = new TaskHandler();
 
     public LoyaltyCardCursorAdapter(Context inputContext, Cursor inputCursor, CardAdapterListener inputListener, Runnable inputSwapCursorCallback) {
         super(inputCursor, DBHelper.LoyaltyCardDbIds.ID);
@@ -80,6 +83,19 @@ public class LoyaltyCardCursorAdapter extends BaseCursorAdapter<LoyaltyCardCurso
                 false
         );
         return new LoyaltyCardListItemViewHolder(loyaltyCardLayoutBinding, mListener);
+    }
+
+    public static boolean canExpand(LoyaltyCard card) {
+        return card.barcodeType != null && card.cardId != null && !card.cardId.isEmpty();
+    }
+
+    public boolean isExpanded(int position) {
+        return mExpandedId != -1 && position >= 0 && position < getItemCount() && getItemId(position) == mExpandedId;
+    }
+
+    public void setExpandedId(long id) {
+        mExpandedId = id;
+        notifyDataSetChanged();
     }
 
     public LoyaltyCard getCard(int position) {
@@ -147,6 +163,7 @@ public class LoyaltyCardCursorAdapter extends BaseCursorAdapter<LoyaltyCardCurso
         } else {
             inputHolder.applyGridStyle();
         }
+        bindBarcode(inputHolder, loyaltyCard, stack && loyaltyCard.id == mExpandedId && canExpand(loyaltyCard));
 
         inputHolder.toggleCardStateIcon(loyaltyCard.starStatus != 0, loyaltyCard.archiveStatus != 0);
 
@@ -156,6 +173,36 @@ public class LoyaltyCardCursorAdapter extends BaseCursorAdapter<LoyaltyCardCurso
 
         // Force redraw to fix size not shrinking after data change
         inputHolder.mRow.requestLayout();
+    }
+
+    private void bindBarcode(LoyaltyCardListItemViewHolder holder, LoyaltyCard card, boolean expanded) {
+        if (!expanded) {
+            holder.mBarcodeStrip.setVisibility(View.GONE);
+            holder.mBarcodeImage.setImageDrawable(null);
+            return;
+        }
+        holder.mOverlayNumber.setVisibility(View.GONE);
+        holder.mOverlayBalance.setVisibility(View.GONE);
+        boolean square = card.barcodeType.isSquare();
+        android.widget.FrameLayout.LayoutParams params = (android.widget.FrameLayout.LayoutParams) holder.mBarcodeStrip.getLayoutParams();
+        int side = holder.dp(square ? 120 : 64);
+        params.height = side;
+        params.width = square ? side : ViewGroup.LayoutParams.MATCH_PARENT;
+        params.bottomMargin = holder.dp(square ? 14 : 20);
+        int horizontalPadding = holder.dp(square ? 8 : 16);
+        holder.mBarcodeStrip.setPaddingRelative(horizontalPadding, holder.dp(8), horizontalPadding, holder.dp(8));
+        holder.mBarcodeStrip.setLayoutParams(params);
+        holder.mBarcodeStrip.setVisibility(View.VISIBLE);
+        String value = card.barcodeId != null ? card.barcodeId : card.cardId;
+        holder.mBarcodeImage.post(() -> {
+            if (holder.mBarcodeImage.getWidth() <= 0 || holder.mBarcodeImage.getHeight() <= 0) {
+                return;
+            }
+            mBarcodeTasks.flushTaskList(TaskHandler.TYPE.BARCODE, true, false, false);
+            mBarcodeTasks.executeTask(TaskHandler.TYPE.BARCODE, new BarcodeImageWriterTask(
+                    mContext.getApplicationContext(), holder.mBarcodeImage, value, card.barcodeType,
+                    card.barcodeEncoding, null, false, null, false, false));
+        });
     }
 
     private void applyClickEvents(LoyaltyCardListItemViewHolder inputHolder, final int inputPosition) {
@@ -240,6 +287,8 @@ public class LoyaltyCardCursorAdapter extends BaseCursorAdapter<LoyaltyCardCurso
         public View mDivider;
         public TextView mOverlayNumber, mOverlayBalance, mExpiredBadge;
         public MaterialCardView mIconLayout;
+        public View mBarcodeStrip;
+        public ImageView mBarcodeImage;
         private final android.content.res.ColorStateList mDefaultRowColor;
         private final float mDefaultRowElevation;
 
@@ -263,6 +312,8 @@ public class LoyaltyCardCursorAdapter extends BaseCursorAdapter<LoyaltyCardCurso
             mOverlayBalance = loyaltyCardLayoutBinding.overlayBalance;
             mExpiredBadge = loyaltyCardLayoutBinding.expiredBadge;
             mIconLayout = loyaltyCardLayoutBinding.iconLayout;
+            mBarcodeStrip = loyaltyCardLayoutBinding.barcodeStrip;
+            mBarcodeImage = loyaltyCardLayoutBinding.barcodeImage;
             mDefaultRowColor = mRow.getCardBackgroundColor();
             mDefaultRowElevation = mRow.getCardElevation();
             inputView.setOnLongClickListener(view -> {
@@ -305,7 +356,7 @@ public class LoyaltyCardCursorAdapter extends BaseCursorAdapter<LoyaltyCardCurso
             field.requestLayout();
         }
 
-        private int dp(float value) {
+        int dp(float value) {
             return Math.round(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, value, mContext.getResources().getDisplayMetrics()));
         }
 

@@ -13,6 +13,10 @@ class CardStackDecoration(private val peekDp: Float) : RecyclerView.ItemDecorati
             return
         }
         val metrics = parent.resources.displayMetrics
+        if ((parent.adapter as? LoyaltyCardCursorAdapter)?.isExpanded(position - 1) == true) {
+            outRect.set(0, TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 16f, metrics).toInt(), 0, 0)
+            return
+        }
         val rowMargin = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 5f, metrics)
         val peek = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, peekDp, metrics)
         val cardWidth = parent.width - parent.paddingLeft - parent.paddingRight - 2 * rowMargin
