@@ -29,6 +29,17 @@
         <item name="materialAlertDialogTheme">@style/ThemeOverlay.App.MaterialAlertDialog.Monet</item>
         <item name="alertDialogTheme">@style/ThemeOverlay.App.MaterialAlertDialog.Monet</item>
 
+        <item name="android:fontFamily">@font/onest</item>
+        <item name="fontFamily">@font/onest</item>
+        <item name="preferenceCategoryTitleTextAppearance">@style/TextAppearance.App.PreferenceCategory</item>
+        <item name="preferenceCategoryTitleTextColor">?attr/colorOnSurface</item>
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.App.Small</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.App.Medium</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.App.Large</item>
+        <item name="shapeAppearanceCornerSmall">@style/ShapeAppearance.App.Small</item>
+        <item name="shapeAppearanceCornerMedium">@style/ShapeAppearance.App.Medium</item>
+        <item name="shapeAppearanceCornerLarge">@style/ShapeAppearance.App.Large</item>
+
         <item name="windowActionModeOverlay">true</item>
     </style>
 
@@ -36,6 +47,63 @@
         <item name="alertDialogStyle">@style/MaterialAlertDialog.Material3</item>
         <item name="dialogCornerRadius">28dp</item>
         <item name="android:background">@drawable/dialog_bg_monet</item>
+    </style>
+
+    <style name="AppBackground" />
+
+    <style name="AppBackground.Sand">
+        <item name="android:colorBackground">#16130F</item>
+        <item name="colorSurface">#221E18</item>
+    </style>
+
+    <style name="AppBackground.Mint">
+        <item name="android:colorBackground">#0D1513</item>
+        <item name="colorSurface">#16211E</item>
+    </style>
+
+    <style name="AppBackground.Lavender">
+        <item name="android:colorBackground">#110F18</item>
+        <item name="colorSurface">#1C1925</item>
+    </style>
+
+    <style name="AppBackground.Sky">
+        <item name="android:colorBackground">#0C111A</item>
+        <item name="colorSurface">#151C28</item>
+    </style>
+
+    <style name="AppBackground.Rose">
+        <item name="android:colorBackground">#170E10</item>
+        <item name="colorSurface">#23171A</item>
+    </style>
+
+    <style name="AppBackground.Peach">
+        <item name="android:colorBackground">#18110D</item>
+        <item name="colorSurface">#241A15</item>
+    </style>
+
+    <style name="AppBackground.Lemon">
+        <item name="android:colorBackground">#15140C</item>
+        <item name="colorSurface">#201E14</item>
+    </style>
+
+    <style name="AppBackground.Sage">
+        <item name="android:colorBackground">#111410</item>
+        <item name="colorSurface">#1B1F19</item>
+    </style>
+
+    <style name="AppBackground.Ocean">
+        <item name="android:colorBackground">#0A1416</item>
+        <item name="colorSurface">#131F22</item>
+    </style>
+
+    <style name="AppBackground.Lilac">
+        <item name="android:colorBackground">#150E17</item>
+        <item name="colorSurface">#211823</item>
+    </style>
+
+    <style name="AppBackground.Graphite">
+        <item name="android:colorBackground">#1C1E22</item>
+        <item name="colorSurface">#26292E</item>
     </style>
 
     <!-- note that this is not used directly, these are used to patch the active theme runtime with

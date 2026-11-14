@@ -94,6 +94,29 @@ public class Settings {
         return getBoolean(R.string.settings_key_oled_dark, false);
     }
 
+    public boolean getCardListStack() {
+        return getString(R.string.settings_key_card_list_style, getResString(R.string.settings_key_card_list_style_stack))
+                .equals(getResString(R.string.settings_key_card_list_style_stack));
+    }
+
+    public String getAppBackground() {
+        return getString(R.string.settings_key_app_background, getResString(R.string.settings_key_bg_steel));
+    }
+
+    public float getStackPeekDp() {
+        String value = getString(R.string.settings_key_stack_density, getResString(R.string.settings_key_density_normal));
+        if (value.equals(getResString(R.string.settings_key_density_compact))) {
+            return 44f;
+        } else if (value.equals(getResString(R.string.settings_key_density_loose))) {
+            return 96f;
+        }
+        return 68f;
+    }
+
+    public boolean getDynamicColors() {
+        return getBoolean(R.string.settings_key_dynamic_colors, false);
+    }
+
     public int getPreferredColumnCount() {
         var defaultSymbol = mContext.getResources().getString(R.string.settings_key_automatic_column_count);
         var defaultColumnCount = mContext.getResources().getInteger(R.integer.main_view_card_columns);

@@ -51,8 +51,10 @@ class MainActivity : CatimaAppCompatActivity(), CardAdapterListener {
     private lateinit var contentMainBinding: ContentMainBinding
     private lateinit var mDatabase: SQLiteDatabase
     private lateinit var mAdapter: LoyaltyCardCursorAdapter
+    private var mCardStackDecoration = CardStackDecoration(68f)
     private var mCurrentActionMode: ActionMode? = null
     private var mSearchView: SearchView? = null
+    private var mSearchMenuItem: MenuItem? = null
     private var mLoyaltyCardCount = 0
     @JvmField
     var mFilter: String = ""
@@ -260,6 +262,7 @@ class MainActivity : CatimaAppCompatActivity(), CardAdapterListener {
         setContentView(binding.getRoot())
         Utils.applyWindowInsets(binding.getRoot())
         setSupportActionBar(binding.toolbar)
+        supportActionBar?.setTitle(R.string.main_title_cards)
         groupsTabLayout = binding.groups
         contentMainBinding = ContentMainBinding.bind(binding.include.getRoot())
 
@@ -395,12 +398,26 @@ class MainActivity : CatimaAppCompatActivity(), CardAdapterListener {
             )
         }
         binding.fabAdd.bringToFront()
+        binding.addButton.setOnClickListener { binding.fabAdd.performClick() }
+        binding.searchBar.setOnClickListener {
+            mSearchMenuItem?.expandActionView()
+            mSearchView?.requestFocus()
+        }
 
         // Apply column count setting to card list
         val layoutManager = contentMainBinding.list.layoutManager as GridLayoutManager?
         if (layoutManager != null) {
             val settings = Settings(this)
-            layoutManager.setSpanCount(settings.getPreferredColumnCount())
+            val stack = settings.getCardListStack()
+            layoutManager.setSpanCount(if (stack) 1 else settings.getPreferredColumnCount())
+            contentMainBinding.list.removeItemDecoration(mCardStackDecoration)
+            mCardStackDecoration = CardStackDecoration(settings.getStackPeekDp())
+            val horizontalPadding = if (stack) (11 * resources.displayMetrics.density).toInt() else 0
+            contentMainBinding.list.setPadding(horizontalPadding, contentMainBinding.list.paddingTop, horizontalPadding, contentMainBinding.list.paddingBottom)
+            if (stack) {
+                contentMainBinding.list.addItemDecoration(mCardStackDecoration)
+            }
+            mAdapter.notifyDataSetChanged()
         }
 
         mWearSyncPermissionRequester.synchronize()
@@ -410,6 +427,7 @@ class MainActivity : CatimaAppCompatActivity(), CardAdapterListener {
         for (id in intArrayOf(R.id.action_search, R.id.action_display_options, R.id.action_sort)) {
             menu.findItem(id).isVisible = shouldShow
         }
+        binding.searchBar.visibility = if (shouldShow) View.VISIBLE else View.GONE
     }
 
     private fun updateLoyaltyCardCount() {
@@ -635,6 +653,7 @@ class MainActivity : CatimaAppCompatActivity(), CardAdapterListener {
         val searchManager = getSystemService(SEARCH_SERVICE) as SearchManager?
         if (searchManager != null) {
             val searchMenuItem = inputMenu.findItem(R.id.action_search)
+            mSearchMenuItem = searchMenuItem
             mSearchView = searchMenuItem.actionView as SearchView?
             mSearchView!!.setSearchableInfo(searchManager.getSearchableInfo(componentName))
             mSearchView!!.setSubmitButtonEnabled(false)

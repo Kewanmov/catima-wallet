@@ -3,8 +3,17 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <PreferenceCategory
-        android:title="@string/settings_category_title_general"
+        android:title="@string/settings_category_title_appearance"
         app:iconSpaceReserved="false">
+
+        <ListPreference
+            android:entries="@array/theme_preset_value_strings"
+            android:entryValues="@array/theme_preset_values"
+            android:key="@string/settings_key_theme_preset"
+            android:title="@string/settings_theme_preset"
+            android:summary="@string/settings_theme_preset_summary"
+            app:iconSpaceReserved="false"
+            app:singleLineTitle="false" />
 
         <ListPreference
             android:defaultValue="@string/settings_key_system_theme"
@@ -24,6 +33,51 @@
             android:title="@string/settings_oled_dark"
             app:iconSpaceReserved="false"
             app:singleLineTitle="false" />
+
+        <ListPreference
+            android:defaultValue="@string/settings_key_card_list_style_stack"
+            android:entries="@array/card_list_style_value_strings"
+            android:entryValues="@array/card_list_style_values"
+            android:key="@string/settings_key_card_list_style"
+            android:title="@string/settings_card_list_style"
+            app:iconSpaceReserved="false"
+            app:singleLineTitle="false"
+            app:useSimpleSummaryProvider="true" />
+
+        <SwitchPreferenceCompat
+            android:widgetLayout="@layout/preference_material_switch"
+            android:defaultValue="false"
+            android:key="@string/settings_key_dynamic_colors"
+            android:summary="@string/settings_dynamic_colors_summary"
+            android:title="@string/settings_dynamic_colors"
+            app:iconSpaceReserved="false"
+            app:singleLineTitle="false" />
+
+        <ListPreference
+            android:defaultValue="@string/settings_key_bg_steel"
+            android:entries="@array/app_background_value_strings"
+            android:entryValues="@array/app_background_values"
+            android:key="@string/settings_key_app_background"
+            android:title="@string/settings_app_background"
+            app:iconSpaceReserved="false"
+            app:singleLineTitle="false"
+            app:useSimpleSummaryProvider="true" />
+
+        <ListPreference
+            android:defaultValue="@string/settings_key_density_normal"
+            android:entries="@array/stack_density_value_strings"
+            android:entryValues="@array/stack_density_values"
+            android:key="@string/settings_key_stack_density"
+            android:title="@string/settings_stack_density"
+            app:iconSpaceReserved="false"
+            app:singleLineTitle="false"
+            app:useSimpleSummaryProvider="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:title="@string/settings_category_title_general"
+        app:iconSpaceReserved="false">
+
 
         <ListPreference
             android:defaultValue=""

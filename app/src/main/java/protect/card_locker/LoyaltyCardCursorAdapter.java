@@ -8,7 +8,9 @@ import android.graphics.Color;
 import android.graphics.drawable.Drawable;
 import android.util.SparseBooleanArray;
 import android.util.TypedValue;
+import android.view.Gravity;
 import android.view.HapticFeedbackConstants;
+import android.view.ViewOutlineProvider;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -18,6 +20,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.content.ContextCompat;
+import androidx.core.widget.TextViewCompat;
 import androidx.core.graphics.BlendModeColorFilterCompat;
 import androidx.core.graphics.BlendModeCompat;
 import androidx.recyclerview.widget.RecyclerView;
@@ -31,6 +34,7 @@ import java.util.ArrayList;
 
 import protect.card_locker.databinding.LoyaltyCardLayoutBinding;
 import protect.card_locker.preferences.Settings;
+import protect.card_locker.shared.ForegroundColorHelper;
 
 public class LoyaltyCardCursorAdapter extends BaseCursorAdapter<LoyaltyCardCursorAdapter.LoyaltyCardListItemViewHolder> {
     private int mCurrentSelectedIndex = -1;
@@ -129,8 +133,20 @@ public class LoyaltyCardCursorAdapter extends BaseCursorAdapter<LoyaltyCardCurso
             inputHolder.setExtraField(inputHolder.mExpiryField, null, null, false);
         }
 
+        Settings settings = new Settings(mContext);
+        boolean stack = settings.getCardListStack();
+
         inputHolder.mCardIcon.setContentDescription(loyaltyCard.store);
-        Utils.setIconOrTextWithBackground(mContext, loyaltyCard, icon, inputHolder.mCardIcon, inputHolder.mCardText, new Settings(mContext).getPreferredColumnCount());
+        inputHolder.applyCardTextStyle(stack);
+        int headerColor = Utils.setIconOrTextWithBackground(mContext, loyaltyCard, icon, inputHolder.mCardIcon, inputHolder.mCardText, stack ? 1 : settings.getPreferredColumnCount());
+
+        inputHolder.mExpiredBadge.setVisibility(loyaltyCard.expiry != null && Utils.hasExpired(loyaltyCard.expiry) ? View.VISIBLE : View.GONE);
+
+        if (stack) {
+            inputHolder.applyStackStyle(loyaltyCard, icon, headerColor);
+        } else {
+            inputHolder.applyGridStyle();
+        }
 
         inputHolder.toggleCardStateIcon(loyaltyCard.starStatus != 0, loyaltyCard.archiveStatus != 0);
 
@@ -222,6 +238,10 @@ public class LoyaltyCardCursorAdapter extends BaseCursorAdapter<LoyaltyCardCurso
         public MaterialCardView mRow;
         public ConstraintLayout mStar, mArchived;
         public View mDivider;
+        public TextView mOverlayNumber, mOverlayBalance, mExpiredBadge;
+        public MaterialCardView mIconLayout;
+        private final android.content.res.ColorStateList mDefaultRowColor;
+        private final float mDefaultRowElevation;
 
         protected LoyaltyCardListItemViewHolder(LoyaltyCardLayoutBinding loyaltyCardLayoutBinding, CardAdapterListener inputListener) {
             super(loyaltyCardLayoutBinding.getRoot());
@@ -239,6 +259,12 @@ public class LoyaltyCardCursorAdapter extends BaseCursorAdapter<LoyaltyCardCurso
             mStar = loyaltyCardLayoutBinding.star;
             mArchived = loyaltyCardLayoutBinding.archivedIcon;
             mTickIcon = loyaltyCardLayoutBinding.selectedThumbnail;
+            mOverlayNumber = loyaltyCardLayoutBinding.overlayNumber;
+            mOverlayBalance = loyaltyCardLayoutBinding.overlayBalance;
+            mExpiredBadge = loyaltyCardLayoutBinding.expiredBadge;
+            mIconLayout = loyaltyCardLayoutBinding.iconLayout;
+            mDefaultRowColor = mRow.getCardBackgroundColor();
+            mDefaultRowElevation = mRow.getCardElevation();
             inputView.setOnLongClickListener(view -> {
                 inputListener.onRowClicked(getAdapterPosition());
                 inputView.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
@@ -277,6 +303,78 @@ public class LoyaltyCardCursorAdapter extends BaseCursorAdapter<LoyaltyCardCurso
             }
 
             field.requestLayout();
+        }
+
+        private int dp(float value) {
+            return Math.round(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, value, mContext.getResources().getDisplayMetrics()));
+        }
+
+        public void applyCardTextStyle(boolean stack) {
+            if (stack) {
+                TextViewCompat.setAutoSizeTextTypeWithDefaults(mCardText, TextViewCompat.AUTO_SIZE_TEXT_TYPE_NONE);
+                mCardText.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
+                mCardText.setGravity(Gravity.TOP | Gravity.START);
+                mCardText.setPaddingRelative(dp(20), dp(18), dp(64), dp(18));
+                mCardText.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            } else {
+                mCardText.setGravity(Gravity.CENTER);
+                mCardText.setPadding(dp(10), dp(10), dp(10), dp(10));
+                mCardText.setEllipsize(null);
+                TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(mCardText, 6, 112, 1, TypedValue.COMPLEX_UNIT_SP);
+            }
+        }
+
+        public void applyStackStyle(LoyaltyCard loyaltyCard, Bitmap icon, int headerColor) {
+            mStoreField.setVisibility(View.GONE);
+            mNoteField.setVisibility(View.GONE);
+            mDivider.setVisibility(View.GONE);
+            mCardIdField.setVisibility(View.GONE);
+            mBalanceField.setVisibility(View.GONE);
+            mValidFromField.setVisibility(View.GONE);
+            mExpiryField.setVisibility(View.GONE);
+
+            mRow.setCardBackgroundColor(Color.TRANSPARENT);
+            mRow.setCardElevation(0);
+            mIconLayout.setRadius(dp(20));
+            mIconLayout.setOutlineProvider(ViewOutlineProvider.BACKGROUND);
+            mIconLayout.setCardElevation(dp(6));
+
+            if (icon != null) {
+                mOverlayNumber.setVisibility(View.GONE);
+                mOverlayBalance.setVisibility(View.GONE);
+                return;
+            }
+
+            mCardText.setMaxLines(1);
+            int foreground = ForegroundColorHelper.Companion.needsDarkForeground(headerColor) ? Color.BLACK : Color.WHITE;
+
+            String cardId = loyaltyCard.cardId == null ? "" : loyaltyCard.cardId;
+            if (cardId.isEmpty()) {
+                mOverlayNumber.setVisibility(View.GONE);
+            } else {
+                mOverlayNumber.setText(cardId.length() > 4 ? "\u2022\u2022\u2022\u2022 " + cardId.substring(cardId.length() - 4) : cardId);
+                mOverlayNumber.setTextColor(foreground);
+                mOverlayNumber.setAlpha(0.85f);
+                mOverlayNumber.setVisibility(View.VISIBLE);
+            }
+
+            if (loyaltyCard.balance != null && loyaltyCard.balance.compareTo(BigDecimal.ZERO) != 0) {
+                mOverlayBalance.setText(Utils.formatBalance(mContext, loyaltyCard.balance, loyaltyCard.balanceType));
+                mOverlayBalance.setTextColor(foreground);
+                mOverlayBalance.setVisibility(View.VISIBLE);
+            } else {
+                mOverlayBalance.setVisibility(View.GONE);
+            }
+        }
+
+        public void applyGridStyle() {
+            mRow.setCardBackgroundColor(mDefaultRowColor);
+            mRow.setCardElevation(mDefaultRowElevation);
+            mIconLayout.setRadius(dp(16));
+            mIconLayout.setOutlineProvider(null);
+            mIconLayout.setCardElevation(0);
+            mOverlayNumber.setVisibility(View.GONE);
+            mOverlayBalance.setVisibility(View.GONE);
         }
 
         public void setStoreField(String text) {

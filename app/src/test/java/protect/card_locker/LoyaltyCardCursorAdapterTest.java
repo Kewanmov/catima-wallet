@@ -38,6 +38,11 @@ public class LoyaltyCardCursorAdapterTest {
     public void setUp() {
         ShadowLog.stream = System.out;
 
+        PreferenceManager.getDefaultSharedPreferences(androidx.test.core.app.ApplicationProvider.getApplicationContext()).edit()
+                .putString(androidx.test.core.app.ApplicationProvider.getApplicationContext().getString(R.string.settings_key_card_list_style),
+                        androidx.test.core.app.ApplicationProvider.getApplicationContext().getString(R.string.settings_key_card_list_style_grid))
+                .commit();
+
         activity = Robolectric.setupActivity(MainActivity.class);
         mDatabase = TestHelpers.getEmptyDb(activity).getWritableDatabase();
         settings = PreferenceManager.getDefaultSharedPreferences(activity);

@@ -946,7 +946,14 @@ public class Utils {
         Settings settings = new Settings(activity);
 
         Resources.Theme theme = activity.getTheme();
-        DynamicColors.applyToActivityIfAvailable(activity);
+        if (settings.getDynamicColors()) {
+            DynamicColors.applyToActivityIfAvailable(activity);
+        }
+
+        int backgroundStyle = AppBackgrounds.styleFor(settings.getAppBackground());
+        if (backgroundStyle != 0 && !settings.getDynamicColors()) {
+            theme.applyStyle(backgroundStyle, true);
+        }
 
         if (isDarkModeEnabled(activity) && settings.getOledDark()) {
             theme.applyStyle(R.style.DarkBackground, true);

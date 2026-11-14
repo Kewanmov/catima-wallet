@@ -622,27 +622,61 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
         binding.barcodeWidthscaler.setThumbTintList(ColorStateList.valueOf(darkenedColor));
 
         // Set bottomAppBar and system navigation bar color
-        binding.bottomAppBar.setBackgroundColor(darkenedColor);
-        Utils.setNavigationBarColor(null, window, darkenedColor, ForegroundColorHelper.Companion.needsDarkForeground(darkenedColor));
+        int screenBackground = Utils.resolveBackgroundColor(this);
+        binding.bottomAppBar.setBackgroundColor(screenBackground);
+        binding.bottomAppBar.setElevation(0);
+        binding.toolbar.setBackgroundColor(screenBackground);
+        Utils.setNavigationBarColor(null, window, screenBackground, ForegroundColorHelper.Companion.needsDarkForeground(screenBackground));
 
-        int complementaryColor = Utils.getComplementaryColor(darkenedColor);
-        binding.fabEdit.setBackgroundTintList(ColorStateList.valueOf(complementaryColor));
+        int fabColor = com.google.android.material.color.MaterialColors.getColor(binding.fabEdit, androidx.appcompat.R.attr.colorPrimary);
+        int fabIconColor = com.google.android.material.color.MaterialColors.getColor(binding.fabEdit, com.google.android.material.R.attr.colorOnPrimary);
+        binding.fabEdit.setBackgroundTintList(ColorStateList.valueOf(fabColor));
         Drawable editButtonIcon = binding.fabEdit.getDrawable();
         editButtonIcon.mutate();
-        editButtonIcon.setTint(ForegroundColorHelper.Companion.needsDarkForeground(complementaryColor) ? Color.BLACK : Color.WHITE);
+        editButtonIcon.setTint(fabIconColor);
         binding.fabEdit.setImageDrawable(editButtonIcon);
 
         Bitmap icon = loyaltyCard.getImageThumbnail(this);
         Utils.setIconOrTextWithBackground(this, loyaltyCard, icon, binding.iconImage, binding.iconText, 1);
+        binding.iconText.setMaxLines(2);
+        applyPlasticCardDetails(icon, backgroundHeaderColor);
 
         // If the background is very bright, we should use dark icons
-        backgroundNeedsDarkIcons = ForegroundColorHelper.Companion.needsDarkForeground(backgroundHeaderColor);
+        backgroundNeedsDarkIcons = ForegroundColorHelper.Companion.needsDarkForeground(screenBackground);
 
         fixBottomAppBarImageButtonColor(binding.bottomAppBarInfoButton);
         fixBottomAppBarImageButtonColor(binding.bottomAppBarPreviousButton);
         fixBottomAppBarImageButtonColor(binding.bottomAppBarNextButton);
         fixBottomAppBarImageButtonColor(binding.bottomAppBarUpdateBalanceButton);
         setBottomAppBarButtonState();
+    }
+
+    private void applyPlasticCardDetails(Bitmap icon, int headerColor) {
+        if (icon != null) {
+            binding.iconNumber.setVisibility(View.GONE);
+            binding.iconBalance.setVisibility(View.GONE);
+            return;
+        }
+
+        int foreground = ForegroundColorHelper.Companion.needsDarkForeground(headerColor) ? Color.BLACK : Color.WHITE;
+
+        String cardId = loyaltyCard.cardId == null ? "" : loyaltyCard.cardId;
+        if (cardId.isEmpty()) {
+            binding.iconNumber.setVisibility(View.GONE);
+        } else {
+            binding.iconNumber.setText(cardId.length() > 4 ? "\u2022\u2022\u2022\u2022 " + cardId.substring(cardId.length() - 4) : cardId);
+            binding.iconNumber.setTextColor(foreground);
+            binding.iconNumber.setAlpha(0.85f);
+            binding.iconNumber.setVisibility(View.VISIBLE);
+        }
+
+        if (loyaltyCard.balance != null && loyaltyCard.balance.compareTo(java.math.BigDecimal.ZERO) != 0) {
+            binding.iconBalance.setText(Utils.formatBalance(this, loyaltyCard.balance, loyaltyCard.balanceType));
+            binding.iconBalance.setTextColor(foreground);
+            binding.iconBalance.setVisibility(View.VISIBLE);
+        } else {
+            binding.iconBalance.setVisibility(View.GONE);
+        }
     }
 
     private void refreshDisplayedCardMedia() {

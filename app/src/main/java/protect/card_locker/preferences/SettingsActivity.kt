@@ -150,6 +150,8 @@ class SettingsActivity : CatimaAppCompatActivity() {
 
             setupThemePreference()
             setupOledDarkPreference()
+            setupDynamicColorsPreference()
+            setupAppearancePreferences()
             setupLocalePreference()
             setupCrashReporterPreference()
             setupWearSyncPreference()
@@ -177,6 +179,72 @@ class SettingsActivity : CatimaAppCompatActivity() {
         private fun setupOledDarkPreference() {
             val oledDarkPreference = findPreference<Preference>(getString(R.string.settings_key_oled_dark))
             oledDarkPreference!!.setOnPreferenceChangeListener { _, _ ->
+                refreshActivity()
+                true
+            }
+        }
+
+        private fun setupAppearancePreferences() {
+            findPreference<Preference>(getString(R.string.settings_key_app_background))!!.setOnPreferenceChangeListener { _, _ ->
+                refreshActivity()
+                true
+            }
+
+            findPreference<ListPreference>(getString(R.string.settings_key_theme_preset))!!.setOnPreferenceChangeListener { _, value ->
+                val prefs = preferenceManager.sharedPreferences!!
+                val theme: Int
+                val background: Int
+                val listStyle: Int
+                val density: Int
+                when (value.toString()) {
+                    getString(R.string.settings_key_preset_night) -> {
+                        theme = R.string.settings_key_dark_theme
+                        background = R.string.settings_key_bg_graphite
+                        listStyle = R.string.settings_key_card_list_style_stack
+                        density = R.string.settings_key_density_normal
+                    }
+                    getString(R.string.settings_key_preset_soft) -> {
+                        theme = R.string.settings_key_light_theme
+                        background = R.string.settings_key_bg_lavender
+                        listStyle = R.string.settings_key_card_list_style_stack
+                        density = R.string.settings_key_density_loose
+                    }
+                    getString(R.string.settings_key_preset_strict) -> {
+                        theme = R.string.settings_key_light_theme
+                        background = R.string.settings_key_bg_steel
+                        listStyle = R.string.settings_key_card_list_style_grid
+                        density = R.string.settings_key_density_compact
+                    }
+                    else -> {
+                        theme = R.string.settings_key_system_theme
+                        background = R.string.settings_key_bg_steel
+                        listStyle = R.string.settings_key_card_list_style_stack
+                        density = R.string.settings_key_density_normal
+                    }
+                }
+                prefs.edit()
+                    .putString(getString(R.string.settings_key_theme), getString(theme))
+                    .putString(getString(R.string.settings_key_app_background), getString(background))
+                    .putString(getString(R.string.settings_key_card_list_style), getString(listStyle))
+                    .putString(getString(R.string.settings_key_stack_density), getString(density))
+                    .putString(getString(R.string.settings_key_theme_preset), value.toString())
+                    .apply()
+                AppCompatDelegate.setDefaultNightMode(
+                    when (theme) {
+                        R.string.settings_key_light_theme -> AppCompatDelegate.MODE_NIGHT_NO
+                        R.string.settings_key_dark_theme -> AppCompatDelegate.MODE_NIGHT_YES
+                        else -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
+                    }
+                )
+                refreshActivity()
+                false
+            }
+        }
+
+        private fun setupDynamicColorsPreference() {
+            val dynamicColorsPreference = findPreference<Preference>(getString(R.string.settings_key_dynamic_colors))!!
+            dynamicColorsPreference.isVisible = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+            dynamicColorsPreference.setOnPreferenceChangeListener { _, _ ->
                 refreshActivity()
                 true
             }

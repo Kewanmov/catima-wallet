@@ -1,0 +1,46 @@
+package protect.card_locker
+
+import android.graphics.Color
+
+object AppBackgrounds {
+    data class Background(val key: String, val lightBg: Int, val lightSurface: Int, val darkBg: Int, val darkSurface: Int)
+
+    private fun bg(key: String, lb: String, ls: String, db: String, ds: String) =
+        Background(key, Color.parseColor(lb), Color.parseColor(ls), Color.parseColor(db), Color.parseColor(ds))
+
+    const val DEFAULT = "steel"
+
+    val all: List<Background> = listOf(
+        bg("steel", "#E9EBEE", "#F7F8FA", "#0D0D0F", "#17171B"),
+        bg("sand", "#EFE9DF", "#FAF7F2", "#16130F", "#221E18"),
+        bg("mint", "#E3EFEA", "#F5FAF8", "#0D1513", "#16211E"),
+        bg("lavender", "#ECE9F5", "#F8F7FC", "#110F18", "#1C1925"),
+        bg("sky", "#E4ECF6", "#F5F8FC", "#0C111A", "#151C28"),
+        bg("rose", "#F4E6E8", "#FCF6F7", "#170E10", "#23171A"),
+        bg("peach", "#F6E7DC", "#FDF7F2", "#18110D", "#241A15"),
+        bg("lemon", "#F3F0D6", "#FCFBF1", "#15140C", "#201E14"),
+        bg("sage", "#E4E8DC", "#F6F8F2", "#111410", "#1B1F19"),
+        bg("ocean", "#DCEDEE", "#F2F9F9", "#0A1416", "#131F22"),
+        bg("lilac", "#F0E4F2", "#FBF6FC", "#150E17", "#211823"),
+        bg("graphite", "#C9CDD3", "#E6E8EB", "#1C1E22", "#26292E")
+    )
+
+    @JvmStatic
+    fun find(key: String?): Background = all.firstOrNull { it.key == key } ?: all.first()
+
+    @JvmStatic
+    fun styleFor(key: String?): Int = when (find(key).key) {
+        "sand" -> R.style.AppBackground_Sand
+        "mint" -> R.style.AppBackground_Mint
+        "lavender" -> R.style.AppBackground_Lavender
+        "sky" -> R.style.AppBackground_Sky
+        "rose" -> R.style.AppBackground_Rose
+        "peach" -> R.style.AppBackground_Peach
+        "lemon" -> R.style.AppBackground_Lemon
+        "sage" -> R.style.AppBackground_Sage
+        "ocean" -> R.style.AppBackground_Ocean
+        "lilac" -> R.style.AppBackground_Lilac
+        "graphite" -> R.style.AppBackground_Graphite
+        else -> 0
+    }
+}

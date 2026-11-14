@@ -46,13 +46,8 @@ final class LoyaltyCardMainImageRenderer {
         if (imageType == LoyaltyCardImageType.NONE) {
             // With no renderable media left, show the raw card ID instead of an empty card area.
             barcodeRenderTarget.setVisibility(View.GONE);
-            mainCardView.setCardBackgroundColor(Color.TRANSPARENT);
-            mainImageDescription.setTextColor(
-                    MaterialColors.getColor(
-                            mainImageDescription,
-                            com.google.android.material.R.attr.colorOnSurfaceVariant
-                    )
-            );
+            mainCardView.setCardBackgroundColor(Color.WHITE);
+            mainImageDescription.setTextColor(context.getResources().getColor(R.color.md_theme_light_onSurfaceVariant));
             mainImageDescription.setText(cardIdString);
             return;
         }

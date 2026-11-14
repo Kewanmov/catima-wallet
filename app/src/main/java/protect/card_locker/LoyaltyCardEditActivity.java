@@ -358,6 +358,15 @@ public class LoyaltyCardEditActivity extends CatimaAppCompatActivity implements 
 
         enterButton = binding.enterButton;
 
+        binding.storeNameEdit.setAdapter(new android.widget.ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line, StoreCatalog.names()));
+        binding.storeNameEdit.setOnItemClickListener((parent, view, position, id) -> {
+            Integer catalogColor = StoreCatalog.colorFor(String.valueOf(parent.getItemAtPosition(position)));
+            if (catalogColor != null && viewModel.getLoyaltyCard().getImageThumbnail(this) == null) {
+                setLoyaltyCardHeaderColor(catalogColor);
+                generateIcon(storeFieldEdit.getText().toString().trim());
+            }
+        });
+
         storeFieldEdit.addTextChangedListener(new SimpleTextWatcher() {
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {

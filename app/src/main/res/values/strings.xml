@@ -109,6 +109,32 @@
     <string name="settings_key_disable_lockscreen_while_viewing_card" translatable="false">pref_disable_lockscreen_while_viewing_card</string>
     <string name="settings_key_allow_content_provider_read" translatable="false">pref_allow_content_provider_read</string>
     <string name="settings_key_oled_dark" translatable="false">pref_oled_dark</string>
+    <string name="settings_key_dynamic_colors" translatable="false">pref_dynamic_colors</string>
+    <string name="settings_key_card_list_style" translatable="false">pref_card_list_style</string>
+    <string name="settings_key_app_background" translatable="false">pref_app_background</string>
+    <string name="settings_key_stack_density" translatable="false">pref_stack_density</string>
+    <string name="settings_key_theme_preset" translatable="false">pref_theme_preset</string>
+    <string name="settings_key_bg_steel" translatable="false">steel</string>
+    <string name="settings_key_bg_sand" translatable="false">sand</string>
+    <string name="settings_key_bg_mint" translatable="false">mint</string>
+    <string name="settings_key_bg_lavender" translatable="false">lavender</string>
+    <string name="settings_key_bg_sky" translatable="false">sky</string>
+    <string name="settings_key_bg_rose" translatable="false">rose</string>
+    <string name="settings_key_bg_peach" translatable="false">peach</string>
+    <string name="settings_key_bg_lemon" translatable="false">lemon</string>
+    <string name="settings_key_bg_sage" translatable="false">sage</string>
+    <string name="settings_key_bg_ocean" translatable="false">ocean</string>
+    <string name="settings_key_bg_lilac" translatable="false">lilac</string>
+    <string name="settings_key_bg_graphite" translatable="false">graphite</string>
+    <string name="settings_key_density_compact" translatable="false">compact</string>
+    <string name="settings_key_density_normal" translatable="false">normal</string>
+    <string name="settings_key_density_loose" translatable="false">loose</string>
+    <string name="settings_key_preset_classic" translatable="false">classic</string>
+    <string name="settings_key_preset_night" translatable="false">night</string>
+    <string name="settings_key_preset_soft" translatable="false">soft</string>
+    <string name="settings_key_preset_strict" translatable="false">strict</string>
+    <string name="settings_key_card_list_style_stack" translatable="false">stack</string>
+    <string name="settings_key_card_list_style_grid" translatable="false">grid</string>
     <string name="settings_use_volume_keys_navigation">Switch cards using volume buttons</string>
     <string name="settings_use_volume_keys_navigation_summary">Use the volume buttons to change which card is displayed</string>
     <string name="settings_key_use_volume_keys_navigation" translatable="false">pref_use_volume_keys_navigation</string>
@@ -210,6 +236,37 @@
     <string name="settings_locale">Language</string>
     <string name="settings_oled_dark">Pure black background for dark theme</string>
     <string name="settings_oled_dark_summary">Reduces battery usage on OLED displays</string>
+    <string name="settings_dynamic_colors">Colors from wallpaper</string>
+    <string name="settings_card_list_style">Card list style</string>
+    <string name="settings_card_list_style_stack">Stack</string>
+    <string name="settings_card_list_style_grid">Grid</string>
+    <string name="card_expired_badge">Expired</string>
+    <string name="settings_category_title_appearance">Appearance</string>
+    <string name="settings_app_background">App background</string>
+    <string name="settings_stack_density">Stack density</string>
+    <string name="settings_density_compact">Compact</string>
+    <string name="settings_density_normal">Normal</string>
+    <string name="settings_density_loose">Loose</string>
+    <string name="settings_theme_preset">Theme preset</string>
+    <string name="settings_theme_preset_summary">Applies theme, background and card list style at once</string>
+    <string name="settings_preset_classic">Classic</string>
+    <string name="settings_preset_night">Night</string>
+    <string name="settings_preset_soft">Soft</string>
+    <string name="settings_preset_strict">Strict</string>
+    <string name="settings_bg_steel">Steel</string>
+    <string name="settings_bg_sand">Sand</string>
+    <string name="settings_bg_mint">Mint</string>
+    <string name="settings_bg_lavender">Lavender</string>
+    <string name="settings_bg_sky">Sky</string>
+    <string name="settings_bg_rose">Rose</string>
+    <string name="settings_bg_peach">Peach</string>
+    <string name="settings_bg_lemon">Lemon</string>
+    <string name="settings_bg_sage">Sage</string>
+    <string name="settings_bg_ocean">Ocean</string>
+    <string name="settings_bg_lilac">Lilac</string>
+    <string name="settings_bg_graphite">Graphite</string>
+    <string name="main_title_cards">Cards</string>
+    <string name="settings_dynamic_colors_summary">Use the system color palette instead of the app palette (Android 12+)</string>
     <string name="settings_key_locale" translatable="false">pref_locale</string>
     <string name="settings_system_locale">System</string>
     <string name="selectColor">Select color</string>

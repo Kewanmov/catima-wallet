@@ -6,6 +6,72 @@
         <item>@string/settings_key_dark_theme</item>
     </string-array>
 
+    <string-array name="app_background_values">
+        <item>@string/settings_key_bg_steel</item>
+        <item>@string/settings_key_bg_sand</item>
+        <item>@string/settings_key_bg_mint</item>
+        <item>@string/settings_key_bg_lavender</item>
+        <item>@string/settings_key_bg_sky</item>
+        <item>@string/settings_key_bg_rose</item>
+        <item>@string/settings_key_bg_peach</item>
+        <item>@string/settings_key_bg_lemon</item>
+        <item>@string/settings_key_bg_sage</item>
+        <item>@string/settings_key_bg_ocean</item>
+        <item>@string/settings_key_bg_lilac</item>
+        <item>@string/settings_key_bg_graphite</item>
+    </string-array>
+
+    <string-array name="app_background_value_strings">
+        <item>@string/settings_bg_steel</item>
+        <item>@string/settings_bg_sand</item>
+        <item>@string/settings_bg_mint</item>
+        <item>@string/settings_bg_lavender</item>
+        <item>@string/settings_bg_sky</item>
+        <item>@string/settings_bg_rose</item>
+        <item>@string/settings_bg_peach</item>
+        <item>@string/settings_bg_lemon</item>
+        <item>@string/settings_bg_sage</item>
+        <item>@string/settings_bg_ocean</item>
+        <item>@string/settings_bg_lilac</item>
+        <item>@string/settings_bg_graphite</item>
+    </string-array>
+
+    <string-array name="stack_density_values">
+        <item>@string/settings_key_density_compact</item>
+        <item>@string/settings_key_density_normal</item>
+        <item>@string/settings_key_density_loose</item>
+    </string-array>
+
+    <string-array name="stack_density_value_strings">
+        <item>@string/settings_density_compact</item>
+        <item>@string/settings_density_normal</item>
+        <item>@string/settings_density_loose</item>
+    </string-array>
+
+    <string-array name="theme_preset_values">
+        <item>@string/settings_key_preset_classic</item>
+        <item>@string/settings_key_preset_night</item>
+        <item>@string/settings_key_preset_soft</item>
+        <item>@string/settings_key_preset_strict</item>
+    </string-array>
+
+    <string-array name="theme_preset_value_strings">
+        <item>@string/settings_preset_classic</item>
+        <item>@string/settings_preset_night</item>
+        <item>@string/settings_preset_soft</item>
+        <item>@string/settings_preset_strict</item>
+    </string-array>
+
+    <string-array name="card_list_style_values">
+        <item>@string/settings_key_card_list_style_stack</item>
+        <item>@string/settings_key_card_list_style_grid</item>
+    </string-array>
+
+    <string-array name="card_list_style_value_strings">
+        <item>@string/settings_card_list_style_stack</item>
+        <item>@string/settings_card_list_style_grid</item>
+    </string-array>
+
     <string-array name="theme_value_strings">
         <item>@string/settings_system_theme</item>
         <item>@string/settings_light_theme</item>

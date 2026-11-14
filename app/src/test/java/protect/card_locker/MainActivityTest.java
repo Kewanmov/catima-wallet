@@ -342,6 +342,10 @@ public class MainActivityTest {
                 Activity.MODE_PRIVATE);
         cardDetailsPref.edit().putBoolean(
                 ApplicationProvider.getApplicationContext().getString(R.string.sharedpreference_card_details_show_card_id), true).apply();
+        androidx.preference.PreferenceManager.getDefaultSharedPreferences(ApplicationProvider.getApplicationContext()).edit()
+                .putString(ApplicationProvider.getApplicationContext().getString(R.string.settings_key_card_list_style),
+                        ApplicationProvider.getApplicationContext().getString(R.string.settings_key_card_list_style_grid))
+                .commit();
 
         ActivityController activityController = Robolectric.buildActivity(MainActivity.class).create();
 
