@@ -3,15 +3,15 @@
       xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <item
-        android:id="@+id/action_share"
-        android:icon="@drawable/ic_share"
-        android:title="@string/share"
-        app:showAsAction="always"/>
-
-    <item
         android:id="@+id/action_star_unstar"
         android:icon="@drawable/ic_unstarred"
         android:title="@string/star"
+        app:showAsAction="always" />
+
+    <item
+        android:id="@+id/action_edit"
+        android:icon="@drawable/ic_edit"
+        android:title="@string/edit"
         app:showAsAction="always" />
 
     <item
@@ -21,6 +21,11 @@
         app:showAsAction="always">
 
         <menu>
+            <item
+                android:id="@+id/action_share"
+                android:title="@string/share"
+                app:showAsAction="never"/>
+
             <item
                 android:id="@+id/action_archive"
                 android:title="@string/archive"

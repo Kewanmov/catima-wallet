@@ -43,8 +43,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.test.core.app.ApplicationProvider;
 
-import com.google.android.material.bottomappbar.BottomAppBar;
-import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.tabs.TabLayout;
 import com.google.android.material.textfield.MaterialAutoCompleteTextView;
 import com.google.android.material.textfield.TextInputLayout;
@@ -1103,9 +1101,10 @@ public class LoyaltyCardViewActivityTest {
         final Menu menu = shadowOf(activity).getOptionsMenu();
         assertTrue(menu != null);
 
-        // The share, star and overflow options should be present
+        // The star, edit and overflow options should be present
         assertEquals(menu.size(), 3);
 
+        assertEquals("Edit", menu.findItem(R.id.action_edit).getTitle().toString());
         assertEquals("Share", menu.findItem(R.id.action_share).getTitle().toString());
         assertEquals("Add to favorites", menu.findItem(R.id.action_star_unstar).getTitle().toString());
 
@@ -1263,7 +1262,7 @@ public class LoyaltyCardViewActivityTest {
         final Menu menu = shadowOf(activity).getOptionsMenu();
         assertTrue(menu != null);
 
-        // The share, star and overflow options should be present
+        // The star, edit and overflow options should be present
         assertEquals(menu.size(), 3);
 
         assertEquals("Add to favorites", menu.findItem(R.id.action_star_unstar).getTitle().toString());
@@ -1295,12 +1294,10 @@ public class LoyaltyCardViewActivityTest {
 
         assertFalse(activity.isFinishing());
 
-        BottomAppBar bottomAppBar = activity.findViewById(R.id.bottom_app_bar);
         ImageView mainImage = activity.findViewById(R.id.main_image);
         LinearLayout container = activity.findViewById(R.id.container);
         ConstraintLayout fullScreenLayout = activity.findViewById(R.id.fullscreen_layout);
         ImageButton minimizeButton = activity.findViewById(R.id.fullscreen_button_minimize);
-        FloatingActionButton editButton = activity.findViewById(R.id.fabEdit);
 
         // Android should not be in fullscreen mode
         assertTrue(activity.getWindow().getDecorView().getRootWindowInsets().isVisible(WindowInsets.Type.statusBars()));
@@ -1308,10 +1305,8 @@ public class LoyaltyCardViewActivityTest {
         assertEquals(WindowInsetsController.BEHAVIOR_DEFAULT, activity.getWindow().getInsetsController().getSystemBarsBehavior());
 
         // Elements should be visible (except minimize button and scaler)
-        assertEquals(View.VISIBLE, bottomAppBar.getVisibility());
         assertEquals(View.VISIBLE, container.getVisibility());
         assertEquals(View.GONE, fullScreenLayout.getVisibility());
-        assertEquals(View.VISIBLE, editButton.getVisibility());
 
         // Click maximize button to activate fullscreen
         mainImage.performClick();
@@ -1323,10 +1318,8 @@ public class LoyaltyCardViewActivityTest {
         assertEquals(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE, activity.getWindow().getInsetsController().getSystemBarsBehavior());
 
         // Elements should not be visible (except minimize button and scaler)
-        assertEquals(View.GONE, bottomAppBar.getVisibility());
         assertEquals(View.GONE, container.getVisibility());
         assertEquals(View.VISIBLE, fullScreenLayout.getVisibility());
-        assertEquals(View.GONE, editButton.getVisibility());
 
         // Clicking minimize button should deactivate fullscreen mode
         minimizeButton.performClick();
@@ -1336,10 +1329,8 @@ public class LoyaltyCardViewActivityTest {
         assertTrue(activity.getWindow().getDecorView().getRootWindowInsets().isVisible(WindowInsets.Type.navigationBars()));
         assertEquals(WindowInsetsController.BEHAVIOR_DEFAULT, activity.getWindow().getInsetsController().getSystemBarsBehavior());
 
-        assertEquals(View.VISIBLE, bottomAppBar.getVisibility());
         assertEquals(View.VISIBLE, container.getVisibility());
         assertEquals(View.GONE, fullScreenLayout.getVisibility());
-        assertEquals(View.VISIBLE, editButton.getVisibility());
 
         // Another click back to fullscreen
         mainImage.performClick();
@@ -1349,10 +1340,8 @@ public class LoyaltyCardViewActivityTest {
         assertFalse(activity.getWindow().getDecorView().getRootWindowInsets().isVisible(WindowInsets.Type.navigationBars()));
         assertEquals(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE, activity.getWindow().getInsetsController().getSystemBarsBehavior());
 
-        assertEquals(View.GONE, bottomAppBar.getVisibility());
         assertEquals(View.GONE, container.getVisibility());
         assertEquals(View.VISIBLE, fullScreenLayout.getVisibility());
-        assertEquals(View.GONE, editButton.getVisibility());
 
         // In full screen mode, back button should disable fullscreen
         activity.getOnBackPressedDispatcher().onBackPressed();
@@ -1362,10 +1351,8 @@ public class LoyaltyCardViewActivityTest {
         assertTrue(activity.getWindow().getDecorView().getRootWindowInsets().isVisible(WindowInsets.Type.navigationBars()));
         assertEquals(WindowInsetsController.BEHAVIOR_DEFAULT, activity.getWindow().getInsetsController().getSystemBarsBehavior());
 
-        assertEquals(View.VISIBLE, bottomAppBar.getVisibility());
         assertEquals(View.VISIBLE, container.getVisibility());
         assertEquals(View.GONE, fullScreenLayout.getVisibility());
-        assertEquals(View.VISIBLE, editButton.getVisibility());
 
         // Pressing back when not in full screen should finish activity
         activity.getOnBackPressedDispatcher().onBackPressed();
@@ -1477,10 +1464,8 @@ public class LoyaltyCardViewActivityTest {
 
         assertEquals(false, activity.isFinishing());
 
-        BottomAppBar bottomAppBar = activity.findViewById(R.id.bottom_app_bar);
         ImageView mainImage = activity.findViewById(R.id.main_image);
         ConstraintLayout fullScreenLayout = activity.findViewById(R.id.fullscreen_layout);
-        FloatingActionButton editButton = activity.findViewById(R.id.fabEdit);
 
         // Android should not be in fullscreen mode
         int uiOptions = activity.getWindow().getDecorView().getSystemUiVisibility();
@@ -1488,10 +1473,8 @@ public class LoyaltyCardViewActivityTest {
         assertNotEquals(uiOptions | View.SYSTEM_UI_FLAG_FULLSCREEN, uiOptions);
 
         // Elements should be visible (except minimize/maximize buttons and barcode and scaler)
-        assertEquals(View.VISIBLE, bottomAppBar.getVisibility());
         assertEquals(View.GONE, mainImage.getVisibility());
         assertEquals(View.GONE, fullScreenLayout.getVisibility());
-        assertEquals(View.VISIBLE, editButton.getVisibility());
 
         // Pressing back when not in full screen should finish activity
         activity.getOnBackPressedDispatcher().onBackPressed();

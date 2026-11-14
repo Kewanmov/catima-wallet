@@ -16,7 +16,12 @@ import android.os.Handler;
 import android.os.Looper;
 import android.text.util.Linkify;
 import android.util.Log;
+import android.text.TextUtils;
+import android.util.TypedValue;
+import android.view.GestureDetector;
+import android.view.Gravity;
 import android.view.KeyEvent;
+import android.view.MotionEvent;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
@@ -27,11 +32,13 @@ import android.view.WindowInsetsController;
 import android.view.WindowManager;
 import android.widget.ImageButton;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.OnBackPressedCallback;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.widget.Toolbar;
@@ -41,12 +48,14 @@ import androidx.core.graphics.ColorUtils;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 
+import com.google.android.material.color.MaterialColors;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.snackbar.Snackbar;
 
 import java.io.UnsupportedEncodingException;
 import java.math.BigDecimal;
 import java.nio.charset.Charset;
+import java.text.DateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -72,6 +81,7 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
     boolean rotationEnabled;
     SQLiteDatabase database;
     ImportURIHelper importURIHelper;
+    private GestureDetector swipeDetector;
     Settings settings;
 
     String cardIdString;
@@ -251,31 +261,25 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
 
         binding.fullscreenButtonMinimize.setOnClickListener(v -> setFullscreen(false));
 
-        binding.fabEdit.setOnClickListener(v -> {
-            Intent intent = new Intent(getApplicationContext(), LoyaltyCardEditActivity.class);
-            Bundle bundle = new Bundle();
-            bundle.putInt(LoyaltyCardEditActivity.BUNDLE_ID, loyaltyCardId);
-            bundle.putBoolean(LoyaltyCardEditActivity.BUNDLE_UPDATE, true);
-            intent.putExtras(bundle);
-            startActivity(intent);
+        swipeDetector = new GestureDetector(this, new GestureDetector.SimpleOnGestureListener() {
+            @Override
+            public boolean onFling(MotionEvent e1, @NonNull MotionEvent e2, float velocityX, float velocityY) {
+                if (e1 == null || isFullscreen) {
+                    return false;
+                }
+                float dx = e2.getX() - e1.getX();
+                float dy = e2.getY() - e1.getY();
+                float minDistance = 80 * getResources().getDisplayMetrics().density;
+                if (Math.abs(dx) < minDistance || Math.abs(dx) < Math.abs(dy) * 1.5f) {
+                    return false;
+                }
+                navigateToAdjacentCard(dx < 0 ? AdjacentCardDirection.NEXT : AdjacentCardDirection.PREVIOUS);
+                return true;
+            }
         });
-        binding.fabEdit.bringToFront();
 
-        binding.bottomAppBarInfoButton.setOnClickListener(view ->
-                dialogs.showInfoDialog(this, loyaltyCard, loyaltyCardGroups)
-        );
-        binding.bottomAppBarPreviousButton.setOnClickListener(view ->
-                navigateToAdjacentCard(AdjacentCardDirection.PREVIOUS)
-        );
-        binding.bottomAppBarNextButton.setOnClickListener(view ->
-                navigateToAdjacentCard(AdjacentCardDirection.NEXT)
-        );
-        binding.bottomAppBarUpdateBalanceButton.setOnClickListener(view ->
-                dialogs.showBalanceUpdateDialog(this, loyaltyCard, newBalance -> {
-                    DBHelper.updateLoyaltyCardBalance(database, LoyaltyCardViewActivity.this, loyaltyCardId, newBalance);
-                    onResume();
-                })
-        );
+        binding.photoFront.setOnClickListener(view -> showImageType(LoyaltyCardImageType.IMAGE_FRONT));
+        binding.photoBack.setOnClickListener(view -> showImageType(LoyaltyCardImageType.IMAGE_BACK));
 
         binding.iconContainer.setOnClickListener(view -> {
             if (loyaltyCard.getImageThumbnail(this) != null) {
@@ -315,6 +319,137 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
                 }
             }
         });
+    }
+
+    @Override
+    public boolean dispatchTouchEvent(MotionEvent event) {
+        if (swipeDetector != null && swipeDetector.onTouchEvent(event)) {
+            MotionEvent cancel = MotionEvent.obtain(event);
+            cancel.setAction(MotionEvent.ACTION_CANCEL);
+            super.dispatchTouchEvent(cancel);
+            cancel.recycle();
+            return true;
+        }
+        return super.dispatchTouchEvent(event);
+    }
+
+    private void openEditActivity() {
+        Intent intent = new Intent(getApplicationContext(), LoyaltyCardEditActivity.class);
+        Bundle bundle = new Bundle();
+        bundle.putInt(LoyaltyCardEditActivity.BUNDLE_ID, loyaltyCardId);
+        bundle.putBoolean(LoyaltyCardEditActivity.BUNDLE_UPDATE, true);
+        intent.putExtras(bundle);
+        startActivity(intent);
+    }
+
+    private void openBalanceUpdateDialog() {
+        dialogs.showBalanceUpdateDialog(this, loyaltyCard, newBalance -> {
+            DBHelper.updateLoyaltyCardBalance(database, LoyaltyCardViewActivity.this, loyaltyCardId, newBalance);
+            onResume();
+        });
+    }
+
+    private void showImageType(LoyaltyCardImageType type) {
+        for (int i = 0; i < cardNavigator.size() && cardNavigator.getCurrent() != type; i++) {
+            cardNavigator.moveNext(true);
+        }
+        renderCurrentMainImage(false);
+        updateMainImageUiState();
+        binding.scroll.smoothScrollTo(0, 0);
+    }
+
+    private void bindInfoRows() {
+        LinearLayout rows = binding.infoRows;
+        rows.removeAllViews();
+        DateFormat dateFormat = DateFormat.getDateInstance(DateFormat.LONG);
+
+        if (hasBalance(loyaltyCard)) {
+            View row = addInfoRow(rows, getString(R.string.balance), Utils.formatBalance(this, loyaltyCard.balance, loyaltyCard.balanceType), false, false);
+            row.setOnClickListener(v -> openBalanceUpdateDialog());
+            row.setContentDescription(getString(R.string.updateBalance));
+        }
+        if (loyaltyCard.validFrom != null) {
+            addInfoRow(rows, getString(R.string.validFromDate), dateFormat.format(loyaltyCard.validFrom), Utils.isNotYetValid(loyaltyCard.validFrom), false);
+        }
+        if (loyaltyCard.expiry != null) {
+            addInfoRow(rows, getString(R.string.expiryDate), dateFormat.format(loyaltyCard.expiry), Utils.hasExpired(loyaltyCard.expiry), false);
+        }
+        if (!loyaltyCardGroups.isEmpty()) {
+            List<String> groupNames = new ArrayList<>();
+            for (Group group : loyaltyCardGroups) {
+                groupNames.add(group._id);
+            }
+            addInfoRow(rows, getString(R.string.groups), TextUtils.join(", ", groupNames), false, false);
+        }
+        if (format != null) {
+            addInfoRow(rows, getString(R.string.barcodeType), format.prettyName(), false, false);
+        }
+        if (loyaltyCard.note != null && !loyaltyCard.note.isEmpty()) {
+            addInfoRow(rows, getString(R.string.note), loyaltyCard.note, false, true);
+        }
+
+        binding.infoCard.setVisibility(rows.getChildCount() > 0 ? View.VISIBLE : View.GONE);
+    }
+
+    private View addInfoRow(LinearLayout parent, String label, String value, boolean warn, boolean stacked) {
+        float density = getResources().getDisplayMetrics().density;
+        int padH = (int) (18 * density);
+        int padV = (int) (13 * density);
+
+        if (parent.getChildCount() > 0) {
+            View divider = new View(this);
+            LinearLayout.LayoutParams dividerParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, (int) density));
+            dividerParams.setMarginStart(padH);
+            dividerParams.setMarginEnd(padH);
+            divider.setLayoutParams(dividerParams);
+            divider.setBackgroundColor(MaterialColors.getColor(parent, com.google.android.material.R.attr.colorOutlineVariant));
+            parent.addView(divider);
+        }
+
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(stacked ? LinearLayout.VERTICAL : LinearLayout.HORIZONTAL);
+        row.setPadding(padH, padV, padH, padV);
+        TypedValue selectable = new TypedValue();
+        getTheme().resolveAttribute(android.R.attr.selectableItemBackground, selectable, true);
+        row.setBackgroundResource(selectable.resourceId);
+
+        int textColor = MaterialColors.getColor(parent, com.google.android.material.R.attr.colorOnSurface);
+
+        TextView labelView = new TextView(this);
+        labelView.setText(label);
+        labelView.setTextSize(15);
+        labelView.setTextColor(textColor);
+        labelView.setAlpha(0.6f);
+
+        TextView valueView = new TextView(this);
+        valueView.setTextSize(15);
+        valueView.setTextColor(warn ? MaterialColors.getColor(parent, androidx.appcompat.R.attr.colorError) : textColor);
+
+        if (stacked) {
+            valueView.setAutoLinkMask(Linkify.EMAIL_ADDRESSES | Linkify.PHONE_NUMBERS | Linkify.WEB_URLS);
+            valueView.setTextIsSelectable(true);
+            valueView.setPadding(0, (int) (4 * density), 0, 0);
+        } else {
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            LinearLayout.LayoutParams valueParams = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            valueParams.setMarginStart(padH);
+            valueView.setLayoutParams(valueParams);
+            valueView.setGravity(Gravity.END);
+        }
+        valueView.setText(value);
+
+        row.addView(labelView);
+        row.addView(valueView);
+        parent.addView(row);
+        return row;
+    }
+
+    private void bindPhotoThumbnails() {
+        binding.photoFront.setVisibility(frontImageBitmap != null ? View.VISIBLE : View.GONE);
+        binding.photoBack.setVisibility(backImageBitmap != null ? View.VISIBLE : View.GONE);
+        binding.photoFrontImage.setImageBitmap(frontImageBitmap);
+        binding.photoBackImage.setImageBitmap(backImageBitmap);
+        binding.photoRow.setVisibility(frontImageBitmap != null || backImageBitmap != null ? View.VISIBLE : View.GONE);
     }
 
     private SeekBar.OnSeekBarChangeListener setOnSeekBarChangeListenerUnifiedFunction() {
@@ -359,24 +494,6 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
 
     private boolean hasBalance(LoyaltyCard loyaltyCard) {
         return !loyaltyCard.balance.equals(new BigDecimal(0));
-    }
-
-    private void setBottomAppBarButtonState() {
-        if (!loyaltyCard.note.isEmpty() || !loyaltyCardGroups.isEmpty() || hasBalance(loyaltyCard) || loyaltyCard.validFrom != null || loyaltyCard.expiry != null) {
-            binding.bottomAppBarInfoButton.setVisibility(View.VISIBLE);
-        } else {
-            binding.bottomAppBarInfoButton.setVisibility(View.GONE);
-        }
-
-        if (cardList == null || cardList.size() == 1) {
-            binding.bottomAppBarPreviousButton.setVisibility(View.GONE);
-            binding.bottomAppBarNextButton.setVisibility(View.GONE);
-        } else {
-            binding.bottomAppBarPreviousButton.setVisibility(View.VISIBLE);
-            binding.bottomAppBarNextButton.setVisibility(View.VISIBLE);
-        }
-
-        binding.bottomAppBarUpdateBalanceButton.setVisibility(hasBalance(loyaltyCard) ? View.VISIBLE : View.GONE);
     }
 
     private void navigateToAdjacentCard(AdjacentCardDirection direction) {
@@ -536,7 +653,6 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
             try {
                 nfcAdapter.enableReaderMode(this, tag -> {
                     Snackbar snackbar = Snackbar.make(binding.container, R.string.nfc_blocked_while_viewing_card, Snackbar.LENGTH_LONG)
-                            .setAnchorView(binding.fabEdit)
                             .setAction(R.string.change_settings, view -> {
                                 // Open settings activity
                                 Intent intent = new Intent(getApplicationContext(), SettingsActivity.class);
@@ -621,20 +737,9 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
         binding.barcodeWidthscaler.setProgressTintList(ColorStateList.valueOf(darkenedColor));
         binding.barcodeWidthscaler.setThumbTintList(ColorStateList.valueOf(darkenedColor));
 
-        // Set bottomAppBar and system navigation bar color
         int screenBackground = Utils.resolveBackgroundColor(this);
-        binding.bottomAppBar.setBackgroundColor(screenBackground);
-        binding.bottomAppBar.setElevation(0);
         binding.toolbar.setBackgroundColor(screenBackground);
         Utils.setNavigationBarColor(null, window, screenBackground, ForegroundColorHelper.Companion.needsDarkForeground(screenBackground));
-
-        int fabColor = com.google.android.material.color.MaterialColors.getColor(binding.fabEdit, androidx.appcompat.R.attr.colorPrimary);
-        int fabIconColor = com.google.android.material.color.MaterialColors.getColor(binding.fabEdit, com.google.android.material.R.attr.colorOnPrimary);
-        binding.fabEdit.setBackgroundTintList(ColorStateList.valueOf(fabColor));
-        Drawable editButtonIcon = binding.fabEdit.getDrawable();
-        editButtonIcon.mutate();
-        editButtonIcon.setTint(fabIconColor);
-        binding.fabEdit.setImageDrawable(editButtonIcon);
 
         Bitmap icon = loyaltyCard.getImageThumbnail(this);
         Utils.setIconOrTextWithBackground(this, loyaltyCard, icon, binding.iconImage, binding.iconText, 1);
@@ -644,11 +749,7 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
         // If the background is very bright, we should use dark icons
         backgroundNeedsDarkIcons = ForegroundColorHelper.Companion.needsDarkForeground(screenBackground);
 
-        fixBottomAppBarImageButtonColor(binding.bottomAppBarInfoButton);
-        fixBottomAppBarImageButtonColor(binding.bottomAppBarPreviousButton);
-        fixBottomAppBarImageButtonColor(binding.bottomAppBarNextButton);
-        fixBottomAppBarImageButtonColor(binding.bottomAppBarUpdateBalanceButton);
-        setBottomAppBarButtonState();
+        bindInfoRows();
     }
 
     private void applyPlasticCardDetails(Bitmap icon, int headerColor) {
@@ -682,6 +783,7 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
     private void refreshDisplayedCardMedia() {
         cardNavigator = createCardNavigator(isBarcodeSupported());
         setStateBasedOnImageTypes();
+        bindPhotoThumbnails();
         // Call correct drawMainImage
         setFullscreen(isFullscreen);
     }
@@ -705,7 +807,7 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
         if (cardNavigator.isEmpty()) {
             cardHolderLayoutParams.height = ViewGroup.LayoutParams.WRAP_CONTENT;
         } else {
-            cardHolderLayoutParams.height = ViewGroup.LayoutParams.MATCH_PARENT;
+            cardHolderLayoutParams.height = (int) (280 * getResources().getDisplayMetrics().density);
         }
         binding.cardHolder.setLayoutParams(cardHolderLayoutParams);
 
@@ -770,10 +872,6 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
                 WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED);
     }
 
-    private void fixBottomAppBarImageButtonColor(ImageButton imageButton) {
-        imageButton.setColorFilter(BlendModeColorFilterCompat.createBlendModeColorFilterCompat(backgroundNeedsDarkIcons ? Color.BLACK : Color.WHITE, BlendModeCompat.SRC_ATOP));
-    }
-
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.card_view_menu, menu);
@@ -812,6 +910,10 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
 
         if (id == android.R.id.home) {
             finish();
+        } else if (id == R.id.action_edit) {
+            openEditActivity();
+
+            return true;
         } else if (id == R.id.action_share) {
             try {
                 importURIHelper.startShareIntent(Arrays.asList(loyaltyCard));
@@ -1019,8 +1121,6 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
                 actionBar.hide();
             }
 
-            binding.bottomAppBar.setVisibility(View.GONE);
-            binding.fabEdit.setVisibility(View.GONE);
             setFullscreenMode();
         } else {
             barcodeRenderTarget = binding.mainImage;
@@ -1032,8 +1132,6 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
                 actionBar.show();
             }
 
-            binding.bottomAppBar.setVisibility(View.VISIBLE);
-            binding.fabEdit.setVisibility(View.VISIBLE);
             unsetFullscreenMode();
         }
         Log.d("setFullScreen", "Is full screen enabled? " + enabled + " Zoom Level = " + binding.barcodeScaler.getProgress());
