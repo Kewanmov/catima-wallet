@@ -385,14 +385,41 @@ public class LoyaltyCardCursorAdapter extends BaseCursorAdapter<LoyaltyCardCurso
                 mCardText.setPaddingRelative(dp(20), dp(18), dp(64), dp(18));
                 mCardText.setEllipsize(android.text.TextUtils.TruncateAt.END);
             } else {
-                mCardText.setGravity(Gravity.CENTER);
-                mCardText.setPadding(dp(10), dp(10), dp(10), dp(10));
-                mCardText.setEllipsize(null);
-                TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(mCardText, 6, 112, 1, TypedValue.COMPLEX_UNIT_SP);
+                TextViewCompat.setAutoSizeTextTypeWithDefaults(mCardText, TextViewCompat.AUTO_SIZE_TEXT_TYPE_NONE);
+                mCardText.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
+                mCardText.setGravity(Gravity.TOP | Gravity.START);
+                mCardText.setPaddingRelative(dp(14), dp(12), dp(36), dp(12));
+                mCardText.setEllipsize(android.text.TextUtils.TruncateAt.END);
             }
         }
 
+        private void placeBadges(boolean stack) {
+            android.widget.FrameLayout.LayoutParams badgeParams = (android.widget.FrameLayout.LayoutParams) mExpiredBadge.getLayoutParams();
+            if (stack) {
+                badgeParams.gravity = Gravity.TOP | Gravity.END;
+                badgeParams.topMargin = dp(18);
+                badgeParams.bottomMargin = 0;
+                badgeParams.setMarginStart(0);
+                badgeParams.setMarginEnd(dp(64));
+            } else {
+                badgeParams.gravity = Gravity.BOTTOM | Gravity.START;
+                badgeParams.topMargin = 0;
+                badgeParams.bottomMargin = dp(10);
+                badgeParams.setMarginStart(dp(12));
+                badgeParams.setMarginEnd(0);
+            }
+            mExpiredBadge.setLayoutParams(badgeParams);
+
+            View icons = (View) mStar.getParent();
+            android.widget.FrameLayout.LayoutParams iconParams = (android.widget.FrameLayout.LayoutParams) icons.getLayoutParams();
+            int margin = stack ? dp(18) : dp(10);
+            iconParams.topMargin = margin;
+            iconParams.setMarginEnd(margin);
+            icons.setLayoutParams(iconParams);
+        }
+
         public void applyStackStyle(LoyaltyCard loyaltyCard, Bitmap icon, int headerColor) {
+            placeBadges(true);
             mStoreField.setVisibility(View.GONE);
             mNoteField.setVisibility(View.GONE);
             mDivider.setVisibility(View.GONE);
@@ -436,6 +463,8 @@ public class LoyaltyCardCursorAdapter extends BaseCursorAdapter<LoyaltyCardCurso
         }
 
         public void applyGridStyle() {
+            placeBadges(false);
+            mCardText.setMaxLines(2);
             mRow.setCardBackgroundColor(mDefaultRowColor);
             mRow.setCardElevation(mDefaultRowElevation);
             mIconLayout.setRadius(dp(16));
