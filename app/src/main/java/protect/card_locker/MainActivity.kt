@@ -803,6 +803,10 @@ class MainActivity : CatimaAppCompatActivity(), CardAdapterListener {
 
                 return true
             }
+            R.id.action_reorder_cards -> {
+                startActivity(Intent(applicationContext, ReorderCardsActivity::class.java))
+                return true
+            }
             R.id.action_manage_groups -> {
                 startActivity(
                     Intent(applicationContext, ManageGroupsActivity::class.java)

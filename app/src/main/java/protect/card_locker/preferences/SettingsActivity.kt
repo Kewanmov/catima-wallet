@@ -683,6 +683,7 @@ class SettingsActivity : CatimaAppCompatActivity(), ColorPickerDialogListener {
         private fun setupDataLinks() {
             mapOf(
                 "settings_link_groups" to ManageGroupsActivity::class.java,
+                "settings_link_reorder_cards" to protect.card_locker.ReorderCardsActivity::class.java,
                 "settings_link_import_export" to ImportExportActivity::class.java,
                 "settings_link_about" to AboutActivity::class.java
             ).forEach { (key, cls) ->

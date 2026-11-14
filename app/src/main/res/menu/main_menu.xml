@@ -22,6 +22,10 @@
         app:showAsAction="never"
         android:visible="false"/>
     <item
+        android:id="@+id/action_reorder_cards"
+        android:title="@string/reorder_cards"
+        app:showAsAction="never"/>
+    <item
         android:id="@+id/action_manage_groups"
         android:icon="@drawable/ic_folder_white"
         android:title="@string/groups"

@@ -41,4 +41,10 @@
         app:iconSpaceReserved="false"
         app:singleLineTitle="false"
         app:useSimpleSummaryProvider="true" />
+
+    <Preference
+        android:key="settings_link_reorder_cards"
+        android:title="@string/reorder_cards"
+        app:iconSpaceReserved="false"
+        app:singleLineTitle="false" />
 </PreferenceScreen>

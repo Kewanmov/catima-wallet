@@ -95,6 +95,10 @@
             android:label="@string/about"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
+            android:name=".ReorderCardsActivity"
+            android:label="@string/reorder_cards"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
             android:name=".ManageGroupsActivity"
             android:label="@string/groups"
             android:theme="@style/AppTheme.NoActionBar" />

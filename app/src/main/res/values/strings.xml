@@ -524,4 +524,10 @@
     <string name="edit_section_barcode">Barcode</string>
     <string name="edit_section_balance">Balance and dates</string>
     <string name="edit_section_photos">Card photos</string>
+    <string name="reorder_cards">Card order</string>
+    <string name="reorder_hint">Drag a card by the handle or use the arrows. The main screen switches to custom order.</string>
+    <string name="reorder_drag">Drag to reorder</string>
+    <string name="reorder_move_up">Move <xliff:g>%s</xliff:g> up</string>
+    <string name="reorder_move_down">Move <xliff:g>%s</xliff:g> down</string>
+    <string name="sort_by_custom">Custom order</string>
 </resources>

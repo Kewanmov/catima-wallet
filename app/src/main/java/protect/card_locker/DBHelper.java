@@ -30,7 +30,7 @@ import protect.card_locker.contentprovider.CardsContentProvider;
 public class DBHelper extends SQLiteOpenHelper {
     public static final String DATABASE_NAME = "Catima.db";
     public static final int ORIGINAL_DATABASE_VERSION = 1;
-    public static final int DATABASE_VERSION = 20;
+    public static final int DATABASE_VERSION = 21;
 
     // NB: changing these values requires a migration
     public static final int DEFAULT_ZOOM_LEVEL = 100;
@@ -62,6 +62,7 @@ public class DBHelper extends SQLiteOpenHelper {
         public static final String ZOOM_LEVEL = "zoomlevel";
         public static final String ZOOM_LEVEL_WIDTH = "zoomlevelwidth";
         public static final String ARCHIVE_STATUS = "archive";
+        public static final String POSITION = "position";
     }
 
     public static class LoyaltyCardDbIdsGroups {
@@ -82,7 +83,8 @@ public class DBHelper extends SQLiteOpenHelper {
         LastAdded,
         LastUsed,
         ValidFrom,
-        Expiry
+        Expiry,
+        Custom
     }
 
     public enum LoyaltyCardOrderDirection {
@@ -126,7 +128,8 @@ public class DBHelper extends SQLiteOpenHelper {
                 LoyaltyCardDbIds.LAST_USED + " INTEGER DEFAULT '0', " +
                 LoyaltyCardDbIds.ZOOM_LEVEL + " INTEGER DEFAULT '" + DEFAULT_ZOOM_LEVEL + "', " +
                 LoyaltyCardDbIds.ZOOM_LEVEL_WIDTH + " INTEGER DEFAULT '" + DEFAULT_ZOOM_LEVEL_WIDTH + "', " +
-                LoyaltyCardDbIds.ARCHIVE_STATUS + " INTEGER DEFAULT '0' )");
+                LoyaltyCardDbIds.ARCHIVE_STATUS + " INTEGER DEFAULT '0', " +
+                LoyaltyCardDbIds.POSITION + " INTEGER DEFAULT '0' )");
 
         // create associative table for cards in groups
         db.execSQL("CREATE TABLE " + LoyaltyCardDbIdsGroups.TABLE + "(" +
@@ -499,6 +502,12 @@ public class DBHelper extends SQLiteOpenHelper {
             db.endTransaction();
         }
 
+        if (oldVersion < 21 && newVersion >= 21) {
+            db.execSQL("ALTER TABLE " + LoyaltyCardDbIds.TABLE
+                    + " ADD COLUMN " + LoyaltyCardDbIds.POSITION + " INTEGER DEFAULT '0' ");
+            db.execSQL("UPDATE " + LoyaltyCardDbIds.TABLE + " SET " + LoyaltyCardDbIds.POSITION + " = " + LoyaltyCardDbIds.ID);
+        }
+
     }
 
     public static Set<String> imageFiles(Context context, final SQLiteDatabase database) {
@@ -581,6 +590,7 @@ public class DBHelper extends SQLiteOpenHelper {
         contentValues.put(LoyaltyCardDbIds.STAR_STATUS, starStatus);
         contentValues.put(LoyaltyCardDbIds.LAST_USED, lastUsed != null ? lastUsed : Utils.getUnixTime());
         contentValues.put(LoyaltyCardDbIds.ARCHIVE_STATUS, archiveStatus);
+        contentValues.put(LoyaltyCardDbIds.POSITION, getNextPosition(database));
         long id = database.insert(LoyaltyCardDbIds.TABLE, null, contentValues);
 
         // FTS
@@ -620,6 +630,7 @@ public class DBHelper extends SQLiteOpenHelper {
         contentValues.put(LoyaltyCardDbIds.STAR_STATUS, starStatus);
         contentValues.put(LoyaltyCardDbIds.LAST_USED, lastUsed != null ? lastUsed : Utils.getUnixTime());
         contentValues.put(LoyaltyCardDbIds.ARCHIVE_STATUS, archiveStatus);
+        contentValues.put(LoyaltyCardDbIds.POSITION, getNextPosition(database));
         database.insert(LoyaltyCardDbIds.TABLE, null, contentValues);
 
         // FTS
@@ -921,7 +932,7 @@ public class DBHelper extends SQLiteOpenHelper {
                 groupFilter.toString() +
                 archiveFilterString +
                 " ORDER BY " + LoyaltyCardDbIds.TABLE + "." + LoyaltyCardDbIds.ARCHIVE_STATUS + " ASC, " +
-                LoyaltyCardDbIds.TABLE + "." + LoyaltyCardDbIds.STAR_STATUS + " DESC, " +
+                (order == LoyaltyCardOrder.Custom ? "" : LoyaltyCardDbIds.TABLE + "." + LoyaltyCardDbIds.STAR_STATUS + " DESC, ") +
                 " (CASE WHEN " + LoyaltyCardDbIds.TABLE + "." + orderField + " IS NULL THEN 1 ELSE 0 END), " +
                 LoyaltyCardDbIds.TABLE + "." + orderField + " COLLATE NOCASE " + getDbDirection(order, direction) + ", " +
                 LoyaltyCardDbIds.TABLE + "." + LoyaltyCardDbIds.STORE + " COLLATE NOCASE ASC " +
@@ -1147,7 +1158,55 @@ public class DBHelper extends SQLiteOpenHelper {
                 .toArray(String[]::new);
     }
 
+    private static int getNextPosition(SQLiteDatabase database) {
+        Cursor cursor = database.rawQuery("SELECT IFNULL(MAX(" + LoyaltyCardDbIds.POSITION + "), 0) + 1 FROM " + LoyaltyCardDbIds.TABLE, null);
+        try {
+            return cursor.moveToFirst() ? cursor.getInt(0) : 1;
+        } finally {
+            cursor.close();
+        }
+    }
+
+    public static void setLoyaltyCardPosition(SQLiteDatabase database, Context context, int id, int position) {
+        ContentValues contentValues = new ContentValues();
+        contentValues.put(LoyaltyCardDbIds.POSITION, position);
+        database.update(LoyaltyCardDbIds.TABLE, contentValues, whereAttrs(LoyaltyCardDbIds.ID), withArgs(id));
+        notifyChange(database, context, CardsContentProvider.CARDS_URI);
+    }
+
+    public static void setLoyaltyCardPositions(SQLiteDatabase database, Context context, List<Integer> orderedIds) {
+        database.beginTransaction();
+        try {
+            for (int i = 0; i < orderedIds.size(); i++) {
+                ContentValues contentValues = new ContentValues();
+                contentValues.put(LoyaltyCardDbIds.POSITION, i + 1);
+                database.update(LoyaltyCardDbIds.TABLE, contentValues, whereAttrs(LoyaltyCardDbIds.ID), withArgs(orderedIds.get(i)));
+            }
+            database.setTransactionSuccessful();
+        } finally {
+            database.endTransaction();
+        }
+        notifyChange(database, context, CardsContentProvider.CARDS_URI);
+    }
+
+    public static int getMaxLoyaltyCardPosition(SQLiteDatabase database) {
+        return getNextPosition(database) - 1;
+    }
+
+    public static int getLoyaltyCardPosition(SQLiteDatabase database, int id) {
+        Cursor cursor = database.rawQuery("SELECT " + LoyaltyCardDbIds.POSITION + " FROM " + LoyaltyCardDbIds.TABLE + " WHERE " + LoyaltyCardDbIds.ID + " = ?", withArgs(id));
+        try {
+            return cursor.moveToFirst() ? cursor.getInt(0) : 0;
+        } finally {
+            cursor.close();
+        }
+    }
+
     private static String getFieldForOrder(LoyaltyCardOrder order) {
+        if (order == LoyaltyCardOrder.Custom) {
+            return LoyaltyCardDbIds.POSITION;
+        }
+
         if (order == LoyaltyCardOrder.Alpha) {
             return LoyaltyCardDbIds.STORE;
         }

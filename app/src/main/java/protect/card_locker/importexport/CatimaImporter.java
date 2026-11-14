@@ -120,8 +120,11 @@ public class CatimaImporter implements Importer {
         }
     }
 
+    private final Map<Integer, Integer> cardPositions = new HashMap<>();
+
     public Map<Integer, Integer> saveAndDeduplicate(Context context, SQLiteDatabase database, final ImportedData data, final Map<String, String> imageChecksums) throws IOException {
         Map<Integer, Integer> idMap = new HashMap<>();
+        int positionOffset = DBHelper.getMaxLoyaltyCardPosition(database);
         Set<String> existingImages = DBHelper.imageFiles(context, database);
 
         for (LoyaltyCard card : data.cards) {
@@ -129,10 +132,12 @@ public class CatimaImporter implements Importer {
             if (existing == null) {
                 DBHelper.insertLoyaltyCard(database, context, card.id, card.store, card.note, card.validFrom, card.expiry, card.balance, card.balanceType,
                         card.cardId, card.barcodeId, card.barcodeType, card.barcodeEncoding, card.headerColor, card.starStatus, card.lastUsed, card.archiveStatus);
+                applyImportedPosition(context, database, card.id, card.id, positionOffset);
             } else if (!isDuplicate(context, existing, card, existingImages, imageChecksums)) {
                 long newId = DBHelper.insertLoyaltyCard(database, context, card.store, card.note, card.validFrom, card.expiry, card.balance, card.balanceType,
                         card.cardId, card.barcodeId, card.barcodeType, card.barcodeEncoding, card.headerColor, card.starStatus, card.lastUsed, card.archiveStatus);
                 idMap.put(card.id, (int) newId);
+                applyImportedPosition(context, database, card.id, (int) newId, positionOffset);
             }
         }
 
@@ -394,6 +399,13 @@ public class CatimaImporter implements Importer {
      * Import a single loyalty card into the database using the given
      * session.
      */
+    private void applyImportedPosition(Context context, SQLiteDatabase database, int fileId, int databaseId, int positionOffset) {
+        Integer position = cardPositions.get(fileId);
+        if (position != null && position > 0) {
+            DBHelper.setLoyaltyCardPosition(database, context, databaseId, positionOffset + position);
+        }
+    }
+
     private LoyaltyCard importLoyaltyCard(CSVRecord record) throws FormatException {
         int id = CSVHelpers.extractInt(DBHelper.LoyaltyCardDbIds.ID, record);
 
@@ -498,6 +510,13 @@ public class CatimaImporter implements Importer {
         } catch (FormatException _e) {
             // This field did not exist in versions 2.5.0 and before
             // We catch this exception so we can still import old backups
+        }
+
+        if (record.isMapped(DBHelper.LoyaltyCardDbIds.POSITION)) {
+            try {
+                cardPositions.put(id, CSVHelpers.extractInt(DBHelper.LoyaltyCardDbIds.POSITION, record));
+            } catch (FormatException ignored) {
+            }
         }
 
         return new LoyaltyCard(

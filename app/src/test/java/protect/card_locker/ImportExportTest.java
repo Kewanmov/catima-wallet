@@ -650,6 +650,32 @@ public class ImportExportTest {
     }
 
     @Test
+    public void customOrderSurvivesExportImport() throws IOException {
+        TestHelpers.addLoyaltyCards(activity, mDatabase, 3);
+
+        java.util.List<Integer> order = new java.util.ArrayList<>();
+        order.add(3);
+        order.add(1);
+        order.add(2);
+        DBHelper.setLoyaltyCardPositions(mDatabase, activity, order);
+
+        ByteArrayOutputStream outData = new ByteArrayOutputStream();
+        ImportExportResult result = MultiFormatExporter.exportData(activity.getApplicationContext(), mDatabase, outData, DataFormat.Catima, null);
+        assertEquals(ImportExportResultType.Success, result.resultType());
+
+        TestHelpers.getEmptyDb(activity);
+
+        result = MultiFormatImporter.importData(activity.getApplicationContext(), mDatabase, new ByteArrayInputStream(outData.toByteArray()), DataFormat.Catima, null);
+        assertEquals(ImportExportResultType.Success, result.resultType());
+        assertEquals(3, DBHelper.getLoyaltyCardCount(mDatabase));
+
+        assertTrue(DBHelper.getLoyaltyCardPosition(mDatabase, 3) < DBHelper.getLoyaltyCardPosition(mDatabase, 1));
+        assertTrue(DBHelper.getLoyaltyCardPosition(mDatabase, 1) < DBHelper.getLoyaltyCardPosition(mDatabase, 2));
+
+        TestHelpers.getEmptyDb(activity);
+    }
+
+    @Test
     public void importWithoutColorsV1() {
         InputStream inputStream = getClass().getResourceAsStream("catima_v1_no_colors.csv");
 
@@ -672,6 +698,7 @@ public class ImportExportTest {
         assertEquals(StandardCharsets.ISO_8859_1, card.barcodeEncoding); // Old cards are assumed to be ISO-8859-1
         assertNull(card.headerColor);
         assertEquals(0, card.starStatus);
+        assertEquals(1, DBHelper.getLoyaltyCardPosition(mDatabase, 1));
 
         TestHelpers.getEmptyDb(activity);
     }

@@ -249,7 +249,8 @@ public class MainActivityTest {
         assertNotNull(menu);
 
         // The settings, import/export, groups, search and add button should be present
-        assertEquals(menu.size(), 7);
+        assertEquals(menu.size(), 8);
+        assertEquals("Card order", menu.findItem(R.id.action_reorder_cards).getTitle().toString());
         assertEquals("Search", menu.findItem(R.id.action_search).getTitle().toString());
         assertEquals("Sort", menu.findItem(R.id.action_sort).getTitle().toString());
         assertEquals("Display options", menu.findItem(R.id.action_display_options).getTitle().toString());

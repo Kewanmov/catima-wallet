@@ -521,6 +521,61 @@ public class DatabaseTest {
         assertEquals(0, card2.lastUsed);
         assertEquals(100, card2.zoomLevel);
         assertEquals(100, card2.zoomLevelWidth);
+
+        assertEquals(newCardId, DBHelper.getLoyaltyCardPosition(database, newCardId));
+        assertEquals(newCardId2, DBHelper.getLoyaltyCardPosition(database, newCardId2));
+    }
+
+    @Test
+    public void databaseUpgradeFromVersion20KeepsCardsAndAddsPosition() {
+        DBHelper dbHelper = TestHelpers.getEmptyDb(mActivity);
+        SQLiteDatabase database = dbHelper.getWritableDatabase();
+
+        long first = DBHelper.insertLoyaltyCard(database, mActivity, "b store", "note", null, null, new BigDecimal("5"), null, "111", null, CatimaBarcode.fromBarcode(BarcodeFormat.QR_CODE), StandardCharsets.UTF_8, DEFAULT_HEADER_COLOR, 1, null, 0);
+        long second = DBHelper.insertLoyaltyCard(database, mActivity, "a store", "", null, null, new BigDecimal("0"), null, "222", null, CatimaBarcode.fromBarcode(BarcodeFormat.QR_CODE), StandardCharsets.UTF_8, DEFAULT_HEADER_COLOR, 0, null, 1);
+
+        database.execSQL("CREATE TABLE cards_backup AS SELECT _id, store, note, validfrom, expiry, balance, balancetype, headercolor, cardid, barcodeid, barcodetype, barcodeencoding, starstatus, lastused, zoomlevel, zoomlevelwidth, archive FROM cards");
+        database.execSQL("DROP TABLE cards");
+        database.execSQL("ALTER TABLE cards_backup RENAME TO cards");
+
+        dbHelper.onUpgrade(database, 20, DBHelper.DATABASE_VERSION);
+
+        assertEquals(2, DBHelper.getLoyaltyCardCount(database));
+        LoyaltyCard card = DBHelper.getLoyaltyCard(mActivity.getApplicationContext(), database, (int) first);
+        assertEquals("b store", card.store);
+        assertEquals(new BigDecimal("5"), card.balance);
+        assertEquals(1, card.starStatus);
+        assertEquals((int) first, DBHelper.getLoyaltyCardPosition(database, (int) first));
+        assertEquals((int) second, DBHelper.getLoyaltyCardPosition(database, (int) second));
+        assertEquals(1, DBHelper.getLoyaltyCard(mActivity.getApplicationContext(), database, (int) second).archiveStatus);
+    }
+
+    @Test
+    public void customOrderFollowsPositions() {
+        int a = (int) DBHelper.insertLoyaltyCard(mDatabase, mActivity, "A", "", null, null, new BigDecimal("0"), null, "1", null, CatimaBarcode.fromBarcode(BarcodeFormat.QR_CODE), StandardCharsets.UTF_8, DEFAULT_HEADER_COLOR, 0, null, 0);
+        int b = (int) DBHelper.insertLoyaltyCard(mDatabase, mActivity, "B", "", null, null, new BigDecimal("0"), null, "2", null, CatimaBarcode.fromBarcode(BarcodeFormat.QR_CODE), StandardCharsets.UTF_8, DEFAULT_HEADER_COLOR, 1, null, 0);
+        int c = (int) DBHelper.insertLoyaltyCard(mDatabase, mActivity, "C", "", null, null, new BigDecimal("0"), null, "3", null, CatimaBarcode.fromBarcode(BarcodeFormat.QR_CODE), StandardCharsets.UTF_8, DEFAULT_HEADER_COLOR, 0, null, 0);
+
+        assertEquals(1, DBHelper.getLoyaltyCardPosition(mDatabase, a));
+        assertEquals(2, DBHelper.getLoyaltyCardPosition(mDatabase, b));
+        assertEquals(3, DBHelper.getLoyaltyCardPosition(mDatabase, c));
+
+        List<Integer> order = new ArrayList<>();
+        order.add(c);
+        order.add(a);
+        order.add(b);
+        DBHelper.setLoyaltyCardPositions(mDatabase, mActivity, order);
+
+        Cursor cursor = DBHelper.getLoyaltyCardCursor(mDatabase, "", null, DBHelper.LoyaltyCardOrder.Custom, DBHelper.LoyaltyCardOrderDirection.Ascending, DBHelper.LoyaltyCardArchiveFilter.All);
+        List<Integer> result = new ArrayList<>();
+        while (cursor.moveToNext()) {
+            result.add(LoyaltyCard.fromCursor(mActivity, cursor).id);
+        }
+        cursor.close();
+        assertEquals(order, result);
+
+        int d = (int) DBHelper.insertLoyaltyCard(mDatabase, mActivity, "D", "", null, null, new BigDecimal("0"), null, "4", null, CatimaBarcode.fromBarcode(BarcodeFormat.QR_CODE), StandardCharsets.UTF_8, DEFAULT_HEADER_COLOR, 0, null, 0);
+        assertEquals(4, DBHelper.getLoyaltyCardPosition(mDatabase, d));
     }
 
     @Test
