@@ -9,7 +9,6 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import com.google.android.material.card.MaterialCardView;
-import com.google.android.material.color.MaterialColors;
 
 import java.nio.charset.Charset;
 
@@ -86,25 +85,15 @@ final class LoyaltyCardMainImageRenderer {
         } else if (imageType == LoyaltyCardImageType.IMAGE_FRONT) {
             barcodeRenderTarget.setImageBitmap(frontImageBitmap);
             barcodeRenderTarget.setBackgroundColor(Color.TRANSPARENT);
-            mainCardView.setCardBackgroundColor(Color.TRANSPARENT);
-            mainImageDescription.setTextColor(
-                    MaterialColors.getColor(
-                            mainImageDescription,
-                            com.google.android.material.R.attr.colorOnSurfaceVariant
-                    )
-            );
+            mainCardView.setCardBackgroundColor(Color.WHITE);
+            mainImageDescription.setTextColor(context.getResources().getColor(R.color.md_theme_light_onSurfaceVariant));
             mainImageDescription.setText(context.getString(R.string.frontImageDescription));
             barcodeRenderTarget.setContentDescription(context.getString(R.string.frontImageDescription));
         } else if (imageType == LoyaltyCardImageType.IMAGE_BACK) {
             barcodeRenderTarget.setImageBitmap(backImageBitmap);
             barcodeRenderTarget.setBackgroundColor(Color.TRANSPARENT);
-            mainCardView.setCardBackgroundColor(Color.TRANSPARENT);
-            mainImageDescription.setTextColor(
-                    MaterialColors.getColor(
-                            mainImageDescription,
-                            com.google.android.material.R.attr.colorOnSurfaceVariant
-                    )
-            );
+            mainCardView.setCardBackgroundColor(Color.WHITE);
+            mainImageDescription.setTextColor(context.getResources().getColor(R.color.md_theme_light_onSurfaceVariant));
             mainImageDescription.setText(context.getString(R.string.backImageDescription));
             barcodeRenderTarget.setContentDescription(context.getString(R.string.backImageDescription));
         } else {

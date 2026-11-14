@@ -240,6 +240,9 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
         Utils.applyWindowInsets(binding.getRoot());
         Toolbar toolbar = binding.toolbar;
         setSupportActionBar(toolbar);
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayShowTitleEnabled(false);
+        }
 
         settings = new Settings(this);
 
@@ -280,6 +283,7 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
 
         binding.photoFront.setOnClickListener(view -> showImageType(LoyaltyCardImageType.IMAGE_FRONT));
         binding.photoBack.setOnClickListener(view -> showImageType(LoyaltyCardImageType.IMAGE_BACK));
+        binding.noticeUnarchiveButton.setOnClickListener(view -> setArchived(false));
 
         binding.iconContainer.setOnClickListener(view -> {
             if (loyaltyCard.getImageThumbnail(this) != null) {
@@ -358,7 +362,31 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
         binding.scroll.smoothScrollTo(0, 0);
     }
 
+    private void setArchived(boolean archived) {
+        DBHelper.updateLoyaltyCardArchiveStatus(database, this, loyaltyCardId, archived ? 1 : 0);
+        Toast.makeText(LoyaltyCardViewActivity.this, archived ? R.string.archived : R.string.unarchived, Toast.LENGTH_LONG).show();
+
+        listWidget.updateAll(LoyaltyCardViewActivity.this);
+
+        onResume();
+        invalidateOptionsMenu();
+    }
+
+    private void bindNotices() {
+        binding.noticeArchived.setVisibility(loyaltyCard.archiveStatus != 0 ? View.VISIBLE : View.GONE);
+
+        if (loyaltyCard.expiry != null && Utils.hasExpired(loyaltyCard.expiry)) {
+            binding.noticeExpired.setText(getString(R.string.card_view_expired_notice, DateFormat.getDateInstance(DateFormat.LONG).format(loyaltyCard.expiry)));
+            binding.noticeExpired.setVisibility(View.VISIBLE);
+        } else {
+            binding.noticeExpired.setVisibility(View.GONE);
+        }
+
+        binding.brightnessHint.setVisibility(settings.useMaxBrightnessDisplayingBarcode() ? View.VISIBLE : View.GONE);
+    }
+
     private void bindInfoRows() {
+        bindNotices();
         LinearLayout rows = binding.infoRows;
         rows.removeAllViews();
         DateFormat dateFormat = DateFormat.getDateInstance(DateFormat.LONG);
@@ -372,7 +400,7 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
             addInfoRow(rows, getString(R.string.validFromDate), dateFormat.format(loyaltyCard.validFrom), Utils.isNotYetValid(loyaltyCard.validFrom), false);
         }
         if (loyaltyCard.expiry != null) {
-            addInfoRow(rows, getString(R.string.expiryDate), dateFormat.format(loyaltyCard.expiry), Utils.hasExpired(loyaltyCard.expiry), false);
+            addInfoRow(rows, getString(R.string.card_view_valid_until), dateFormat.format(loyaltyCard.expiry), Utils.hasExpired(loyaltyCard.expiry), false);
         }
         if (!loyaltyCardGroups.isEmpty()) {
             List<String> groupNames = new ArrayList<>();
@@ -382,10 +410,10 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
             addInfoRow(rows, getString(R.string.groups), TextUtils.join(", ", groupNames), false, false);
         }
         if (format != null) {
-            addInfoRow(rows, getString(R.string.barcodeType), format.prettyName(), false, false);
+            addInfoRow(rows, getString(R.string.card_view_format), format.prettyName(), false, false);
         }
         if (loyaltyCard.note != null && !loyaltyCard.note.isEmpty()) {
-            addInfoRow(rows, getString(R.string.note), loyaltyCard.note, false, true);
+            addInfoRow(rows, getString(R.string.card_view_note), loyaltyCard.note, false, true);
         }
 
         binding.infoCard.setVisibility(rows.getChildCount() > 0 ? View.VISIBLE : View.GONE);
@@ -393,14 +421,12 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
 
     private View addInfoRow(LinearLayout parent, String label, String value, boolean warn, boolean stacked) {
         float density = getResources().getDisplayMetrics().density;
-        int padH = (int) (18 * density);
-        int padV = (int) (13 * density);
+        int padH = (int) (16 * density);
+        int padV = (int) (16 * density);
 
         if (parent.getChildCount() > 0) {
             View divider = new View(this);
             LinearLayout.LayoutParams dividerParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, (int) density));
-            dividerParams.setMarginStart(padH);
-            dividerParams.setMarginEnd(padH);
             divider.setLayoutParams(dividerParams);
             divider.setBackgroundColor(MaterialColors.getColor(parent, com.google.android.material.R.attr.colorOutlineVariant));
             parent.addView(divider);
@@ -418,8 +444,7 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
         TextView labelView = new TextView(this);
         labelView.setText(label);
         labelView.setTextSize(15);
-        labelView.setTextColor(textColor);
-        labelView.setAlpha(0.6f);
+        labelView.setTextColor(MaterialColors.getColor(parent, com.google.android.material.R.attr.colorOnSurfaceVariant));
 
         TextView valueView = new TextView(this);
         valueView.setTextSize(15);
@@ -428,11 +453,11 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
         if (stacked) {
             valueView.setAutoLinkMask(Linkify.EMAIL_ADDRESSES | Linkify.PHONE_NUMBERS | Linkify.WEB_URLS);
             valueView.setTextIsSelectable(true);
-            valueView.setPadding(0, (int) (4 * density), 0, 0);
+            valueView.setLineSpacing(0, 1.3f);
         } else {
             row.setGravity(Gravity.CENTER_VERTICAL);
             LinearLayout.LayoutParams valueParams = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-            valueParams.setMarginStart(padH);
+            valueParams.setMarginStart((int) (12 * density));
             valueView.setLayoutParams(valueParams);
             valueView.setGravity(Gravity.END);
         }
@@ -742,8 +767,6 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
         Utils.setNavigationBarColor(null, window, screenBackground, ForegroundColorHelper.Companion.needsDarkForeground(screenBackground));
 
         Bitmap icon = loyaltyCard.getImageThumbnail(this);
-        Utils.setIconOrTextWithBackground(this, loyaltyCard, icon, binding.iconImage, binding.iconText, 1);
-        binding.iconText.setMaxLines(2);
         applyPlasticCardDetails(icon, backgroundHeaderColor);
 
         // If the background is very bright, we should use dark icons
@@ -753,25 +776,26 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
     }
 
     private void applyPlasticCardDetails(Bitmap icon, int headerColor) {
-        if (icon != null) {
-            binding.iconNumber.setVisibility(View.GONE);
-            binding.iconBalance.setVisibility(View.GONE);
-            return;
-        }
+        binding.iconImage.setImageDrawable(null);
+        binding.iconImage.setBackground(new CardStyleDrawable(headerColor, settings.getCardStyle(), settings.getCardPattern(), getResources().getDisplayMetrics().density));
 
         int foreground = ForegroundColorHelper.Companion.needsDarkForeground(headerColor) ? Color.BLACK : Color.WHITE;
 
-        String cardId = loyaltyCard.cardId == null ? "" : loyaltyCard.cardId;
-        if (cardId.isEmpty()) {
-            binding.iconNumber.setVisibility(View.GONE);
+        binding.iconText.setText(loyaltyCard.store);
+        binding.iconText.setTextColor(foreground);
+        binding.iconText.setVisibility(View.VISIBLE);
+
+        if (icon != null) {
+            binding.iconLogo.setImageBitmap(icon);
+            binding.iconLogoHolder.setVisibility(View.VISIBLE);
         } else {
-            binding.iconNumber.setText(cardId.length() > 4 ? "\u2022\u2022\u2022\u2022 " + cardId.substring(cardId.length() - 4) : cardId);
-            binding.iconNumber.setTextColor(foreground);
-            binding.iconNumber.setAlpha(0.85f);
-            binding.iconNumber.setVisibility(View.VISIBLE);
+            binding.iconLogo.setImageDrawable(null);
+            binding.iconLogoHolder.setVisibility(View.GONE);
         }
 
-        if (loyaltyCard.balance != null && loyaltyCard.balance.compareTo(java.math.BigDecimal.ZERO) != 0) {
+        binding.iconNumber.setVisibility(View.GONE);
+
+        if (hasBalance(loyaltyCard)) {
             binding.iconBalance.setText(Utils.formatBalance(this, loyaltyCard.balance, loyaltyCard.balanceType));
             binding.iconBalance.setTextColor(foreground);
             binding.iconBalance.setVisibility(View.VISIBLE);
@@ -802,16 +826,23 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
     }
 
     private void setStateBasedOnImageTypes() {
-        ViewGroup.LayoutParams cardHolderLayoutParams = binding.cardHolder.getLayoutParams();
-        // A card without barcode/front/back media should shrink to its text fallback instead of filling the screen.
-        if (cardNavigator.isEmpty()) {
-            cardHolderLayoutParams.height = ViewGroup.LayoutParams.WRAP_CONTENT;
-        } else {
-            cardHolderLayoutParams.height = (int) (280 * getResources().getDisplayMetrics().density);
-        }
-        binding.cardHolder.setLayoutParams(cardHolderLayoutParams);
-
         updateMainImageUiState();
+    }
+
+    private void updateMainImageHeight() {
+        int heightDp;
+        LoyaltyCardImageType current = cardNavigator.isEmpty() ? null : cardNavigator.getCurrent();
+        if (current == LoyaltyCardImageType.BARCODE) {
+            heightDp = format != null && format.isSquare() ? 200 : 110;
+        } else {
+            heightDp = 200;
+        }
+        ViewGroup.LayoutParams params = binding.mainImage.getLayoutParams();
+        int height = (int) (heightDp * getResources().getDisplayMetrics().density);
+        if (params.height != height) {
+            params.height = height;
+            binding.mainImage.setLayoutParams(params);
+        }
     }
 
     private LoyaltyCardImageNavigator createCardNavigator(boolean isBarcodeSupported) {
@@ -943,23 +974,11 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
 
             return true;
         } else if (id == R.id.action_archive) {
-            DBHelper.updateLoyaltyCardArchiveStatus(database, this, loyaltyCardId, 1);
-            Toast.makeText(LoyaltyCardViewActivity.this, R.string.archived, Toast.LENGTH_LONG).show();
-
-            listWidget.updateAll(LoyaltyCardViewActivity.this);
-
-            // Re-init loyaltyCard with new data from DB
-            onResume();
-            invalidateOptionsMenu();
+            setArchived(true);
 
             return true;
         } else if (id == R.id.action_unarchive) {
-            DBHelper.updateLoyaltyCardArchiveStatus(database, this, loyaltyCardId, 0);
-            Toast.makeText(LoyaltyCardViewActivity.this, R.string.unarchived, Toast.LENGTH_LONG).show();
-
-            // Re-init loyaltyCard with new data from DB
-            onResume();
-            invalidateOptionsMenu();
+            setArchived(false);
 
             return true;
         } else if (id == R.id.action_delete) {
@@ -991,13 +1010,7 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
         // Treat square-ish devices such as the Unihertz Titan like landscape to avoid a cramped header layout.
         boolean isSmallHeight = getResources().getDisplayMetrics().heightPixels < (getResources().getDisplayMetrics().widthPixels * 1.5);
 
-        if (orientation == Configuration.ORIENTATION_LANDSCAPE || isSmallHeight) {
-            Log.d(TAG, "Detected landscape mode or square-ish screen");
-            binding.iconContainer.setVisibility(View.GONE);
-        } else {
-            Log.d(TAG, "Detected portrait mode on non square-ish screen");
-            binding.iconContainer.setVisibility(View.VISIBLE);
-        }
+        Log.d(TAG, "Orientation " + orientation + ", small height " + isSmallHeight);
 
         enableToolbarBackButton();
     }
@@ -1018,6 +1031,7 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
     }
 
     private void updateMainImageUiState() {
+        updateMainImageHeight();
         updateMainImagePreviousNextButtons();
         updateMainImageAccessibility();
     }

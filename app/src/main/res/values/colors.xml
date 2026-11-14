@@ -52,4 +52,6 @@
     <color name="md_theme_dark_inverseSurface">#F2F2F4</color>
     <color name="md_theme_dark_primaryInverse">#15171C</color>
     <color name="md_theme_dark_onSelected">#80201A1A</color>
+    <color name="card_view_warn_bg">#FDECEA</color>
+    <color name="card_view_warn_text">#8C1D18</color>
 </resources>

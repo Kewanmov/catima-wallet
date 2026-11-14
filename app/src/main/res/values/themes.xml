@@ -239,4 +239,24 @@
 
     <!-- place holder for dark background night theme overrides -->
     <style name="DarkBackground" />
+
+    <style name="ThemeOverlay.Catima.CardViewToolbar" parent="">
+        <item name="actionButtonStyle">@style/Widget.Catima.CardViewActionButton</item>
+        <item name="toolbarNavigationButtonStyle">@style/Widget.Catima.CardViewNavButton</item>
+    </style>
+
+    <style name="Widget.Catima.CardViewActionButton" parent="Widget.AppCompat.ActionButton">
+        <item name="android:background">@drawable/card_view_icon_btn_bg</item>
+        <item name="android:minWidth">52dp</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:layout_marginStart">4dp</item>
+    </style>
+
+    <style name="Widget.Catima.CardViewNavButton" parent="Widget.AppCompat.Toolbar.Button.Navigation">
+        <item name="android:background">@drawable/card_view_icon_btn_bg</item>
+        <item name="android:minWidth">52dp</item>
+        <item name="android:minHeight">52dp</item>
+    </style>
 </resources>
