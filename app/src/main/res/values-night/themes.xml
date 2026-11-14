@@ -41,6 +41,8 @@
         <item name="shapeAppearanceCornerLarge">@style/ShapeAppearance.App.Large</item>
 
         <item name="windowActionModeOverlay">true</item>
+        <item name="appBarLayoutStyle">@style/Widget.App.AppBarLayout</item>
+        <item name="toolbarStyle">@style/Widget.App.Toolbar</item>
     </style>
 
     <style name="ThemeOverlay.App.MaterialAlertDialog.Monet" parent="ThemeOverlay.Material3.MaterialAlertDialog">
