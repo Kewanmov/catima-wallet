@@ -301,6 +301,20 @@ class MainActivity : CatimaAppCompatActivity(), CardAdapterListener {
         contentMainBinding.list.setAdapter(mAdapter)
         registerForContextMenu(contentMainBinding.list)
 
+        contentMainBinding.emptyAddButton.setOnClickListener { binding.fabAdd.performClick() }
+        contentMainBinding.emptyImportButton.setOnClickListener {
+            startActivity(Intent(applicationContext, ImportExportActivity::class.java))
+        }
+        contentMainBinding.emptyShowAllButton.setOnClickListener {
+            mSearchMenuItem?.collapseActionView()
+            mFilter = ""
+            currentQuery = ""
+            if (groupsTabLayout.tabCount > 0) {
+                groupsTabLayout.getTabAt(0)?.select()
+            }
+            updateLoyaltyCardList(false)
+        }
+
         mBarcodeScannerLauncher = registerForActivityResult(
             StartActivityForResult(),
             ActivityResultCallback registerForActivityResult@{ result: ActivityResult? ->
@@ -486,6 +500,9 @@ class MainActivity : CatimaAppCompatActivity(), CardAdapterListener {
             contentMainBinding.noMatchingCardsText.visibility = View.GONE
             contentMainBinding.noGroupCardsText.visibility = View.GONE
         }
+
+        contentMainBinding.emptyFilterSection.visibility =
+            if (contentMainBinding.noMatchingCardsText.visibility == View.VISIBLE || contentMainBinding.noGroupCardsText.visibility == View.VISIBLE) View.VISIBLE else View.GONE
 
         if (mCurrentActionMode != null) {
             mCurrentActionMode!!.finish()

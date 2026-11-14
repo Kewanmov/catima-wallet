@@ -229,6 +229,11 @@
     <string name="settings_bg_photo_dim">Затемнение фото</string>
     <string name="settings_bg_photo_error">Не удалось загрузить фото</string>
     <string name="main_title_cards">Карты</string>
+    <string name="empty_no_cards_title">Карт пока нет</string>
+    <string name="empty_no_cards_text">Отсканируйте штрихкод с карты лояльности или импортируйте карты из другого приложения.</string>
+    <string name="empty_add_first_card">Добавить первую карту</string>
+    <string name="empty_import_cards">Импорт карт</string>
+    <string name="empty_show_all_cards">Показать все карты</string>
     <string name="settings_dynamic_colors_summary">Использовать системную палитру вместо палитры приложения (Android 12+)</string>
     <string name="include_if_asking_support">Если вы хотите запросить поддержку, укажите следующую информацию:</string>
     <string name="archive">Архивировать</string>

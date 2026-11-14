@@ -286,6 +286,11 @@
     <string name="settings_bg_photo_dim">Photo dimming</string>
     <string name="settings_bg_photo_error">Could not load the photo</string>
     <string name="main_title_cards">Cards</string>
+    <string name="empty_no_cards_title">No cards yet</string>
+    <string name="empty_no_cards_text">Scan the barcode on your loyalty card or import cards from another app.</string>
+    <string name="empty_add_first_card">Add your first card</string>
+    <string name="empty_import_cards">Import cards</string>
+    <string name="empty_show_all_cards">Show all cards</string>
     <string name="settings_dynamic_colors_summary">Use the system color palette instead of the app palette (Android 12+)</string>
     <string name="settings_key_locale" translatable="false">pref_locale</string>
     <string name="settings_system_locale">System</string>
