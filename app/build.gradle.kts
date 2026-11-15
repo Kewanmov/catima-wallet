@@ -20,7 +20,7 @@ android {
         applicationId = "app.catimafork.wallet"
         minSdk = 23
         targetSdk = 37
-        versionCode = 1006
+        versionCode = 1007
         versionName = "2.45.2"
 
         vectorDrawables.useSupportLibrary = true
