@@ -431,6 +431,7 @@ public class LoyaltyCardCursorAdapter extends BaseCursorAdapter<LoyaltyCardCurso
             mRow.setCardBackgroundColor(Color.TRANSPARENT);
             mRow.setCardElevation(0);
             Settings cardSettings = new Settings(mContext);
+            mRow.setRadius(dp(cardSettings.getCardRadiusDp()));
             mIconLayout.setRadius(dp(cardSettings.getCardRadiusDp()));
             mIconLayout.setOutlineProvider(ViewOutlineProvider.BACKGROUND);
             mIconLayout.setCardElevation(cardSettings.getCardShadows() ? dp(6) : 0);
