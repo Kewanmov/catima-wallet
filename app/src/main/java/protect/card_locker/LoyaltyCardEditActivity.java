@@ -907,10 +907,8 @@ public class LoyaltyCardEditActivity extends CatimaAppCompatActivity implements 
         setCardImage(ImageLocationType.back, cardImageBack, viewModel.getLoyaltyCard().getImageBack(this), true);
 
         // Initialization has finished
-        if (!initDone) {
-            initDone = true;
-            viewModel.setHasChanged(hadChanges);
-        }
+        initDone = true;
+        viewModel.setHasChanged(hadChanges);
 
         generateBarcode();
 
