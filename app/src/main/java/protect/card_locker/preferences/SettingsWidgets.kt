@@ -71,6 +71,8 @@ class SegmentedPreference(context: Context, attrs: AttributeSet?) : ListPreferen
                 text = labels[index]
                 gravity = Gravity.CENTER
                 textSize = 14f
+                maxLines = 1
+                androidx.core.widget.TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(this, 9, 14, 1, android.util.TypedValue.COMPLEX_UNIT_SP)
                 minHeight = context.dp(40f)
                 setPadding(context.dp(6f), context.dp(8f), context.dp(6f), context.dp(8f))
                 setTextColor(group.attrColor(if (selected) com.google.android.material.R.attr.colorOnSurface else com.google.android.material.R.attr.colorOnSurfaceVariant))
