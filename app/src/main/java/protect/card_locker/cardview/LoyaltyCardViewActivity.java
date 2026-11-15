@@ -391,10 +391,15 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
 
     private void setArchived(boolean archived) {
         DBHelper.updateLoyaltyCardArchiveStatus(database, this, loyaltyCardId, archived ? 1 : 0);
-        Toast.makeText(LoyaltyCardViewActivity.this, archived ? R.string.archived : R.string.unarchived, Toast.LENGTH_LONG).show();
+        applyArchiveChange();
+        UndoBar.show(binding.container, getString(archived ? R.string.undo_card_archived : R.string.undo_card_unarchived, loyaltyCard.store), () -> {
+            DBHelper.updateLoyaltyCardArchiveStatus(database, this, loyaltyCardId, archived ? 0 : 1);
+            applyArchiveChange();
+        });
+    }
 
+    private void applyArchiveChange() {
         listWidget.updateAll(LoyaltyCardViewActivity.this);
-
         onResume();
         invalidateOptionsMenu();
     }

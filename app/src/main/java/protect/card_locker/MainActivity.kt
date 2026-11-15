@@ -180,46 +180,56 @@ class MainActivity : CatimaAppCompatActivity(), CardAdapterListener {
                     return true
                 }
                 R.id.action_archive -> {
-                    for (loyaltyCard in mAdapter.getSelectedItems()) {
-                        Log.d(TAG, "Archiving card: " + loyaltyCard.id)
-                        DBHelper.updateLoyaltyCardArchiveStatus(mDatabase, this@MainActivity, loyaltyCard.id, 1)
-                        updateLoyaltyCardList(false)
-                        inputMode.finish()
-                        invalidateOptionsMenu()
+                    applyToSelected(inputMode, R.string.undo_card_archived, R.string.undo_cards_archived) { id, undo ->
+                        DBHelper.updateLoyaltyCardArchiveStatus(mDatabase, this@MainActivity, id, if (undo) 0 else 1)
                     }
                     return true
                 }
                 R.id.action_unarchive -> {
-                    for (loyaltyCard in mAdapter.getSelectedItems()) {
-                        Log.d(TAG, "Unarchiving card: " + loyaltyCard.id)
-                        DBHelper.updateLoyaltyCardArchiveStatus(mDatabase, this@MainActivity, loyaltyCard.id, 0)
-                        updateLoyaltyCardList(false)
-                        inputMode.finish()
-                        invalidateOptionsMenu()
+                    applyToSelected(inputMode, R.string.undo_card_unarchived, R.string.undo_cards_unarchived) { id, undo ->
+                        DBHelper.updateLoyaltyCardArchiveStatus(mDatabase, this@MainActivity, id, if (undo) 1 else 0)
                     }
                     return true
                 }
                 R.id.action_star -> {
-                    for (loyaltyCard in mAdapter.getSelectedItems()) {
-                        Log.d(TAG, "Starring card: " + loyaltyCard.id)
-                        DBHelper.updateLoyaltyCardStarStatus(mDatabase, this@MainActivity, loyaltyCard.id, 1)
-                        updateLoyaltyCardList(false)
-                        inputMode.finish()
+                    applyToSelected(inputMode, null, R.string.undo_cards_starred) { id, undo ->
+                        DBHelper.updateLoyaltyCardStarStatus(mDatabase, this@MainActivity, id, if (undo) 0 else 1)
                     }
                     return true
                 }
                 R.id.action_unstar -> {
-                    for (loyaltyCard in mAdapter.getSelectedItems()) {
-                        Log.d(TAG, "Unstarring card: " + loyaltyCard.id)
-                        DBHelper.updateLoyaltyCardStarStatus(mDatabase, this@MainActivity, loyaltyCard.id, 0)
-                        updateLoyaltyCardList(false)
-                        inputMode.finish()
+                    applyToSelected(inputMode, null, R.string.undo_cards_unstarred) { id, undo ->
+                        DBHelper.updateLoyaltyCardStarStatus(mDatabase, this@MainActivity, id, if (undo) 1 else 0)
                     }
                     return true
                 }
             }
 
             return false
+        }
+
+        private fun applyToSelected(
+            inputMode: ActionMode,
+            singleText: Int?,
+            manyText: Int,
+            change: (Int, Boolean) -> Unit
+        ) {
+            val cards = mAdapter.getSelectedItems().toList()
+            if (cards.isEmpty()) return
+            cards.forEach { change(it.id, false) }
+            inputMode.finish()
+            updateLoyaltyCardList(false)
+            invalidateOptionsMenu()
+            val text = if (singleText != null && cards.size == 1) {
+                getString(singleText, cards[0].store)
+            } else {
+                getString(manyText, cards.size)
+            }
+            UndoBar.show(binding.root, text) {
+                cards.forEach { change(it.id, true) }
+                updateLoyaltyCardList(false)
+                invalidateOptionsMenu()
+            }
         }
 
         override fun onDestroyActionMode(inputMode: ActionMode?) {

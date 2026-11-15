@@ -576,4 +576,11 @@
     <string name="settings_show_tabs">Group tabs</string>
     <string name="settings_large_barcode">Large barcode</string>
     <string name="settings_show_note">Show note</string>
+    <string name="undo">Undo</string>
+    <string name="undo_card_archived">“%1$s” archived</string>
+    <string name="undo_card_unarchived">“%1$s” is back in the list</string>
+    <string name="undo_cards_archived">Cards archived: %1$d</string>
+    <string name="undo_cards_unarchived">Cards back in the list: %1$d</string>
+    <string name="undo_cards_starred">Added to favorites: %1$d</string>
+    <string name="undo_cards_unstarred">Removed from favorites: %1$d</string>
 </resources>

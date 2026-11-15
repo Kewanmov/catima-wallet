@@ -491,4 +491,11 @@
     <string name="settings_show_tabs">Вкладки групп</string>
     <string name="settings_large_barcode">Крупный штрихкод</string>
     <string name="settings_show_note">Показывать заметку</string>
+    <string name="undo">Отменить</string>
+    <string name="undo_card_archived">«%1$s» в архиве</string>
+    <string name="undo_card_unarchived">«%1$s» снова в списке</string>
+    <string name="undo_cards_archived">Карт в архиве: %1$d</string>
+    <string name="undo_cards_unarchived">Карт возвращено из архива: %1$d</string>
+    <string name="undo_cards_starred">Добавлено в избранное: %1$d</string>
+    <string name="undo_cards_unstarred">Убрано из избранного: %1$d</string>
 </resources>
