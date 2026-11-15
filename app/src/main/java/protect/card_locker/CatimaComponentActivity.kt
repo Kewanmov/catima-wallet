@@ -1,5 +1,6 @@
 package protect.card_locker
 
+import android.content.Context
 import android.graphics.Color
 import android.os.Bundle
 import android.os.PersistableBundle
@@ -10,6 +11,10 @@ import androidx.appcompat.app.AppCompatDelegate
 import protect.card_locker.preferences.Settings
 
 open class CatimaComponentActivity() : ComponentActivity() {
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppBackgrounds.withFontScale(newBase))
+    }
+
     fun fixedEdgeToEdge() {
         // Fix edge-to-edge
         // When overriding onCreate this does not correctly get applied, which is why it is its own function

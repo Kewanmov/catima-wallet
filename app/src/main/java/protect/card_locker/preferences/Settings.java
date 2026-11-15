@@ -155,4 +155,58 @@ public class Settings {
     public boolean getWearSyncEnabled() {
         return getBoolean(R.string.settings_key_wear_sync, false);
     }
+
+    public String getAccent() {
+        return getString(R.string.settings_key_accent, "default");
+    }
+
+    public String getFontFamily() {
+        return getString(R.string.settings_key_font_family, "onest");
+    }
+
+    public float getFontScale() {
+        String value = getString(R.string.settings_key_font_size, "normal");
+        if (value.equals("small")) {
+            return 0.9f;
+        } else if (value.equals("large")) {
+            return 1.15f;
+        }
+        return 1f;
+    }
+
+    public int getCardRadiusDp() {
+        return Math.max(4, Math.min(32, mSettings.getInt(getResString(R.string.settings_key_card_radius), 20)));
+    }
+
+    public boolean getCardShadows() {
+        return getBoolean(R.string.settings_key_card_shadows, true);
+    }
+
+    public boolean getAnimations() {
+        return getBoolean(R.string.settings_key_animations, true);
+    }
+
+    public boolean getShowBalance() {
+        return getBoolean(R.string.settings_key_show_balance, true);
+    }
+
+    public boolean getShowNumber() {
+        return getBoolean(R.string.settings_key_show_number, true);
+    }
+
+    public boolean getShowSearch() {
+        return getBoolean(R.string.settings_key_show_search, true);
+    }
+
+    public boolean getShowTabs() {
+        return getBoolean(R.string.settings_key_show_tabs, true);
+    }
+
+    public boolean getLargeBarcode() {
+        return getBoolean(R.string.settings_key_large_barcode, false);
+    }
+
+    public boolean getShowNote() {
+        return getBoolean(R.string.settings_key_show_note, true);
+    }
 }

@@ -25,17 +25,20 @@ import androidx.compose.ui.unit.dp
 import protect.card_locker.R
 import protect.card_locker.preferences.Settings
 
-private fun onestFont(weight: Int) = Font(
-    R.font.onest_variable,
+private fun variableFont(res: Int, weight: Int) = Font(
+    res,
     weight = FontWeight(weight),
     variationSettings = FontVariation.Settings(FontVariation.weight(weight))
 )
 
-val Onest = FontFamily(onestFont(400), onestFont(500), onestFont(600), onestFont(700))
+private fun variableFamily(res: Int) = FontFamily(variableFont(res, 400), variableFont(res, 500), variableFont(res, 600), variableFont(res, 700))
 
-private fun TextStyle.withOnest() = copy(fontFamily = Onest)
+val Onest = variableFamily(R.font.onest_variable)
+private val Inter = variableFamily(R.font.inter_variable)
+private val Jakarta = variableFamily(R.font.jakarta_variable)
 
-private val CatimaTypography = Typography().let {
+private fun catimaTypography(family: FontFamily) = Typography().let {
+    fun TextStyle.withOnest() = copy(fontFamily = family)
     Typography(
         displayLarge = it.displayLarge.withOnest(),
         displayMedium = it.displayMedium.withOnest(),
@@ -157,7 +160,13 @@ fun CatimaTheme(content: @Composable () -> Unit) {
 
     MaterialTheme(
         colorScheme = colorScheme,
-        typography = CatimaTypography,
+        typography = catimaTypography(
+            when (settings.fontFamily) {
+                "inter" -> Inter
+                "jakarta" -> Jakarta
+                else -> Onest
+            }
+        ),
         shapes = CatimaShapes,
         content = content
     )

@@ -962,6 +962,18 @@ public class Utils {
         if (isDarkModeEnabled(activity) && settings.getOledDark()) {
             theme.applyStyle(R.style.DarkBackground, true);
         }
+
+        String fontFamily = settings.getFontFamily();
+        if (fontFamily.equals("inter")) {
+            theme.applyStyle(R.style.Font_Inter, true);
+        } else if (fontFamily.equals("jakarta")) {
+            theme.applyStyle(R.style.Font_Jakarta, true);
+        }
+
+        int accentStyle = AppBackgrounds.accentStyleFor(settings.getAccent());
+        if (accentStyle != 0) {
+            theme.applyStyle(accentStyle, true);
+        }
     }
 
     // Force correct color
@@ -1092,7 +1104,7 @@ public class Utils {
             textWhenNoImage.setVisibility(View.GONE);
         } else {
             Settings cardSettings = new Settings(context);
-            backgroundOrIcon.setBackground(new CardStyleDrawable(headerColor, cardSettings.getCardStyle(), cardSettings.getCardPattern(), context.getResources().getDisplayMetrics().density));
+            backgroundOrIcon.setBackground(new CardStyleDrawable(headerColor, cardSettings.getCardStyle(), cardSettings.getCardPattern(), context.getResources().getDisplayMetrics().density, cardSettings.getCardRadiusDp()));
 
             // Manually calculate how many lines will be needed
             // This is necessary because Android's auto sizing will split over lines way before reaching the minimum font size and store names split over multiple lines are harder to scan with a quick glance so we should try to prevent it

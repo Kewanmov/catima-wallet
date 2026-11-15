@@ -225,4 +225,45 @@
         <item>#2093cd</item>
         <item>#ad62a7</item>
     </array>
+    <string-array name="accent_values">
+        <item>default</item>
+        <item>#2B59FF</item>
+        <item>#E2412F</item>
+        <item>#0E8F5A</item>
+        <item>#6B2BD9</item>
+        <item>#E58A00</item>
+    </string-array>
+
+    <string-array name="accent_value_strings">
+        <item>@string/settings_accent_default</item>
+        <item>@string/settings_accent_blue</item>
+        <item>@string/settings_accent_red</item>
+        <item>@string/settings_accent_green</item>
+        <item>@string/settings_accent_purple</item>
+        <item>@string/settings_accent_orange</item>
+    </string-array>
+
+    <string-array name="font_family_values">
+        <item>onest</item>
+        <item>inter</item>
+        <item>jakarta</item>
+    </string-array>
+
+    <string-array name="font_family_value_strings" translatable="false">
+        <item>Onest</item>
+        <item>Inter</item>
+        <item>Jakarta</item>
+    </string-array>
+
+    <string-array name="font_size_values">
+        <item>small</item>
+        <item>normal</item>
+        <item>large</item>
+    </string-array>
+
+    <string-array name="font_size_value_strings">
+        <item>@string/settings_font_small</item>
+        <item>@string/settings_font_normal</item>
+        <item>@string/settings_font_large</item>
+    </string-array>
 </resources>

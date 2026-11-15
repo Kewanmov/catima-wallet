@@ -22,6 +22,39 @@
         app:singleLineTitle="false"
         app:useSimpleSummaryProvider="true" />
 
+
+    <SwitchPreferenceCompat
+        android:widgetLayout="@layout/preference_material_switch"
+        android:defaultValue="true"
+        android:key="@string/settings_key_show_search"
+        android:title="@string/settings_show_search"
+        app:iconSpaceReserved="false"
+        app:singleLineTitle="false" />
+
+    <SwitchPreferenceCompat
+        android:widgetLayout="@layout/preference_material_switch"
+        android:defaultValue="true"
+        android:key="@string/settings_key_show_tabs"
+        android:title="@string/settings_show_tabs"
+        app:iconSpaceReserved="false"
+        app:singleLineTitle="false" />
+
+    <SwitchPreferenceCompat
+        android:widgetLayout="@layout/preference_material_switch"
+        android:defaultValue="true"
+        android:key="@string/settings_key_show_number"
+        android:title="@string/settings_show_number"
+        app:iconSpaceReserved="false"
+        app:singleLineTitle="false" />
+
+    <SwitchPreferenceCompat
+        android:widgetLayout="@layout/preference_material_switch"
+        android:defaultValue="true"
+        android:key="@string/settings_key_show_balance"
+        android:title="@string/settings_show_balance"
+        app:iconSpaceReserved="false"
+        app:singleLineTitle="false" />
+
     <ListPreference
         android:key="@string/setting_key_column_count_portrait"
         android:title="@string/settings_column_count_portrait"

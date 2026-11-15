@@ -430,9 +430,10 @@ public class LoyaltyCardCursorAdapter extends BaseCursorAdapter<LoyaltyCardCurso
 
             mRow.setCardBackgroundColor(Color.TRANSPARENT);
             mRow.setCardElevation(0);
-            mIconLayout.setRadius(dp(20));
+            Settings cardSettings = new Settings(mContext);
+            mIconLayout.setRadius(dp(cardSettings.getCardRadiusDp()));
             mIconLayout.setOutlineProvider(ViewOutlineProvider.BACKGROUND);
-            mIconLayout.setCardElevation(dp(6));
+            mIconLayout.setCardElevation(cardSettings.getCardShadows() ? dp(6) : 0);
 
             if (icon != null) {
                 mOverlayNumber.setVisibility(View.GONE);
@@ -444,7 +445,7 @@ public class LoyaltyCardCursorAdapter extends BaseCursorAdapter<LoyaltyCardCurso
             int foreground = ForegroundColorHelper.Companion.needsDarkForeground(headerColor) ? Color.BLACK : Color.WHITE;
 
             String cardId = loyaltyCard.cardId == null ? "" : loyaltyCard.cardId;
-            if (cardId.isEmpty()) {
+            if (cardId.isEmpty() || !cardSettings.getShowNumber()) {
                 mOverlayNumber.setVisibility(View.GONE);
             } else {
                 mOverlayNumber.setText(cardId.length() > 4 ? "\u2022\u2022\u2022\u2022 " + cardId.substring(cardId.length() - 4) : cardId);
@@ -453,7 +454,7 @@ public class LoyaltyCardCursorAdapter extends BaseCursorAdapter<LoyaltyCardCurso
                 mOverlayNumber.setVisibility(View.VISIBLE);
             }
 
-            if (loyaltyCard.balance != null && loyaltyCard.balance.compareTo(BigDecimal.ZERO) != 0) {
+            if (cardSettings.getShowBalance() && loyaltyCard.balance != null && loyaltyCard.balance.compareTo(BigDecimal.ZERO) != 0) {
                 mOverlayBalance.setText(Utils.formatBalance(mContext, loyaltyCard.balance, loyaltyCard.balanceType));
                 mOverlayBalance.setTextColor(foreground);
                 mOverlayBalance.setVisibility(View.VISIBLE);
@@ -466,8 +467,10 @@ public class LoyaltyCardCursorAdapter extends BaseCursorAdapter<LoyaltyCardCurso
             placeBadges(false);
             mCardText.setMaxLines(2);
             mRow.setCardBackgroundColor(mDefaultRowColor);
-            mRow.setCardElevation(mDefaultRowElevation);
-            mIconLayout.setRadius(dp(16));
+            Settings cardSettings = new Settings(mContext);
+            mRow.setCardElevation(cardSettings.getCardShadows() ? mDefaultRowElevation : 0);
+            mRow.setRadius(dp(cardSettings.getCardRadiusDp()));
+            mIconLayout.setRadius(dp(Math.max(4, cardSettings.getCardRadiusDp() - 4)));
             mIconLayout.setOutlineProvider(null);
             mIconLayout.setCardElevation(0);
             mOverlayNumber.setVisibility(View.GONE);

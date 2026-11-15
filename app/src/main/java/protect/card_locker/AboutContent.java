@@ -105,6 +105,8 @@ public class AboutContent {
         final List<ThirdPartyInfo> usedAssets = new ArrayList<>();
         usedAssets.add(new ThirdPartyInfo("Android icons", "https://fonts.google.com/icons?selected=Material+Icons", "Apache 2.0"));
         usedAssets.add(new ThirdPartyInfo("Onest", "https://github.com/googlefonts/onest", "SIL OFL 1.1"));
+        usedAssets.add(new ThirdPartyInfo("Inter", "https://github.com/rsms/inter", "SIL OFL 1.1"));
+        usedAssets.add(new ThirdPartyInfo("Plus Jakarta Sans", "https://github.com/tokotype/PlusJakartaSans", "SIL OFL 1.1"));
 
         StringBuilder result = new StringBuilder().append("<br/>");
         for (ThirdPartyInfo entry : usedAssets) {

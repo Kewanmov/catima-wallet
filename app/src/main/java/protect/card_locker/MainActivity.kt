@@ -438,6 +438,9 @@ class MainActivity : CatimaAppCompatActivity(), CardAdapterListener {
             if (stack) {
                 contentMainBinding.list.addItemDecoration(mCardStackDecoration)
             }
+            if (!settings.animations) {
+                contentMainBinding.list.itemAnimator = null
+            }
             mAdapter.notifyDataSetChanged()
         }
 
@@ -470,7 +473,7 @@ class MainActivity : CatimaAppCompatActivity(), CardAdapterListener {
         )) {
             menu.findItem(id).isVisible = false
         }
-        binding.searchBar.visibility = if (shouldShow) View.VISIBLE else View.GONE
+        binding.searchBar.visibility = if (shouldShow && Settings(this).showSearch) View.VISIBLE else View.GONE
     }
 
     private fun updateLoyaltyCardCount() {
@@ -652,7 +655,7 @@ class MainActivity : CatimaAppCompatActivity(), CardAdapterListener {
         val hasStarred = DBHelper.hasStarredCards(mDatabase)
         val hasArchived = DBHelper.hasArchivedCards(mDatabase)
 
-        if (newGroups.isEmpty() && !hasStarred && !hasArchived) {
+        if (!Settings(this).showTabs || (newGroups.isEmpty() && !hasStarred && !hasArchived)) {
             groupsTabLayout.removeAllTabs()
             groupsTabLayout.visibility = View.GONE
             return

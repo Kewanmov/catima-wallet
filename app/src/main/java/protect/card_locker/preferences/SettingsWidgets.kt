@@ -152,7 +152,11 @@ class ColorSwatchPreference(context: Context, attrs: AttributeSet?) : ListPrefer
             else -> View(context).apply {
                 background = GradientDrawable().apply {
                     shape = GradientDrawable.OVAL
-                    setColor(AppBackgrounds.find(itemValue).lightBg)
+                    setColor(when {
+                        itemValue == "default" -> cell.attrColor(com.google.android.material.R.attr.colorOnSurface)
+                        itemValue.startsWith("#") -> Color.parseColor(itemValue)
+                        else -> AppBackgrounds.find(itemValue).lightBg
+                    })
                     setStroke(context.dp(1f), Color.argb(30, 0, 0, 0))
                 }
             }
@@ -239,12 +243,12 @@ class MiniPreviewPreference(context: Context, attrs: AttributeSet?) : Preference
         val density = context.resources.displayMetrics.density
         colors.forEachIndexed { index, color ->
             val card = MaterialCardView(context).apply {
-                radius = context.dp(16f).toFloat()
-                cardElevation = context.dp(3f).toFloat()
+                radius = context.dp(settings.cardRadiusDp * 0.8f).toFloat()
+                cardElevation = if (settings.cardShadows) context.dp(3f).toFloat() else 0f
                 strokeWidth = 0
             }
             val face = FrameLayout(context).apply {
-                background = CardStyleDrawable(color, settings.cardStyle, settings.cardPattern, density)
+                background = CardStyleDrawable(color, settings.cardStyle, settings.cardPattern, density, settings.cardRadiusDp * 0.8f)
             }
             val label = TextView(context).apply {
                 text = names[index]

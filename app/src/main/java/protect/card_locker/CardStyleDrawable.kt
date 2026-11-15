@@ -19,7 +19,8 @@ class CardStyleDrawable(
     private val color: Int,
     private val style: String,
     private val pattern: String,
-    private val density: Float
+    private val density: Float,
+    private val radiusDp: Float = 20f
 ) : Drawable() {
 
     private val fill = Paint(Paint.ANTI_ALIAS_FLAG)
@@ -71,7 +72,7 @@ class CardStyleDrawable(
             }
             else -> return
         }
-        val r = 20 * density
+        val r = radiusDp * density
         canvas.drawRoundRect(RectF(rect.left + inset, rect.top + inset, rect.right - inset, rect.bottom - inset), r, r, stroke)
     }
 

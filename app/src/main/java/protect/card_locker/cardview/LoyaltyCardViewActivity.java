@@ -439,7 +439,7 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
         if (format != null) {
             addInfoRow(rows, getString(R.string.card_view_format), format.prettyName(), false, false);
         }
-        if (loyaltyCard.note != null && !loyaltyCard.note.isEmpty()) {
+        if (settings.getShowNote() && loyaltyCard.note != null && !loyaltyCard.note.isEmpty()) {
             addInfoRow(rows, getString(R.string.card_view_note), loyaltyCard.note, false, true);
         }
 
@@ -804,7 +804,12 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
 
     private void applyPlasticCardDetails(Bitmap icon, int headerColor) {
         binding.iconImage.setImageDrawable(null);
-        binding.iconImage.setBackground(new CardStyleDrawable(headerColor, settings.getCardStyle(), settings.getCardPattern(), getResources().getDisplayMetrics().density));
+        float density = getResources().getDisplayMetrics().density;
+        binding.iconHolder.setRadius((settings.getCardRadiusDp() + 4) * density);
+        if (!settings.getCardShadows()) {
+            binding.iconHolder.setCardElevation(0);
+        }
+        binding.iconImage.setBackground(new CardStyleDrawable(headerColor, settings.getCardStyle(), settings.getCardPattern(), getResources().getDisplayMetrics().density, settings.getCardRadiusDp() + 4));
 
         int foreground = ForegroundColorHelper.Companion.needsDarkForeground(headerColor) ? Color.BLACK : Color.WHITE;
 
@@ -860,7 +865,8 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
         int heightDp;
         LoyaltyCardImageType current = cardNavigator.isEmpty() ? null : cardNavigator.getCurrent();
         if (current == LoyaltyCardImageType.BARCODE) {
-            heightDp = format != null && format.isSquare() ? 200 : 110;
+            boolean large = settings.getLargeBarcode();
+            heightDp = format != null && format.isSquare() ? (large ? 260 : 200) : (large ? 160 : 110);
         } else {
             heightDp = 200;
         }

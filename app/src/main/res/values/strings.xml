@@ -112,6 +112,18 @@
     <string name="settings_key_dynamic_colors" translatable="false">pref_dynamic_colors</string>
     <string name="settings_key_card_list_style" translatable="false">pref_card_list_style</string>
     <string name="settings_key_app_background" translatable="false">pref_app_background</string>
+    <string name="settings_key_accent" translatable="false">pref_accent</string>
+    <string name="settings_key_font_family" translatable="false">pref_font_family</string>
+    <string name="settings_key_font_size" translatable="false">pref_font_size</string>
+    <string name="settings_key_card_radius" translatable="false">pref_card_radius</string>
+    <string name="settings_key_card_shadows" translatable="false">pref_card_shadows</string>
+    <string name="settings_key_animations" translatable="false">pref_animations</string>
+    <string name="settings_key_show_balance" translatable="false">pref_show_balance</string>
+    <string name="settings_key_show_number" translatable="false">pref_show_number</string>
+    <string name="settings_key_show_search" translatable="false">pref_show_search</string>
+    <string name="settings_key_show_tabs" translatable="false">pref_show_tabs</string>
+    <string name="settings_key_large_barcode" translatable="false">pref_large_barcode</string>
+    <string name="settings_key_show_note" translatable="false">pref_show_note</string>
     <string name="settings_key_stack_density" translatable="false">pref_stack_density</string>
     <string name="settings_key_theme_preset" translatable="false">pref_theme_preset</string>
     <string name="settings_key_bg_steel" translatable="false">steel</string>
@@ -262,7 +274,7 @@
     <string name="settings_density_normal">Normal</string>
     <string name="settings_density_loose">Loose</string>
     <string name="settings_theme_preset">Theme preset</string>
-    <string name="settings_theme_preset_summary">Applies theme, background and card list style at once</string>
+    <string name="settings_theme_preset_summary">Applies theme, background, accent and card look at once</string>
     <string name="settings_preset_classic">Classic</string>
     <string name="settings_preset_night">Night</string>
     <string name="settings_preset_soft">Soft</string>
@@ -541,4 +553,26 @@
     <string name="new_card_from_file">From image or PDF</string>
     <string name="tab_favorites">Favorites</string>
     <string name="tab_archive">Archive</string>
+    <string name="settings_accent">Accent color</string>
+    <string name="settings_accent_default">Default</string>
+    <string name="settings_accent_blue">Blue</string>
+    <string name="settings_accent_red">Red</string>
+    <string name="settings_accent_green">Green</string>
+    <string name="settings_accent_purple">Purple</string>
+    <string name="settings_accent_orange">Orange</string>
+    <string name="settings_font_family">Font</string>
+    <string name="settings_font_size">Text size</string>
+    <string name="settings_font_small">Small</string>
+    <string name="settings_font_normal">Normal</string>
+    <string name="settings_font_large">Large</string>
+    <string name="settings_card_radius">Corner radius</string>
+    <string name="settings_card_shadows">Shadows</string>
+    <string name="settings_animations">Animations</string>
+    <string name="settings_animations_summary">Transitions between cards and list changes</string>
+    <string name="settings_show_balance">Show balance</string>
+    <string name="settings_show_number">Show card number</string>
+    <string name="settings_show_search">Search field</string>
+    <string name="settings_show_tabs">Group tabs</string>
+    <string name="settings_large_barcode">Large barcode</string>
+    <string name="settings_show_note">Show note</string>
 </resources>

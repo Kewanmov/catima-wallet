@@ -20,7 +20,7 @@ public class CatimaAppCompatActivity extends AppCompatActivity {
     @Override
     protected void attachBaseContext(Context base) {
         // Apply chosen language
-        super.attachBaseContext(Utils.updateBaseContextLocale(base));
+        super.attachBaseContext(AppBackgrounds.withFontScale(Utils.updateBaseContextLocale(base)));
     }
 
     @Override
@@ -28,6 +28,17 @@ public class CatimaAppCompatActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         super.onCreate(savedInstanceState);
         Utils.patchColors(this);
+        if (!new protect.card_locker.preferences.Settings(this).getAnimations()) {
+            overridePendingTransition(0, 0);
+        }
+    }
+
+    @Override
+    public void finish() {
+        super.finish();
+        if (!new protect.card_locker.preferences.Settings(this).getAnimations()) {
+            overridePendingTransition(0, 0);
+        }
     }
 
     @Override

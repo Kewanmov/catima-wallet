@@ -229,7 +229,19 @@ class SettingsActivity : CatimaAppCompatActivity(), ColorPickerDialogListener {
                             R.string.settings_key_card_pattern,
                             R.string.settings_key_card_list_style,
                             R.string.settings_key_stack_density,
-                            R.string.settings_key_theme_preset
+                            R.string.settings_key_theme_preset,
+                            R.string.settings_key_accent,
+                            R.string.settings_key_font_size,
+                            R.string.settings_key_font_family,
+                            R.string.settings_key_card_radius,
+                            R.string.settings_key_card_shadows,
+                            R.string.settings_key_animations,
+                            R.string.settings_key_show_balance,
+                            R.string.settings_key_show_number,
+                            R.string.settings_key_show_search,
+                            R.string.settings_key_show_tabs,
+                            R.string.settings_key_large_barcode,
+                            R.string.settings_key_show_note
                         )
                         val editor = preferenceManager.sharedPreferences!!.edit()
                         keys.forEach { editor.remove(getString(it)) }
@@ -329,30 +341,55 @@ class SettingsActivity : CatimaAppCompatActivity(), ColorPickerDialogListener {
                 val background: Int
                 val listStyle: Int
                 val density: Int
+                val accent: String
+                val radius: Int
+                val shadows: Boolean
+                val cardStyle: Int
+                val pattern: Int
                 when (value.toString()) {
                     getString(R.string.settings_key_preset_night) -> {
                         theme = R.string.settings_key_dark_theme
                         background = R.string.settings_key_bg_graphite
                         listStyle = R.string.settings_key_card_list_style_stack
                         density = R.string.settings_key_density_normal
+                        accent = "#6B2BD9"
+                        radius = 24
+                        shadows = true
+                        cardStyle = R.string.settings_key_card_style_glass
+                        pattern = R.string.settings_key_card_pattern_none
                     }
                     getString(R.string.settings_key_preset_soft) -> {
                         theme = R.string.settings_key_light_theme
                         background = R.string.settings_key_bg_lavender
                         listStyle = R.string.settings_key_card_list_style_stack
                         density = R.string.settings_key_density_loose
+                        accent = "#0E8F5A"
+                        radius = 30
+                        shadows = false
+                        cardStyle = R.string.settings_key_card_style_gradient
+                        pattern = R.string.settings_key_card_pattern_dots
                     }
                     getString(R.string.settings_key_preset_strict) -> {
                         theme = R.string.settings_key_light_theme
                         background = R.string.settings_key_bg_steel
                         listStyle = R.string.settings_key_card_list_style_grid
                         density = R.string.settings_key_density_compact
+                        accent = "default"
+                        radius = 8
+                        shadows = false
+                        cardStyle = R.string.settings_key_card_style_outline
+                        pattern = R.string.settings_key_card_pattern_lines
                     }
                     else -> {
                         theme = R.string.settings_key_system_theme
                         background = R.string.settings_key_bg_steel
                         listStyle = R.string.settings_key_card_list_style_stack
                         density = R.string.settings_key_density_normal
+                        accent = "default"
+                        radius = 20
+                        shadows = true
+                        cardStyle = R.string.settings_key_card_style_flat
+                        pattern = R.string.settings_key_card_pattern_none
                     }
                 }
                 prefs.edit()
@@ -360,6 +397,11 @@ class SettingsActivity : CatimaAppCompatActivity(), ColorPickerDialogListener {
                     .putString(getString(R.string.settings_key_app_background), getString(background))
                     .putString(getString(R.string.settings_key_card_list_style), getString(listStyle))
                     .putString(getString(R.string.settings_key_stack_density), getString(density))
+                    .putString(getString(R.string.settings_key_accent), accent)
+                    .putInt(getString(R.string.settings_key_card_radius), radius)
+                    .putBoolean(getString(R.string.settings_key_card_shadows), shadows)
+                    .putString(getString(R.string.settings_key_card_style), getString(cardStyle))
+                    .putString(getString(R.string.settings_key_card_pattern), getString(pattern))
                     .putString(getString(R.string.settings_key_theme_preset), value.toString())
                     .apply()
                 AppCompatDelegate.setDefaultNightMode(
@@ -658,7 +700,23 @@ class SettingsActivity : CatimaAppCompatActivity(), ColorPickerDialogListener {
         }
 
         private fun setupCardStylePreferences() {
-            listOf(R.string.settings_key_card_style, R.string.settings_key_card_pattern).forEach { key ->
+            listOf(R.string.settings_key_accent, R.string.settings_key_font_size, R.string.settings_key_font_family).forEach { key ->
+                findPreference<Preference>(getString(key))?.setOnPreferenceChangeListener { _, _ ->
+                    view?.post { refreshActivity() }
+                    true
+                }
+            }
+            listOf(
+                R.string.settings_key_card_style,
+                R.string.settings_key_card_pattern,
+                R.string.settings_key_card_radius,
+                R.string.settings_key_card_shadows,
+                R.string.settings_key_animations,
+                R.string.settings_key_show_balance,
+                R.string.settings_key_show_number,
+                R.string.settings_key_show_search,
+                R.string.settings_key_show_tabs
+            ).forEach { key ->
                 findPreference<Preference>(getString(key))?.setOnPreferenceChangeListener { _, _ ->
                     (activity as? SettingsActivity)?.reloadMain = true
                     refreshPreviews()

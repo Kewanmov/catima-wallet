@@ -30,8 +30,9 @@
         <item name="materialAlertDialogTheme">@style/ThemeOverlay.App.MaterialAlertDialog.Monet</item>
         <item name="alertDialogTheme">@style/ThemeOverlay.App.MaterialAlertDialog.Monet</item>
 
-        <item name="android:fontFamily">@font/onest</item>
-        <item name="fontFamily">@font/onest</item>
+        <item name="appFont">@font/onest</item>
+        <item name="android:fontFamily">?attr/appFont</item>
+        <item name="fontFamily">?attr/appFont</item>
         <item name="preferenceCategoryTitleTextAppearance">@style/TextAppearance.App.PreferenceCategory</item>
         <item name="preferenceCategoryTitleTextColor">?attr/colorOnSurface</item>
         <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.App.Small</item>

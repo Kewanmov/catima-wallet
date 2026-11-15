@@ -31,6 +31,24 @@
         app:singleLineTitle="false"
         app:useSimpleSummaryProvider="true" />
 
+    <SeekBarPreference
+        android:defaultValue="20"
+        android:key="@string/settings_key_card_radius"
+        android:max="32"
+        android:title="@string/settings_card_radius"
+        app:iconSpaceReserved="false"
+        app:min="4"
+        app:showSeekBarValue="true"
+        app:singleLineTitle="false" />
+
+    <SwitchPreferenceCompat
+        android:widgetLayout="@layout/preference_material_switch"
+        android:defaultValue="true"
+        android:key="@string/settings_key_card_shadows"
+        android:title="@string/settings_card_shadows"
+        app:iconSpaceReserved="false"
+        app:singleLineTitle="false" />
+
     </PreferenceCategory>
 
     <PreferenceCategory

@@ -205,7 +205,7 @@
     <string name="settings_density_normal">Обычно</string>
     <string name="settings_density_loose">Свободно</string>
     <string name="settings_theme_preset">Готовая тема</string>
-    <string name="settings_theme_preset_summary">Меняет сразу тему, фон и вид списка карт</string>
+    <string name="settings_theme_preset_summary">Меняет сразу тему, фон, акцент и вид карт</string>
     <string name="settings_preset_classic">Классика</string>
     <string name="settings_preset_night">Ночь</string>
     <string name="settings_preset_soft">Мягкий</string>
@@ -468,4 +468,26 @@
     <string name="new_card_from_file">Из картинки или PDF</string>
     <string name="tab_favorites">Избранное</string>
     <string name="tab_archive">Архив</string>
+    <string name="settings_accent">Акцентный цвет</string>
+    <string name="settings_accent_default">По умолчанию</string>
+    <string name="settings_accent_blue">Синий</string>
+    <string name="settings_accent_red">Красный</string>
+    <string name="settings_accent_green">Зелёный</string>
+    <string name="settings_accent_purple">Фиолетовый</string>
+    <string name="settings_accent_orange">Оранжевый</string>
+    <string name="settings_font_family">Шрифт</string>
+    <string name="settings_font_size">Размер текста</string>
+    <string name="settings_font_small">Мелкий</string>
+    <string name="settings_font_normal">Обычный</string>
+    <string name="settings_font_large">Крупный</string>
+    <string name="settings_card_radius">Скругление углов</string>
+    <string name="settings_card_shadows">Тени</string>
+    <string name="settings_animations">Анимации</string>
+    <string name="settings_animations_summary">Переходы между картами и изменения списка</string>
+    <string name="settings_show_balance">Показывать баланс</string>
+    <string name="settings_show_number">Показывать номер карты</string>
+    <string name="settings_show_search">Строка поиска</string>
+    <string name="settings_show_tabs">Вкладки групп</string>
+    <string name="settings_large_barcode">Крупный штрихкод</string>
+    <string name="settings_show_note">Показывать заметку</string>
 </resources>

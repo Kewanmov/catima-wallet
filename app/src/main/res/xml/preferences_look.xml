@@ -38,6 +38,51 @@
         android:title="@string/settings_dynamic_colors"
         app:iconSpaceReserved="false"
         app:singleLineTitle="false" />
+
+    <protect.card_locker.preferences.SegmentedPreference
+        android:defaultValue="onest"
+        android:entries="@array/font_family_value_strings"
+        android:entryValues="@array/font_family_values"
+        android:key="@string/settings_key_font_family"
+        android:title="@string/settings_font_family"
+        app:iconSpaceReserved="false"
+        app:singleLineTitle="false"
+        app:useSimpleSummaryProvider="true" />
+
+    <protect.card_locker.preferences.SegmentedPreference
+        android:defaultValue="normal"
+        android:entries="@array/font_size_value_strings"
+        android:entryValues="@array/font_size_values"
+        android:key="@string/settings_key_font_size"
+        android:title="@string/settings_font_size"
+        app:iconSpaceReserved="false"
+        app:singleLineTitle="false"
+        app:useSimpleSummaryProvider="true" />
+
+    <SwitchPreferenceCompat
+        android:widgetLayout="@layout/preference_material_switch"
+        android:defaultValue="true"
+        android:key="@string/settings_key_animations"
+        android:summary="@string/settings_animations_summary"
+        android:title="@string/settings_animations"
+        app:iconSpaceReserved="false"
+        app:singleLineTitle="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="settings_category_accent"
+        android:title="@string/settings_accent"
+        app:iconSpaceReserved="false">
+
+    <protect.card_locker.preferences.ColorSwatchPreference
+        android:defaultValue="default"
+        android:entries="@array/accent_value_strings"
+        android:entryValues="@array/accent_values"
+        android:key="@string/settings_key_accent"
+        android:title="@string/settings_accent"
+        app:iconSpaceReserved="false"
+        app:singleLineTitle="false"
+        app:useSimpleSummaryProvider="true" />
     </PreferenceCategory>
 
     <PreferenceCategory

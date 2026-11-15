@@ -1,5 +1,7 @@
 package protect.card_locker
 
+import android.content.Context
+import android.content.res.Configuration
 import android.graphics.Color
 import protect.card_locker.preferences.Settings
 
@@ -68,5 +70,24 @@ object AppBackgrounds {
             "graphite" -> R.style.Theme_App_Starting_Graphite
             else -> R.style.Theme_App_Starting
         }
+    }
+
+    @JvmStatic
+    fun accentStyleFor(accent: String): Int = when (accent.uppercase()) {
+        "#2B59FF" -> R.style.Accent_Blue
+        "#E2412F" -> R.style.Accent_Red
+        "#0E8F5A" -> R.style.Accent_Green
+        "#6B2BD9" -> R.style.Accent_Purple
+        "#E58A00" -> R.style.Accent_Orange
+        else -> 0
+    }
+
+    @JvmStatic
+    fun withFontScale(base: Context): Context {
+        val scale = Settings(base).fontScale
+        if (scale == 1f) return base
+        val configuration = Configuration(base.resources.configuration)
+        configuration.fontScale *= scale
+        return base.createConfigurationContext(configuration)
     }
 }

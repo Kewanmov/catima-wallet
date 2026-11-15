@@ -30,8 +30,9 @@
         <item name="materialAlertDialogTheme">@style/ThemeOverlay.App.MaterialAlertDialog.Monet</item>
         <item name="alertDialogTheme">@style/ThemeOverlay.App.MaterialAlertDialog.Monet</item>
 
-        <item name="android:fontFamily">@font/onest</item>
-        <item name="fontFamily">@font/onest</item>
+        <item name="appFont">@font/onest</item>
+        <item name="android:fontFamily">?attr/appFont</item>
+        <item name="fontFamily">?attr/appFont</item>
         <item name="preferenceCategoryTitleTextAppearance">@style/TextAppearance.App.PreferenceCategory</item>
         <item name="preferenceCategoryTitleTextColor">?attr/colorOnSurface</item>
         <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.App.Small</item>
@@ -81,15 +82,15 @@
     <style name="TextAppearance.App.ToolbarTitle" parent="TextAppearance.Material3.TitleLarge">
         <item name="android:textSize">22sp</item>
         <item name="android:textStyle">bold</item>
-        <item name="android:fontFamily">@font/onest</item>
-        <item name="fontFamily">@font/onest</item>
+        <item name="android:fontFamily">?attr/appFont</item>
+        <item name="fontFamily">?attr/appFont</item>
     </style>
 
     <style name="TextAppearance.App.MainTitle" parent="TextAppearance.Material3.HeadlineMedium">
         <item name="android:textSize">32sp</item>
         <item name="android:textStyle">bold</item>
-        <item name="android:fontFamily">@font/onest</item>
-        <item name="fontFamily">@font/onest</item>
+        <item name="android:fontFamily">?attr/appFont</item>
+        <item name="fontFamily">?attr/appFont</item>
     </style>
 
     <style name="Widget.App.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
@@ -118,8 +119,8 @@
         <item name="android:textSize">14sp</item>
         <item name="textAllCaps">false</item>
         <item name="android:textAllCaps">false</item>
-        <item name="android:fontFamily">@font/onest</item>
-        <item name="fontFamily">@font/onest</item>
+        <item name="android:fontFamily">?attr/appFont</item>
+        <item name="fontFamily">?attr/appFont</item>
     </style>
 
     <style name="Widget.App.ChipTabs" parent="Widget.Material3.TabLayout">
@@ -141,8 +142,8 @@
 
     <style name="TextAppearance.App.PreferenceCategory" parent="TextAppearance.Material3.TitleMedium">
         <item name="android:textStyle">bold</item>
-        <item name="android:fontFamily">@font/onest</item>
-        <item name="fontFamily">@font/onest</item>
+        <item name="android:fontFamily">?attr/appFont</item>
+        <item name="fontFamily">?attr/appFont</item>
     </style>
 
     <style name="AppTheme.NoActionBar" parent="AppTheme">
@@ -365,4 +366,52 @@
         <item name="android:textColor">?attr/colorOnSurface</item>
         <item name="android:textSize">14sp</item>
     </style>
+    <style name="Accent.Blue" parent="">
+        <item name="colorPrimary">#2B59FF</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">#2B59FF</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="colorAccent">#2B59FF</item>
+    </style>
+
+    <style name="Accent.Red" parent="">
+        <item name="colorPrimary">#E2412F</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">#E2412F</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="colorAccent">#E2412F</item>
+    </style>
+
+    <style name="Accent.Green" parent="">
+        <item name="colorPrimary">#0E8F5A</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">#0E8F5A</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="colorAccent">#0E8F5A</item>
+    </style>
+
+    <style name="Accent.Purple" parent="">
+        <item name="colorPrimary">#6B2BD9</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">#6B2BD9</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="colorAccent">#6B2BD9</item>
+    </style>
+
+    <style name="Accent.Orange" parent="">
+        <item name="colorPrimary">#E58A00</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">#E58A00</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="colorAccent">#E58A00</item>
+    </style>
+
+    <style name="Font.Inter" parent="">
+        <item name="appFont">@font/inter</item>
+    </style>
+
+    <style name="Font.Jakarta" parent="">
+        <item name="appFont">@font/jakarta</item>
+    </style>
+
 </resources>
