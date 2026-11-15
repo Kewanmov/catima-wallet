@@ -100,7 +100,7 @@ class ScanActivity : CatimaAppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ScanActivityBinding.inflate(layoutInflater)
         customBarcodeScannerBinding = CustomBarcodeScannerBinding.bind(binding.zxingBarcodeScanner)
-        setTitle(if (intent.getBooleanExtra(EXTRA_FROM_FORM, false)) R.string.scanCardBarcode else R.string.add_card_title)
+        setTitle(if (intent.getBooleanExtra(EXTRA_FROM_FORM, false)) R.string.scan_screen_title else R.string.add_card_title)
         setContentView(binding.root)
         Utils.applyWindowInsets(binding.root)
         setSupportActionBar(binding.toolbar)

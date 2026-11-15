@@ -43,6 +43,7 @@
     <string name="sendLabel">Send…</string>
     <string name="editCardTitle">Edit card</string>
     <string name="addCardTitle">Add card</string>
+    <string name="scan_screen_title">Scan</string>
     <string name="scanCardBarcode">Scan barcode</string>
     <string name="cardShortcut">Card shortcut</string>
     <string name="noCardsMessage">Add a card first</string>
