@@ -379,7 +379,7 @@ public class LoyaltyCardEditActivity extends CatimaAppCompatActivity implements 
                 setLoyaltyCardStore(storeName);
                 generateIcon(storeName);
 
-                if (storeName.isEmpty()) {
+                if (storeName.isEmpty() && storeFieldEdit.hasFocus()) {
                     storeFieldEdit.setError(getString(R.string.field_must_not_be_empty));
                 } else {
                     storeFieldEdit.setError(null);
@@ -505,7 +505,7 @@ public class LoyaltyCardEditActivity extends CatimaAppCompatActivity implements 
             public void onTextChanged(CharSequence s, int start, int before, int count) {
                 setLoyaltyCardCardId(s.toString());
 
-                if (s.length() == 0) {
+                if (s.length() == 0 && cardIdFieldView.hasFocus()) {
                     cardIdFieldView.setError(getString(R.string.field_must_not_be_empty));
                 } else {
                     cardIdFieldView.setError(null);
@@ -989,9 +989,13 @@ public class LoyaltyCardEditActivity extends CatimaAppCompatActivity implements 
         }
 
         if (bitmap != null) {
+            if (imageLocationType != ImageLocationType.icon) {
+                imageView.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            }
             imageView.setImageBitmap(bitmap);
         } else if (applyFallback) {
-            imageView.setImageResource(R.drawable.ic_camera_white);
+            imageView.setScaleType(ImageView.ScaleType.CENTER);
+            imageView.setImageResource(R.drawable.ic_photo_placeholder);
         }
     }
 
