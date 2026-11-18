@@ -2,6 +2,8 @@
     <style name="AppTheme" parent="Theme.Material3.Dark.NoActionBar">
         <item name="textInputStyle">@style/Widget.App.TextInputLayout</item>
         <item name="bottomSheetDialogTheme">@style/ThemeOverlay.Catima.BottomSheetDialog</item>
+        <item name="popupMenuStyle">@style/Widget.Catima.PopupMenu</item>
+        <item name="actionOverflowMenuStyle">@style/Widget.Catima.PopupMenu.Overflow</item>
         <item name="colorPrimary">@color/md_theme_dark_primary</item>
         <item name="colorOnPrimary">@color/md_theme_dark_onPrimary</item>
         <item name="colorPrimaryContainer">@color/md_theme_dark_primaryContainer</item>

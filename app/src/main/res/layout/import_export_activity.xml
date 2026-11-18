@@ -14,7 +14,11 @@
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            style="?attr/toolbarStyle" />
+            style="?attr/toolbarStyle"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:theme="@style/ThemeOverlay.Catima.CardViewToolbar"
+            app:titleCentered="true" />
 
     </com.google.android.material.appbar.AppBarLayout>
 

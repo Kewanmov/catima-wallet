@@ -11,7 +11,10 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.CenterAlignedTopAppBar
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.unit.dp
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -20,6 +23,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import protect.card_locker.R
 import protect.card_locker.preferences.Settings
 
@@ -38,18 +42,22 @@ fun CatimaTopAppBar(title: String,
     }
 
     val appBarColors = if (isDarkMode && settings.oledDark) {
-        TopAppBarDefaults.topAppBarColors().copy(containerColor = Color.Black)
+        TopAppBarDefaults.centerAlignedTopAppBarColors().copy(containerColor = Color.Black)
     } else {
-        TopAppBarDefaults.topAppBarColors().copy(containerColor = MaterialTheme.colorScheme.background)
+        TopAppBarDefaults.centerAlignedTopAppBarColors().copy(containerColor = MaterialTheme.colorScheme.background)
     }
 
-    TopAppBar(
+    CenterAlignedTopAppBar(
         modifier = Modifier.testTag("topbar_catima"),
-        title = { Text(text = title, fontWeight = FontWeight.Bold) },
+        title = { Text(text = title, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis) },
         colors = appBarColors,
         navigationIcon = {
             if (onBackPressedDispatcher != null) {
-                IconButton(onClick = { onBackPressedDispatcher.onBackPressed() }) {
+                IconButton(
+                    onClick = { onBackPressedDispatcher.onBackPressed() },
+                    modifier = Modifier.padding(start = 8.dp),
+                    colors = IconButtonDefaults.iconButtonColors(containerColor = MaterialTheme.colorScheme.surface)
+                ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                         contentDescription = stringResource(R.string.back)

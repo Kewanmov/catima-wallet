@@ -29,7 +29,11 @@
                 android:id="@+id/toolbar"
                 android:layout_width="match_parent"
                 android:layout_height="?attr/actionBarSize"
-                style="?attr/toolbarStyle" />
+                style="?attr/toolbarStyle"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:theme="@style/ThemeOverlay.Catima.CardViewToolbar"
+                app:titleCentered="true" />
 
         </com.google.android.material.appbar.AppBarLayout>
 
@@ -39,6 +43,8 @@
             style="@style/Widget.App.TextInputLayout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginBottom="8dp"
             android:hint="@string/storeName">
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/editTextGroupName"

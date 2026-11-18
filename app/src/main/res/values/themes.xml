@@ -2,6 +2,8 @@
     <style name="AppTheme" parent="Theme.Material3.Light.NoActionBar">
         <item name="textInputStyle">@style/Widget.App.TextInputLayout</item>
         <item name="bottomSheetDialogTheme">@style/ThemeOverlay.Catima.BottomSheetDialog</item>
+        <item name="popupMenuStyle">@style/Widget.Catima.PopupMenu</item>
+        <item name="actionOverflowMenuStyle">@style/Widget.Catima.PopupMenu.Overflow</item>
         <item name="colorPrimary">@color/md_theme_light_primary</item>
         <item name="colorOnPrimary">@color/md_theme_light_onPrimary</item>
         <item name="colorPrimaryContainer">@color/md_theme_light_primaryContainer</item>
@@ -415,8 +417,20 @@
         <item name="appFont">@font/jakarta</item>
     </style>
 
+    <style name="Widget.Catima.PopupMenu" parent="Widget.Material3.PopupMenu">
+        <item name="android:popupBackground">@drawable/popup_menu_bg</item>
+        <item name="android:popupElevation">6dp</item>
+    </style>
+
+    <style name="Widget.Catima.PopupMenu.Overflow" parent="Widget.Material3.PopupMenu.Overflow">
+        <item name="android:popupBackground">@drawable/popup_menu_bg</item>
+        <item name="android:popupElevation">6dp</item>
+    </style>
+
     <style name="ThemeOverlay.Catima.BottomSheetDialog" parent="ThemeOverlay.Material3.BottomSheetDialog">
         <item name="bottomSheetStyle">@style/Widget.Catima.BottomSheet</item>
+        <item name="enableEdgeToEdge">true</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
 
     <style name="Widget.Catima.BottomSheet" parent="Widget.Material3.BottomSheet.Modal">

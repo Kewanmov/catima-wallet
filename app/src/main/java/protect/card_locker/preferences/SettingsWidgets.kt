@@ -227,6 +227,16 @@ class ThemePresetsPreference(context: Context, attrs: AttributeSet?) : Preferenc
     }
 }
 
+private fun Context.appFontTypeface(): android.graphics.Typeface? {
+    val value = android.util.TypedValue()
+    if (!theme.resolveAttribute(R.attr.appFont, value, true) || value.resourceId == 0) return null
+    return try {
+        androidx.core.content.res.ResourcesCompat.getFont(this, value.resourceId)
+    } catch (e: android.content.res.Resources.NotFoundException) {
+        null
+    }
+}
+
 class MiniPreviewPreference(context: Context, attrs: AttributeSet?) : Preference(context, attrs) {
     init {
         layoutResource = R.layout.preference_mini_preview
@@ -255,7 +265,7 @@ class MiniPreviewPreference(context: Context, attrs: AttributeSet?) : Preference
             val label = TextView(context).apply {
                 text = names[index]
                 textSize = 15f
-                setTypeface(typeface, android.graphics.Typeface.BOLD)
+                setTypeface(context.appFontTypeface(), android.graphics.Typeface.BOLD)
                 setTextColor(if (ForegroundColorHelper.needsDarkForeground(color)) Color.BLACK else Color.WHITE)
                 setPadding(context.dp(16f), context.dp(10f), context.dp(16f), 0)
             }
