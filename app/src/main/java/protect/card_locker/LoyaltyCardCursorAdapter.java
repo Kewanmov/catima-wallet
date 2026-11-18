@@ -47,6 +47,7 @@ public class LoyaltyCardCursorAdapter extends BaseCursorAdapter<LoyaltyCardCurso
     protected SparseBooleanArray mAnimationItemsIndex;
     private boolean mReverseAllAnimations = false;
     private long mExpandedId = -1;
+    private boolean mStackAllowed = false;
     private final TaskHandler mBarcodeTasks = new TaskHandler();
 
     public LoyaltyCardCursorAdapter(Context inputContext, Cursor inputCursor, CardAdapterListener inputListener, Runnable inputSwapCursorCallback) {
@@ -85,6 +86,10 @@ public class LoyaltyCardCursorAdapter extends BaseCursorAdapter<LoyaltyCardCurso
         return new LoyaltyCardListItemViewHolder(loyaltyCardLayoutBinding, mListener);
     }
 
+    public void setStackAllowed(boolean allowed) {
+        mStackAllowed = allowed;
+    }
+
     public static boolean canExpand(LoyaltyCard card) {
         return card.barcodeType != null && card.cardId != null && !card.cardId.isEmpty();
     }
@@ -96,6 +101,10 @@ public class LoyaltyCardCursorAdapter extends BaseCursorAdapter<LoyaltyCardCurso
     public void setExpandedId(long id) {
         mExpandedId = id;
         notifyDataSetChanged();
+    }
+
+    private int errorColor() {
+        return MaterialColors.getColor(mContext, androidx.appcompat.R.attr.colorError, Color.RED);
     }
 
     public LoyaltyCard getCard(int position) {
@@ -138,23 +147,26 @@ public class LoyaltyCardCursorAdapter extends BaseCursorAdapter<LoyaltyCardCurso
         }
 
         if (mLoyaltyCardListDisplayOptions.showingValidity() && loyaltyCard.validFrom != null) {
-            inputHolder.setExtraField(inputHolder.mValidFromField, DateFormat.getDateInstance(DateFormat.MEDIUM).format(loyaltyCard.validFrom), Utils.isNotYetValid(loyaltyCard.validFrom) ? Color.RED : null, showDivider);
+            inputHolder.setExtraField(inputHolder.mValidFromField, DateFormat.getDateInstance(DateFormat.MEDIUM).format(loyaltyCard.validFrom), Utils.isNotYetValid(loyaltyCard.validFrom) ? errorColor() : null, showDivider);
         } else {
             inputHolder.setExtraField(inputHolder.mValidFromField, null, null, false);
         }
 
         if (mLoyaltyCardListDisplayOptions.showingValidity() && loyaltyCard.expiry != null) {
-            inputHolder.setExtraField(inputHolder.mExpiryField, DateFormat.getDateInstance(DateFormat.MEDIUM).format(loyaltyCard.expiry), Utils.hasExpired(loyaltyCard.expiry) ? Color.RED : null, showDivider);
+            inputHolder.setExtraField(inputHolder.mExpiryField, DateFormat.getDateInstance(DateFormat.MEDIUM).format(loyaltyCard.expiry), Utils.hasExpired(loyaltyCard.expiry) ? errorColor() : null, showDivider);
         } else {
             inputHolder.setExtraField(inputHolder.mExpiryField, null, null, false);
         }
 
         Settings settings = new Settings(mContext);
-        boolean stack = settings.getCardListStack();
+        boolean stack = mStackAllowed && settings.getCardListStack();
 
         inputHolder.mCardIcon.setContentDescription(loyaltyCard.store);
         inputHolder.applyCardTextStyle(stack);
         int headerColor = Utils.setIconOrTextWithBackground(mContext, loyaltyCard, icon, inputHolder.mCardIcon, inputHolder.mCardText, stack ? 1 : settings.getPreferredColumnCount());
+        if (!stack) {
+            inputHolder.fitLongestWord(16, 11);
+        }
 
         inputHolder.mExpiredBadge.setVisibility(loyaltyCard.expiry != null && Utils.hasExpired(loyaltyCard.expiry) ? View.VISIBLE : View.GONE);
 
@@ -166,6 +178,8 @@ public class LoyaltyCardCursorAdapter extends BaseCursorAdapter<LoyaltyCardCurso
         bindBarcode(inputHolder, loyaltyCard, stack && loyaltyCard.id == mExpandedId && canExpand(loyaltyCard));
 
         inputHolder.toggleCardStateIcon(loyaltyCard.starStatus != 0, loyaltyCard.archiveStatus != 0);
+        inputHolder.fitTitleToBadges(stack);
+        inputHolder.setMuted(stack && inputHolder.mExpiredBadge.getVisibility() == View.VISIBLE);
 
         inputHolder.itemView.setActivated(mSelectedItems.get(inputCursor.getPosition(), false));
         applyIconAnimation(inputHolder, inputCursor.getPosition());
@@ -306,6 +320,7 @@ public class LoyaltyCardCursorAdapter extends BaseCursorAdapter<LoyaltyCardCurso
         public ImageView mBarcodeImage;
         public TextView mBarcodeFallback;
         private final android.content.res.ColorStateList mDefaultRowColor;
+        private int mTickPeekPx = 0;
         private final float mDefaultRowElevation;
 
         protected LoyaltyCardListItemViewHolder(LoyaltyCardLayoutBinding loyaltyCardLayoutBinding, CardAdapterListener inputListener) {
@@ -331,6 +346,8 @@ public class LoyaltyCardCursorAdapter extends BaseCursorAdapter<LoyaltyCardCurso
             mBarcodeStrip = loyaltyCardLayoutBinding.barcodeStrip;
             mBarcodeImage = loyaltyCardLayoutBinding.barcodeImage;
             mBarcodeFallback = loyaltyCardLayoutBinding.barcodeFallback;
+            mTickIcon.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) ->
+                    v.post(() -> updateTickPadding(v.getHeight())));
             mDefaultRowColor = mRow.getCardBackgroundColor();
             mDefaultRowElevation = mRow.getCardElevation();
             inputView.setOnLongClickListener(view -> {
@@ -355,19 +372,20 @@ public class LoyaltyCardCursorAdapter extends BaseCursorAdapter<LoyaltyCardCurso
             }
 
             field.setText(text);
-            field.setTextColor(color != null ? color : MaterialColors.getColor(mContext, com.google.android.material.R.attr.colorSecondary, ContextCompat.getColor(mContext, mDarkModeEnabled ? R.color.md_theme_dark_secondary : R.color.md_theme_light_secondary)));
+            int mutedColor = MaterialColors.getColor(field, com.google.android.material.R.attr.colorOnSurfaceVariant);
+            field.setTextColor(color != null ? color : mutedColor);
             field.setVisibility(View.VISIBLE);
 
             Drawable icon = field.getCompoundDrawables()[0];
+            if (icon == null) {
+                icon = field.getCompoundDrawablesRelative()[0];
+            }
             if (icon != null) {
                 icon.mutate();
+                int size = dp(16);
+                icon.setBounds(0, 0, size, size);
                 field.setCompoundDrawablesRelative(icon, null, null, null);
-
-                if (color != null) {
-                    icon.setColorFilter(BlendModeColorFilterCompat.createBlendModeColorFilterCompat(color, BlendModeCompat.SRC_ATOP));
-                } else {
-                    icon.setColorFilter(BlendModeColorFilterCompat.createBlendModeColorFilterCompat(mDarkModeEnabled ? Color.WHITE : Color.BLACK, BlendModeCompat.SRC_ATOP));
-                }
+                icon.setColorFilter(BlendModeColorFilterCompat.createBlendModeColorFilterCompat(color != null ? color : mutedColor, BlendModeCompat.SRC_ATOP));
             }
 
             field.requestLayout();
@@ -420,6 +438,8 @@ public class LoyaltyCardCursorAdapter extends BaseCursorAdapter<LoyaltyCardCurso
 
         public void applyStackStyle(LoyaltyCard loyaltyCard, Bitmap icon, int headerColor) {
             placeBadges(true);
+            mTickPeekPx = dp(new Settings(mContext).getStackPeekDp());
+            updateTickPadding(mTickIcon.getHeight());
             mStoreField.setVisibility(View.GONE);
             mNoteField.setVisibility(View.GONE);
             mDivider.setVisibility(View.GONE);
@@ -466,6 +486,8 @@ public class LoyaltyCardCursorAdapter extends BaseCursorAdapter<LoyaltyCardCurso
 
         public void applyGridStyle() {
             placeBadges(false);
+            mTickPeekPx = 0;
+            updateTickPadding(mTickIcon.getHeight());
             mCardText.setMaxLines(2);
             mRow.setCardBackgroundColor(mDefaultRowColor);
             Settings cardSettings = new Settings(mContext);
@@ -496,6 +518,82 @@ public class LoyaltyCardCursorAdapter extends BaseCursorAdapter<LoyaltyCardCurso
                 mNoteField.setText(text);
             }
             mNoteField.requestLayout();
+        }
+
+        public void fitLongestWord(float maxSp, float minSp) {
+            TextView text = mCardText;
+            text.post(() -> {
+                int available = text.getWidth() - text.getTotalPaddingLeft() - text.getTotalPaddingRight();
+                CharSequence value = text.getText();
+                if (available <= 0 || value == null || value.length() == 0) {
+                    return;
+                }
+                float spPx = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 1, mContext.getResources().getDisplayMetrics());
+                android.text.TextPaint paint = new android.text.TextPaint(text.getPaint());
+                float size = maxSp;
+                while (size > minSp && breaksInsideWord(value, paint, size * spPx, available, text.getMaxLines())) {
+                    size -= 0.5f;
+                }
+                if (Math.abs(text.getTextSize() - size * spPx) > 0.5f) {
+                    text.setTextSize(TypedValue.COMPLEX_UNIT_SP, size);
+                }
+            });
+        }
+
+        private boolean breaksInsideWord(CharSequence value, android.text.TextPaint paint, float sizePx, int width, int maxLines) {
+            paint.setTextSize(sizePx);
+            android.text.StaticLayout layout = android.text.StaticLayout.Builder.obtain(value, 0, value.length(), paint, width)
+                    .setMaxLines(maxLines)
+                    .build();
+            for (int line = 0; line < layout.getLineCount() - 1; line++) {
+                int end = layout.getLineEnd(line);
+                if (end > 0 && end < value.length() && !Character.isWhitespace(value.charAt(end - 1)) && !Character.isWhitespace(value.charAt(end))) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        private void updateTickPadding(int height) {
+            int bottomPadding = mTickPeekPx > 0 && height > 0 ? Math.max(0, height - mTickPeekPx) : 0;
+            if (mTickIcon.getPaddingBottom() != bottomPadding) {
+                mTickIcon.setPadding(0, 0, 0, bottomPadding);
+            }
+        }
+
+        public void fitTitleToBadges(boolean stack) {
+            int unspecified = View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED);
+            View icons = (View) mStar.getParent();
+            int iconsWidth = 0;
+            if (mStar.getVisibility() == View.VISIBLE || mArchived.getVisibility() == View.VISIBLE) {
+                icons.measure(unspecified, unspecified);
+                iconsWidth = icons.getMeasuredWidth();
+            }
+            int iconsEnd = stack ? dp(18) : dp(10);
+            int titleEnd = iconsWidth > 0 ? iconsEnd + iconsWidth + dp(8) : dp(stack ? 20 : 14);
+
+            if (stack && mExpiredBadge.getVisibility() == View.VISIBLE) {
+                int badgeEnd = iconsWidth > 0 ? iconsEnd + iconsWidth + dp(8) : iconsEnd;
+                android.widget.FrameLayout.LayoutParams badgeParams = (android.widget.FrameLayout.LayoutParams) mExpiredBadge.getLayoutParams();
+                badgeParams.setMarginEnd(badgeEnd);
+                mExpiredBadge.setLayoutParams(badgeParams);
+                mExpiredBadge.measure(unspecified, unspecified);
+                titleEnd = badgeEnd + mExpiredBadge.getMeasuredWidth() + dp(8);
+            }
+
+            mCardText.setPaddingRelative(mCardText.getPaddingStart(), mCardText.getPaddingTop(), titleEnd, mCardText.getPaddingBottom());
+        }
+
+        public void setMuted(boolean muted) {
+            if (muted) {
+                android.graphics.ColorMatrix matrix = new android.graphics.ColorMatrix();
+                matrix.setSaturation(0.55f);
+                android.graphics.Paint paint = new android.graphics.Paint();
+                paint.setColorFilter(new android.graphics.ColorMatrixColorFilter(matrix));
+                mIconLayout.setLayerType(View.LAYER_TYPE_HARDWARE, paint);
+            } else if (mIconLayout.getLayerType() != View.LAYER_TYPE_NONE) {
+                mIconLayout.setLayerType(View.LAYER_TYPE_NONE, null);
+            }
         }
 
         public void toggleCardStateIcon(boolean enableStar, boolean enableArchive) {

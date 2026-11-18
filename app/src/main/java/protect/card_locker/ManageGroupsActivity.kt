@@ -87,6 +87,7 @@ class ManageGroupsActivity : CatimaAppCompatActivity(), GroupAdapterListener {
         )
         activeTabPref.edit {
             putInt(getString(R.string.sharedpreference_active_tab), 0)
+            remove(MainActivity.ACTIVE_TAB_KEY)
         }
     }
 

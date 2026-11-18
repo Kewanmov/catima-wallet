@@ -218,7 +218,7 @@ class MainActivity : CatimaAppCompatActivity(), CardAdapterListener {
             if (cards.isEmpty()) return
             cards.forEach { change(it.id, false) }
             inputMode.finish()
-            updateLoyaltyCardList(false)
+            refreshTabsKeepingSelection()
             invalidateOptionsMenu()
             val text = if (singleText != null && cards.size == 1) {
                 getString(singleText, cards[0].store)
@@ -227,7 +227,7 @@ class MainActivity : CatimaAppCompatActivity(), CardAdapterListener {
             }
             UndoBar.show(binding.root, text) {
                 cards.forEach { change(it.id, true) }
-                updateLoyaltyCardList(false)
+                refreshTabsKeepingSelection()
                 invalidateOptionsMenu()
             }
         }
@@ -296,6 +296,7 @@ class MainActivity : CatimaAppCompatActivity(), CardAdapterListener {
                         getString(R.string.sharedpreference_active_tab),
                         tab.position
                     )
+                    putString(ACTIVE_TAB_KEY, tabKey(tab))
                 }
             }
 
@@ -307,6 +308,7 @@ class MainActivity : CatimaAppCompatActivity(), CardAdapterListener {
         })
 
         mAdapter = LoyaltyCardCursorAdapter(this, null, this, mUpdateLoyaltyCardListRunnable)
+        mAdapter.setStackAllowed(true)
         contentMainBinding.list.setAdapter(mAdapter)
         registerForContextMenu(contentMainBinding.list)
 
@@ -372,10 +374,13 @@ class MainActivity : CatimaAppCompatActivity(), CardAdapterListener {
         updateTabGroups(groupsTabLayout)
 
         // Restore selected tab from Shared Preference
-        selectedTab = applicationContext.getSharedPreferences(
+        val activeTabPrefs = applicationContext.getSharedPreferences(
             getString(R.string.sharedpreference_active_tab),
             MODE_PRIVATE
-        ).getInt(getString(R.string.sharedpreference_active_tab), 0)
+        )
+        selectedTab = activeTabPrefs.getString(ACTIVE_TAB_KEY, null)
+            ?.let { findTabPosition(it) }
+            ?: activeTabPrefs.getInt(getString(R.string.sharedpreference_active_tab), 0)
 
         // Restore sort preferences from Shared Preferences
         mOrder = Utils.getLoyaltyCardOrder(this)
@@ -1065,6 +1070,35 @@ class MainActivity : CatimaAppCompatActivity(), CardAdapterListener {
         }
     }
 
+    private fun tabKey(tab: TabLayout.Tab): String = when (val tag = tab.tag) {
+        null -> TAB_KEY_ALL
+        FavoritesTab -> TAB_KEY_FAVORITES
+        ArchiveTab -> TAB_KEY_ARCHIVE
+        is Group -> TAB_KEY_GROUP_PREFIX + tag._id
+        else -> TAB_KEY_ALL
+    }
+
+    private fun findTabPosition(key: String): Int? {
+        for (i in 0 until groupsTabLayout.tabCount) {
+            val tab = groupsTabLayout.getTabAt(i) ?: continue
+            if (tabKey(tab) == key) return i
+        }
+        return null
+    }
+
+    private fun refreshTabsKeepingSelection() {
+        val current = groupsTabLayout.getTabAt(groupsTabLayout.selectedTabPosition)?.let { tabKey(it) }
+        updateTabGroups(groupsTabLayout)
+        if (groupsTabLayout.tabCount == 0) {
+            mGroup = null
+            updateLoyaltyCardList(true)
+            return
+        }
+        val position = current?.let { findTabPosition(it) } ?: 0
+        groupsTabLayout.getTabAt(position)?.select()
+        updateLoyaltyCardList(true)
+    }
+
     private object FavoritesTab
 
     private object ArchiveTab
@@ -1075,5 +1109,10 @@ class MainActivity : CatimaAppCompatActivity(), CardAdapterListener {
 
         private const val MEDIUM_SCALE_FACTOR_DIP = 460
         const val STATE_SEARCH_QUERY: String = "SEARCH_QUERY"
+        const val ACTIVE_TAB_KEY: String = "active_tab_key"
+        private const val TAB_KEY_ALL = "all"
+        private const val TAB_KEY_FAVORITES = "favorites"
+        private const val TAB_KEY_ARCHIVE = "archive"
+        private const val TAB_KEY_GROUP_PREFIX = "group:"
     }
 }
