@@ -429,6 +429,7 @@
     <string name="settings_card_pattern_lines">Линии</string>
     <string name="settings_card_pattern_waves">Волны</string>
     <string name="card_view_archived_notice">Карта в архиве и не показывается в общем списке.</string>
+    <string name="card_view_archived_notice_shown">Карта в архиве.</string>
     <string name="card_view_restore">Вернуть</string>
     <string name="card_view_expired_notice">Срок действия карты истёк: <xliff:g>%s</xliff:g></string>
     <string name="card_view_valid_until">Действует до</string>

@@ -361,6 +361,7 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
             });
         }
         sheet.setContentView(content);
+        protect.card_locker.DiscardChangesSheet.drawBehindNavigationBar(sheet);
         sheet.show();
     }
 
@@ -392,6 +393,7 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
     private void setArchived(boolean archived) {
         DBHelper.updateLoyaltyCardArchiveStatus(database, this, loyaltyCardId, archived ? 1 : 0);
         applyArchiveChange();
+        binding.scroll.smoothScrollTo(0, 0);
         UndoBar.show(binding.container, getString(archived ? R.string.undo_card_archived : R.string.undo_card_unarchived, loyaltyCard.store), () -> {
             DBHelper.updateLoyaltyCardArchiveStatus(database, this, loyaltyCardId, archived ? 0 : 1);
             applyArchiveChange();
@@ -406,6 +408,9 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
 
     private void bindNotices() {
         binding.noticeArchived.setVisibility(loyaltyCard.archiveStatus != 0 ? View.VISIBLE : View.GONE);
+        boolean archivedShownInList = getSharedPreferences(getString(R.string.sharedpreference_card_details), MODE_PRIVATE)
+                .getBoolean(getString(R.string.sharedpreference_card_details_show_archived_cards), true);
+        binding.noticeArchivedText.setText(archivedShownInList ? R.string.card_view_archived_notice_shown : R.string.card_view_archived_notice);
 
         if (loyaltyCard.expiry != null && Utils.hasExpired(loyaltyCard.expiry)) {
             binding.noticeExpired.setText(getString(R.string.card_view_expired_notice, DateFormat.getDateInstance(DateFormat.LONG).format(loyaltyCard.expiry)));
@@ -414,7 +419,7 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
             binding.noticeExpired.setVisibility(View.GONE);
         }
 
-        binding.brightnessHint.setVisibility(settings.useMaxBrightnessDisplayingBarcode() ? View.VISIBLE : View.GONE);
+        binding.brightnessHint.setVisibility(settings.useMaxBrightnessDisplayingBarcode() && isBarcodeSupported() ? View.VISIBLE : View.GONE);
     }
 
     private void bindInfoRows() {

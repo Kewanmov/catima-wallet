@@ -514,6 +514,7 @@
     <string name="settings_card_pattern_lines">Lines</string>
     <string name="settings_card_pattern_waves">Waves</string>
     <string name="card_view_archived_notice">This card is archived and is hidden from the main list.</string>
+    <string name="card_view_archived_notice_shown">This card is archived.</string>
     <string name="card_view_restore">Restore</string>
     <string name="card_view_expired_notice">This card expired: <xliff:g>%s</xliff:g></string>
     <string name="card_view_valid_until">Valid until</string>
