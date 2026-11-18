@@ -395,10 +395,6 @@ public class CatimaImporter implements Importer {
         return Integer.parseInt(sb.toString());
     }
 
-    /**
-     * Import a single loyalty card into the database using the given
-     * session.
-     */
     private void applyImportedPosition(Context context, SQLiteDatabase database, int fileId, int databaseId, int positionOffset) {
         Integer position = cardPositions.get(fileId);
         if (position != null && position > 0) {
@@ -406,6 +402,10 @@ public class CatimaImporter implements Importer {
         }
     }
 
+    /**
+     * Import a single loyalty card into the database using the given
+     * session.
+     */
     private LoyaltyCard importLoyaltyCard(CSVRecord record) throws FormatException {
         int id = CSVHelpers.extractInt(DBHelper.LoyaltyCardDbIds.ID, record);
 
