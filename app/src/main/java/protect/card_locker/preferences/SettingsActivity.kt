@@ -277,19 +277,18 @@ class SettingsActivity : CatimaAppCompatActivity(), ColorPickerDialogListener {
 
         private fun setupThemePreference() {
             val themePreference = findPreference<ListPreference>(getString(R.string.settings_key_theme))
-            themePreference?.setOnPreferenceChangeListener { _, o ->
-                when (o.toString()) {
-                    getString(R.string.settings_key_light_theme) -> {
-                        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
+            themePreference?.setOnPreferenceChangeListener { pref, o ->
+                val value = o.toString()
+                (pref as ListPreference).value = value
+                AppCompatDelegate.setDefaultNightMode(
+                    when (value) {
+                        getString(R.string.settings_key_light_theme) -> AppCompatDelegate.MODE_NIGHT_NO
+                        getString(R.string.settings_key_dark_theme) -> AppCompatDelegate.MODE_NIGHT_YES
+                        else -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
                     }
-                    getString(R.string.settings_key_dark_theme) -> {
-                        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
-                    }
-                    else -> {
-                        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
-                    }
-                }
-                true
+                )
+                refreshActivity()
+                false
             }
         }
 
