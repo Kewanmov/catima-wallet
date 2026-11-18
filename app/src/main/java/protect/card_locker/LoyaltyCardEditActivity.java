@@ -151,7 +151,7 @@ public class LoyaltyCardEditActivity extends CatimaAppCompatActivity implements 
     boolean initDone = false;
     boolean onResuming = false;
     boolean onRestoring = false;
-    AlertDialog confirmExitDialog = null;
+    com.google.android.material.bottomsheet.BottomSheetDialog confirmExitDialog = null;
 
     HashMap<String, Currency> currencies = new HashMap<>();
     HashMap<String, String> currencySymbols = new HashMap<>();
@@ -1177,15 +1177,7 @@ public class LoyaltyCardEditActivity extends CatimaAppCompatActivity implements 
         }
 
         if (confirmExitDialog == null) {
-            AlertDialog.Builder builder = new MaterialAlertDialogBuilder(this);
-            builder.setTitle(R.string.leaveWithoutSaveTitle);
-            builder.setMessage(R.string.leaveWithoutSaveConfirmation);
-            builder.setPositiveButton(R.string.confirm, (dialog, which) -> {
-                finish();
-                dialog.dismiss();
-            });
-            builder.setNegativeButton(R.string.cancel, (dialog, which) -> dialog.dismiss());
-            confirmExitDialog = builder.create();
+            confirmExitDialog = DiscardChangesSheet.create(this, this::doSave, this::finish);
         }
         confirmExitDialog.show();
     }

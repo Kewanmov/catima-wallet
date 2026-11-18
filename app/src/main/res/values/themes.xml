@@ -1,6 +1,7 @@
 <resources>
     <style name="AppTheme" parent="Theme.Material3.Light.NoActionBar">
         <item name="textInputStyle">@style/Widget.App.TextInputLayout</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.Catima.BottomSheetDialog</item>
         <item name="colorPrimary">@color/md_theme_light_primary</item>
         <item name="colorOnPrimary">@color/md_theme_light_onPrimary</item>
         <item name="colorPrimaryContainer">@color/md_theme_light_primaryContainer</item>
@@ -414,4 +415,20 @@
         <item name="appFont">@font/jakarta</item>
     </style>
 
+    <style name="ThemeOverlay.Catima.BottomSheetDialog" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.Catima.BottomSheet</item>
+    </style>
+
+    <style name="Widget.Catima.BottomSheet" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="backgroundTint">?attr/colorSurface</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Catima.BottomSheet</item>
+    </style>
+
+    <style name="ShapeAppearance.Catima.BottomSheet" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">24dp</item>
+        <item name="cornerSizeTopRight">24dp</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+    </style>
 </resources>
