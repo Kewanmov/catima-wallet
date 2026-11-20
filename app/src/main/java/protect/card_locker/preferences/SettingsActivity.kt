@@ -219,8 +219,8 @@ class SettingsActivity : CatimaAppCompatActivity(), ColorPickerDialogListener {
                     requireActivity(),
                     R.string.settings_reset_appearance_title,
                     R.string.settings_reset_appearance_message,
-                    R.string.settings_reset
-                ) {
+                    R.string.settings_reset,
+                    {
                         val keys = listOf(
                             R.string.settings_key_theme,
                             R.string.settings_key_oled_dark,
@@ -251,7 +251,8 @@ class SettingsActivity : CatimaAppCompatActivity(), ColorPickerDialogListener {
                         editor.apply()
                         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
                         refreshActivity()
-                }.show()
+                    }
+                ).show()
                 true
             }
         }

@@ -1027,10 +1027,7 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
 
             return true;
         } else if (id == R.id.action_delete) {
-            AlertDialog.Builder builder = new MaterialAlertDialogBuilder(this);
-            builder.setTitle(R.string.deleteTitle);
-            builder.setMessage(R.string.deleteConfirmation);
-            builder.setPositiveButton(R.string.confirm, (dialog, which) -> {
+            protect.card_locker.DiscardChangesSheet.confirm(this, R.string.deleteTitle, R.string.deleteConfirmation, R.string.delete, () -> {
                 Log.e(TAG, "Deleting card: " + loyaltyCardId);
 
                 DBHelper.deleteLoyaltyCard(database, LoyaltyCardViewActivity.this, loyaltyCardId);
@@ -1038,11 +1035,7 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
                 listWidget.updateAll(LoyaltyCardViewActivity.this);
 
                 finish();
-                dialog.dismiss();
-            });
-            builder.setNegativeButton(R.string.cancel, (dialog, which) -> dialog.dismiss());
-            AlertDialog dialog = builder.create();
-            dialog.show();
+            }, true).show();
 
             return true;
         }

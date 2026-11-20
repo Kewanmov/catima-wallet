@@ -460,10 +460,12 @@ class ScanActivity : CatimaAppCompatActivity() {
     }
 
     fun addManually() {
-        val builder = MaterialAlertDialogBuilder(this).apply {
-            setTitle(R.string.add_manually_warning_title)
-            setMessage(R.string.add_manually_warning_message)
-            setPositiveButton(R.string.continue_) { _, _ ->
+        DiscardChangesSheet.confirm(
+            this,
+            R.string.add_manually_warning_title,
+            R.string.add_manually_warning_message,
+            R.string.continue_,
+            {
                 val i = Intent(applicationContext, BarcodeSelectorActivity::class.java)
                 if (cardId != null) {
                     val b = Bundle()
@@ -471,11 +473,10 @@ class ScanActivity : CatimaAppCompatActivity() {
                     i.putExtras(b)
                 }
                 manualAddLauncher.launch(i)
-            }
-            setNegativeButton(R.string.cancel) { _, _ -> setScannerActive(true) }
-            setOnCancelListener { _ -> setScannerActive(true) }
-        }
-        builder.show()
+            },
+            false,
+            { setScannerActive(true) }
+        ).show()
     }
 
     fun addFromImage() {
