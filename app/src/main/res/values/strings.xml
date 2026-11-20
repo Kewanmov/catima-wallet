@@ -196,6 +196,7 @@
     <string name="failedOpeningFileManager">Failed to open file manager</string>
     <string name="moveUp">Move upwards</string>
     <string name="moveDown">Move downwards</string>
+    <string name="exitFullscreen">Exit full screen</string>
     <string name="leaveWithoutSaveTitle">Exit</string>
     <string name="leaveWithoutSaveConfirmation">Leave without saving?</string>
     <string name="addManually">Enter the barcode manually</string>

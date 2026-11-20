@@ -219,7 +219,7 @@
 
                             <ImageButton
                                 android:id="@+id/main_left_button"
-                                android:layout_width="32dp"
+                                android:layout_width="48dp"
                                 android:layout_height="48dp"
                                 android:layout_gravity="start|center_vertical"
                                 android:background="@android:color/transparent"
@@ -229,7 +229,7 @@
 
                             <ImageButton
                                 android:id="@+id/main_right_button"
-                                android:layout_width="32dp"
+                                android:layout_width="48dp"
                                 android:layout_height="48dp"
                                 android:layout_gravity="end|center_vertical"
                                 android:background="@android:color/transparent"
@@ -461,7 +461,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:src="@drawable/ic_baseline_expand_more_24"
-            android:tooltipText="@string/moveDown"
+            android:contentDescription="@string/exitFullscreen"
+            android:tooltipText="@string/exitFullscreen"
             app:layout_constraintBottom_toBottomOf="parent"
             android:layout_marginBottom="25dp"
             android:background="@android:color/transparent"/>

@@ -86,6 +86,7 @@
     <string name="card">Карта</string>
     <string name="groupsList">Группы: <xliff:g>%s</xliff:g></string>
     <string name="moveDown">Перейти вниз</string>
+    <string name="exitFullscreen">Выйти из полноэкранного режима</string>
     <string name="moveUp">Переместить выше</string>
     <string name="settings_disable_lockscreen_while_viewing_card">Отображение на экране блокировки</string>
     <string name="settings_keep_screen_on">Не отключать экран</string>
