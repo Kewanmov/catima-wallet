@@ -365,7 +365,8 @@
         android:id="@+id/fullscreen_layout"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:background="#FFFFFFFF">
 
         <!-- Top white background that stays white even when scaling the fullscreen image-->
         <ImageView
@@ -382,9 +383,29 @@
             android:layout_width="0dp"
             android:layout_height="0dp"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toTopOf="@+id/scaler_guideline"
+            app:layout_constraintBottom_toTopOf="@+id/fullscreen_number"
             app:layout_constraintStart_toStartOf="@+id/scaler_startwidthguideline"
             app:layout_constraintEnd_toEndOf="@+id/scaler_endwidthguideline"/>
+
+        <TextView
+            android:id="@+id/fullscreen_number"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="24dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="20dp"
+            android:ellipsize="end"
+            android:fontFamily="monospace"
+            android:gravity="center"
+            android:letterSpacing="0.12"
+            android:maxLines="2"
+            android:textColor="#111111"
+            android:textIsSelectable="false"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toTopOf="@+id/scaler_guideline"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
 
         <androidx.constraintlayout.widget.Guideline
             android:id="@+id/scaler_guideline"
@@ -420,7 +441,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:text="@string/height"/>
+                android:text="@string/height"
+                android:textColor="#5F6368"/>
 
             <SeekBar
                 android:id="@+id/barcode_scaler"
@@ -444,7 +466,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:text="@string/width"/>
+                android:text="@string/width"
+                android:textColor="#5F6368"/>
 
             <SeekBar
                 android:id="@+id/barcode_widthscaler"
@@ -461,6 +484,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:src="@drawable/ic_baseline_expand_more_24"
+            app:tint="#111111"
             android:contentDescription="@string/exitFullscreen"
             android:tooltipText="@string/exitFullscreen"
             app:layout_constraintBottom_toBottomOf="parent"

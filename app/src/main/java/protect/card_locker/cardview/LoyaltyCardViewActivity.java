@@ -77,6 +77,7 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
     ArrayList<Integer> cardList;
 
     LoyaltyCard loyaltyCard;
+    private android.graphics.drawable.Drawable rootBackgroundBeforeFullscreen;
     List<Group> loyaltyCardGroups;
     boolean rotationEnabled;
     SQLiteDatabase database;
@@ -1162,6 +1163,11 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
             barcodeRenderTarget = binding.fullscreenImage;
             binding.container.setVisibility(View.GONE);
             binding.fullscreenLayout.setVisibility(View.VISIBLE);
+            binding.fullscreenNumber.setText(loyaltyCard.cardId);
+            if (rootBackgroundBeforeFullscreen == null) {
+                rootBackgroundBeforeFullscreen = binding.getRoot().getBackground();
+            }
+            binding.getRoot().setBackgroundColor(Color.WHITE);
             // Square barcodes resize uniformly, and Data Matrix behaves similarly, so width-only scaling adds no value.
             binding.setWidthLayout.setVisibility(
                     format == null || format.isSquare() || format.format() == com.google.zxing.BarcodeFormat.DATA_MATRIX
@@ -1180,6 +1186,10 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
             barcodeRenderTarget = binding.mainImage;
             binding.container.setVisibility(View.VISIBLE);
             binding.fullscreenLayout.setVisibility(View.GONE);
+            if (rootBackgroundBeforeFullscreen != null) {
+                binding.getRoot().setBackground(rootBackgroundBeforeFullscreen);
+                rootBackgroundBeforeFullscreen = null;
+            }
             renderCurrentMainImage(true);
 
             if (actionBar != null) {
