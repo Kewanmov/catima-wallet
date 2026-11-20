@@ -37,7 +37,7 @@
     <string name="exporting">Экспорт…</string>
     <string name="exportOptionExplanation">Данные будут сохранены в выбранное место</string>
     <string name="importOptionFilesystemTitle">Импорт из файла</string>
-    <string name="importOptionFilesystemExplanation">Выберете файл в файловой системе</string>
+    <string name="importOptionFilesystemExplanation">Выберите файл в файловой системе</string>
     <string name="importOptionFilesystemButton">Выбрать файл</string>
     <string name="about">О приложении</string>
     <string name="app_license">Авторское лево свободного программного обеспечения, лицензия GPLv3+</string>
