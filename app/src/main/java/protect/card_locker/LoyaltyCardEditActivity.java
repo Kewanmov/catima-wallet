@@ -245,6 +245,25 @@ public class LoyaltyCardEditActivity extends CatimaAppCompatActivity implements 
         viewModel.setHasChanged(true);
     }
 
+    private boolean headerColorChosenByUser = false;
+
+    private void applyHeaderColorFromFrontImage(Bitmap bitmap) {
+        LoyaltyCard card = viewModel.getLoyaltyCard();
+        if (headerColorChosenByUser || card.getImageThumbnail(this) != null) {
+            return;
+        }
+        Integer current = card.headerColor;
+        String store = card.store == null ? "" : card.store;
+        Integer catalogColor = StoreCatalog.colorFor(store);
+        boolean automatic = current == null
+                || current == LetterBitmap.Companion.getDefaultColor(this, store)
+                || (catalogColor != null && current.equals(catalogColor));
+        if (automatic) {
+            setLoyaltyCardHeaderColor(Utils.getHeaderColorFromImage(bitmap, Utils.getHeaderColor(this, card)));
+            generateIcon(store.trim());
+        }
+    }
+
     protected void setLoyaltyCardHeaderColor(@Nullable Integer headerColor) {
         viewModel.getLoyaltyCard().setHeaderColor(headerColor);
         updateEditPreview();
@@ -720,6 +739,7 @@ public class LoyaltyCardEditActivity extends CatimaAppCompatActivity implements 
                 if (bitmap != null) {
                     if (requestedFrontImage()) {
                         setCardImage(ImageLocationType.front, cardImageFront, Utils.resizeBitmap(bitmap, Utils.BITMAP_SIZE_BIG), true);
+                        applyHeaderColorFromFrontImage(bitmap);
                     } else if (requestedBackImage()) {
                         setCardImage(ImageLocationType.back, cardImageBack, Utils.resizeBitmap(bitmap, Utils.BITMAP_SIZE_BIG), true);
                     } else if (requestedIcon()) {
@@ -1386,6 +1406,7 @@ public class LoyaltyCardEditActivity extends CatimaAppCompatActivity implements 
     // We don't need to set or check the dialogId since it's only used for that single dialog
     @Override
     public void onColorSelected(int dialogId, int color) {
+        headerColorChosenByUser = true;
         // Save new colour
         setLoyaltyCardHeaderColor(color);
 
