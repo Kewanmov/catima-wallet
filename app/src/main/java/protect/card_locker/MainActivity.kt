@@ -737,6 +737,11 @@ class MainActivity : CatimaAppCompatActivity(), CardAdapterListener {
 
     override fun onCreateOptionsMenu(inputMenu: Menu): Boolean {
         menuInflater.inflate(R.menu.main_menu, inputMenu)
+        inputMenu.findItem(R.id.action_settings)?.let { settingsItem ->
+            settingsItem.actionView?.findViewById<View>(R.id.settings_button)?.setOnClickListener {
+                onOptionsItemSelected(settingsItem)
+            }
+        }
 
         displayCardSetupOptions(inputMenu, mLoyaltyCardCount > 0)
 

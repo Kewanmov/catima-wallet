@@ -39,6 +39,7 @@
         android:id="@+id/action_settings"
         android:title="@string/settings"
         android:icon="@drawable/ic_settings_24"
+        app:actionLayout="@layout/main_settings_button"
         app:showAsAction="always"/>
     <item
         android:id="@+id/action_about"
