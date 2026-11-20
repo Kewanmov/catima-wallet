@@ -10,7 +10,7 @@ Both multiplied by 1.25 to fit better
     android:orientation="vertical"
     android:gravity="center"
     android:id="@+id/item_container"
-    android:background="@drawable/round_outline"
+    android:background="@drawable/widget_card"
     android:clipToOutline="true">
 
     <FrameLayout
@@ -28,9 +28,12 @@ Both multiplied by 1.25 to fit better
             android:id="@+id/item_text"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            app:autoSizeMinTextSize="6sp"
+            android:padding="10dp"
+            android:textStyle="bold"
+            app:autoSizeMinTextSize="8sp"
+            app:autoSizeMaxTextSize="15sp"
             app:autoSizeTextType="uniform"
             android:layout_gravity="center|center"
-            android:gravity="center" />
+            android:gravity="top|start" />
     </FrameLayout>
 </FrameLayout>

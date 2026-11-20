@@ -16,4 +16,6 @@
     <color name="splash_bg_graphite">#1C1E22</color>
     <color name="splash_bg_oled">#000000</color>
     <color name="splash_bg_dynamic">@color/splash_bg_steel</color>
+    <color name="widget_surface">#17171B</color>
+    <color name="widget_text">#F2F2F4</color>
 </resources>

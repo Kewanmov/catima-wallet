@@ -3,7 +3,9 @@
     android:id="@+id/widget_layout"
     android:layout_width="wrap_content"
     android:layout_height="match_parent"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:background="@drawable/widget_background"
+    android:padding="10dp">
 
     <!-- android:columnWidth must be kept in sync with list_widget_item.xml -->
     <GridView
@@ -12,7 +14,7 @@
         android:layout_height="match_parent"
         android:numColumns="auto_fit"
         android:columnWidth="107dp"
-        android:verticalSpacing="4dp"
-        android:horizontalSpacing="4dp"
+        android:verticalSpacing="8dp"
+        android:horizontalSpacing="8dp"
         android:gravity="center"/>
 </LinearLayout>
