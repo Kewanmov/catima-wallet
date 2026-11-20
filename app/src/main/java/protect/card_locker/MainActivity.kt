@@ -1,5 +1,6 @@
 package protect.card_locker
 
+import androidx.core.app.ActivityOptionsCompat
 import android.app.SearchManager
 import android.content.DialogInterface
 import android.content.Intent
@@ -1065,9 +1066,16 @@ class MainActivity : CatimaAppCompatActivity(), CardAdapterListener {
 
                         putIntegerArrayList(LoyaltyCardViewActivity.BUNDLE_CARDLIST, cardList)
                     })
-                }
+                },
+                cardOpenAnimation(inputPosition)
             )
         }
+    }
+
+    private fun cardOpenAnimation(position: Int): Bundle? {
+        if (!Settings(this).animations) return null
+        val view = contentMainBinding.list.findViewHolderForAdapterPosition(position)?.itemView ?: return null
+        return ActivityOptionsCompat.makeScaleUpAnimation(view, 0, 0, view.width, view.height).toBundle()
     }
 
     private fun tabKey(tab: TabLayout.Tab): String = when (val tag = tab.tag) {

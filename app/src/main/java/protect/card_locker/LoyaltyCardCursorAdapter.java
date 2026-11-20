@@ -11,6 +11,7 @@ import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.HapticFeedbackConstants;
 import android.view.ViewOutlineProvider;
+import android.animation.AnimatorInflater;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -350,6 +351,9 @@ public class LoyaltyCardCursorAdapter extends BaseCursorAdapter<LoyaltyCardCurso
                     v.post(() -> updateTickPadding(v.getHeight())));
             mDefaultRowColor = mRow.getCardBackgroundColor();
             mDefaultRowElevation = mRow.getCardElevation();
+            if (new Settings(mContext).getAnimations()) {
+                mRow.setStateListAnimator(AnimatorInflater.loadStateListAnimator(mContext, R.animator.card_press));
+            }
             inputView.setOnLongClickListener(view -> {
                 inputListener.onRowClicked(getAdapterPosition());
                 inputView.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
