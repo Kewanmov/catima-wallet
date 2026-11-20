@@ -210,6 +210,12 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
         } else {
             binding.scalerGuideline.setGuidelinePercent(0.5f * scale);
         }
+
+        float maxHeight = format != null && format.isSquare() ? 0.55f : 0.4f;
+        androidx.constraintlayout.widget.ConstraintLayout.LayoutParams imageParams =
+                (androidx.constraintlayout.widget.ConstraintLayout.LayoutParams) binding.fullscreenImage.getLayoutParams();
+        imageParams.matchConstraintPercentHeight = Math.max(0.05f, maxHeight * scale);
+        binding.fullscreenImage.setLayoutParams(imageParams);
     }
 
     private void setScalerWidthGuideline(int zoomLevelWidth) {
