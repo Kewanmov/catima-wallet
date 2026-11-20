@@ -78,6 +78,10 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
 
     LoyaltyCard loyaltyCard;
     private android.graphics.drawable.Drawable rootBackgroundBeforeFullscreen;
+    private boolean rootBackgroundSaved = false;
+    private int statusBarColorBeforeFullscreen;
+    private int cutoutModeBeforeFullscreen;
+    private boolean cutoutModeSaved = false;
     List<Group> loyaltyCardGroups;
     boolean rotationEnabled;
     SQLiteDatabase database;
@@ -1164,10 +1168,14 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
             binding.container.setVisibility(View.GONE);
             binding.fullscreenLayout.setVisibility(View.VISIBLE);
             binding.fullscreenNumber.setText(loyaltyCard.cardId);
-            if (rootBackgroundBeforeFullscreen == null) {
-                rootBackgroundBeforeFullscreen = binding.getRoot().getBackground();
+            if (!rootBackgroundSaved) {
+                rootBackgroundBeforeFullscreen = findViewById(android.R.id.content).getBackground();
+                statusBarColorBeforeFullscreen = getWindow().getStatusBarColor();
+                rootBackgroundSaved = true;
             }
-            binding.getRoot().setBackgroundColor(Color.WHITE);
+            findViewById(android.R.id.content).setBackground(new android.graphics.drawable.ColorDrawable(Color.WHITE));
+            getWindow().setStatusBarColor(Color.WHITE);
+            binding.appBarLayout.setVisibility(View.GONE);
             // Square barcodes resize uniformly, and Data Matrix behaves similarly, so width-only scaling adds no value.
             binding.setWidthLayout.setVisibility(
                     format == null || format.isSquare() || format.format() == com.google.zxing.BarcodeFormat.DATA_MATRIX
@@ -1186,10 +1194,13 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
             barcodeRenderTarget = binding.mainImage;
             binding.container.setVisibility(View.VISIBLE);
             binding.fullscreenLayout.setVisibility(View.GONE);
-            if (rootBackgroundBeforeFullscreen != null) {
-                binding.getRoot().setBackground(rootBackgroundBeforeFullscreen);
+            if (rootBackgroundSaved) {
+                findViewById(android.R.id.content).setBackground(rootBackgroundBeforeFullscreen);
+                getWindow().setStatusBarColor(statusBarColorBeforeFullscreen);
                 rootBackgroundBeforeFullscreen = null;
+                rootBackgroundSaved = false;
             }
+            binding.appBarLayout.setVisibility(View.VISIBLE);
             renderCurrentMainImage(true);
 
             if (actionBar != null) {
@@ -1206,6 +1217,16 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
         Window window = getWindow();
         if (window == null) {
             return;
+        }
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            WindowManager.LayoutParams attributes = window.getAttributes();
+            if (!cutoutModeSaved) {
+                cutoutModeBeforeFullscreen = attributes.layoutInDisplayCutoutMode;
+                cutoutModeSaved = true;
+            }
+            attributes.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+            window.setAttributes(attributes);
         }
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
@@ -1230,6 +1251,13 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
         Window window = getWindow();
         if (window == null) {
             return;
+        }
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && cutoutModeSaved) {
+            WindowManager.LayoutParams attributes = window.getAttributes();
+            attributes.layoutInDisplayCutoutMode = cutoutModeBeforeFullscreen;
+            window.setAttributes(attributes);
+            cutoutModeSaved = false;
         }
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
