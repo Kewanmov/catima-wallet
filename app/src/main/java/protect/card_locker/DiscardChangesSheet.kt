@@ -4,6 +4,8 @@ import android.app.Activity
 import android.graphics.Color
 import android.os.Build
 import android.view.View
+import android.widget.Button
+import android.widget.TextView
 import androidx.core.view.WindowInsetsControllerCompat
 import com.google.android.material.bottomsheet.BottomSheetDialog
 
@@ -19,6 +21,36 @@ object DiscardChangesSheet {
         content.findViewById<View>(R.id.discard_sheet_leave).setOnClickListener {
             sheet.dismiss()
             onLeave.run()
+        }
+        sheet.setContentView(content)
+        drawBehindNavigationBar(sheet)
+        return sheet
+    }
+
+    fun confirm(
+        activity: Activity,
+        title: Int,
+        message: Int,
+        confirmText: Int,
+        onConfirm: Runnable
+    ): BottomSheetDialog {
+        val sheet = BottomSheetDialog(activity)
+        val content = activity.layoutInflater.inflate(R.layout.discard_changes_sheet, null)
+        content.findViewById<TextView>(R.id.discard_sheet_title).apply {
+            setText(title)
+            visibility = View.VISIBLE
+        }
+        content.findViewById<TextView>(R.id.discard_sheet_message).setText(message)
+        content.findViewById<Button>(R.id.discard_sheet_save).apply {
+            setText(confirmText)
+            setOnClickListener {
+                sheet.dismiss()
+                onConfirm.run()
+            }
+        }
+        content.findViewById<Button>(R.id.discard_sheet_leave).apply {
+            setText(R.string.cancel)
+            setOnClickListener { sheet.dismiss() }
         }
         sheet.setContentView(content)
         drawBehindNavigationBar(sheet)

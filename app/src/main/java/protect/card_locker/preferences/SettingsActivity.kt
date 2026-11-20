@@ -1,5 +1,6 @@
 package protect.card_locker.preferences
 
+import protect.card_locker.DiscardChangesSheet
 import android.annotation.SuppressLint
 import android.bluetooth.BluetoothDevice
 import android.bluetooth.BluetoothManager
@@ -214,10 +215,12 @@ class SettingsActivity : CatimaAppCompatActivity(), ColorPickerDialogListener {
 
         private fun setupResetAppearance() {
             findPreference<Preference>("settings_reset_appearance")?.setOnPreferenceClickListener {
-                MaterialAlertDialogBuilder(requireContext())
-                    .setTitle(R.string.settings_reset_appearance_title)
-                    .setMessage(R.string.settings_reset_appearance_message)
-                    .setPositiveButton(R.string.settings_reset) { _, _ ->
+                DiscardChangesSheet.confirm(
+                    requireActivity(),
+                    R.string.settings_reset_appearance_title,
+                    R.string.settings_reset_appearance_message,
+                    R.string.settings_reset
+                ) {
                         val keys = listOf(
                             R.string.settings_key_theme,
                             R.string.settings_key_oled_dark,
@@ -248,9 +251,7 @@ class SettingsActivity : CatimaAppCompatActivity(), ColorPickerDialogListener {
                         editor.apply()
                         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
                         refreshActivity()
-                    }
-                    .setNegativeButton(R.string.cancel, null)
-                    .show()
+                }.show()
                 true
             }
         }
