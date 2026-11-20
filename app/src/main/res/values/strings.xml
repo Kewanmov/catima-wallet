@@ -344,7 +344,7 @@
     <string name="unarchive">Unarchive</string>
     <string name="archived">Card archived</string>
     <string name="unarchived">Card unarchived</string>
-    <string name="overflowMenu" translatable="false">Overflow menu</string>
+    <string name="overflowMenu">More options</string>
     <string name="failedLaunchingPhotoPicker">Couldn\'t find a supported image picker</string>
     <plurals name="groupCardCountWithArchived">
         <item quantity="one"><xliff:g>%1$d</xliff:g> card (<xliff:g id="archivedCount">%2$d</xliff:g> archived)</item>
@@ -515,7 +515,7 @@
     <string name="settings_card_pattern_lines">Lines</string>
     <string name="settings_card_pattern_waves">Waves</string>
     <string name="card_view_archived_notice">This card is archived and is hidden from the main list.</string>
-    <string name="card_view_archived_notice_shown">This card is archived.</string>
+    <string name="card_view_archived_notice_shown">This card is archived</string>
     <string name="card_view_restore">Restore</string>
     <string name="card_view_expired_notice">This card expired: <xliff:g>%s</xliff:g></string>
     <string name="card_view_valid_until">Valid until</string>

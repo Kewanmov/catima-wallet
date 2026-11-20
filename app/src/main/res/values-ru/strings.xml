@@ -430,7 +430,7 @@
     <string name="settings_card_pattern_lines">Линии</string>
     <string name="settings_card_pattern_waves">Волны</string>
     <string name="card_view_archived_notice">Карта в архиве и не показывается в общем списке.</string>
-    <string name="card_view_archived_notice_shown">Карта в архиве.</string>
+    <string name="card_view_archived_notice_shown">Карта в архиве</string>
     <string name="card_view_restore">Вернуть</string>
     <string name="card_view_expired_notice">Срок действия карты истёк: <xliff:g>%s</xliff:g></string>
     <string name="card_view_valid_until">Действует до</string>
@@ -451,7 +451,7 @@
         <item>Аптека</item>
     </string-array>
     <string name="edit_section_store">Магазин</string>
-    <string name="edit_section_barcode">Штрихкод</string>
+    <string name="edit_section_barcode">Штрих-код</string>
     <string name="edit_section_balance">Баланс и сроки</string>
     <string name="edit_section_photos">Фото сторон</string>
     <string name="reorder_cards">Порядок карт</string>
@@ -462,7 +462,8 @@
     <string name="sort_by_custom">Свой порядок</string>
     <string name="clear_search">Очистить поиск</string>
     <string name="add_card_title">Новая карта</string>
-    <string name="scan_hint">Наведите камеру на штрихкод карты</string>
+    <string name="overflowMenu">Ещё</string>
+    <string name="scan_hint">Наведите камеру на штрих-код карты</string>
     <string name="scan_option_image">Из картинки</string>
     <string name="scan_option_pdf">Из PDF</string>
     <string name="scan_option_manual">Ввести вручную</string>
