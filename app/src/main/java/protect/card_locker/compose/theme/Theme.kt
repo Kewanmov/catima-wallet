@@ -149,7 +149,7 @@ fun CatimaTheme(content: @Composable () -> Unit) {
     )
 
     if (settings.oledDark) {
-        darkTheme = darkTheme.copy(background = Color.Black, surface = Color.Black)
+        darkTheme = darkTheme.copy(background = Color.Black, surface = Color(0xFF141417))
     }
 
     val colorScheme = when (settings.theme) {
