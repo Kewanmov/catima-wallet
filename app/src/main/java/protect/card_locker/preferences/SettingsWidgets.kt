@@ -288,6 +288,9 @@ class ResetAppearancePreference(context: Context, attrs: AttributeSet?) : Prefer
         holder.itemView.background = null
         holder.findViewById(android.R.id.title)?.visibility = View.GONE
         holder.findViewById(android.R.id.summary)?.visibility = View.GONE
+        holder.itemView.setOnClickListener(null)
+        holder.itemView.isClickable = false
+        holder.itemView.isFocusable = false
         val button = holder.findViewById(R.id.reset_button)
         button.setOnClickListener { performClick() }
     }
