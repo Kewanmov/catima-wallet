@@ -503,4 +503,6 @@
     <string name="undo_cards_unstarred">Убрано из избранного: %1$d</string>
     <string name="discard_changes_message">Изменения не сохранены. Выйти без сохранения?</string>
     <string name="discard_changes_leave">Выйти без сохранения</string>
+    <string name="card_id_sheet_copy">Копировать</string>
+    <string name="card_id_sheet_close">Закрыть</string>
 </resources>

@@ -587,4 +587,6 @@
     <string name="undo_cards_unstarred">Removed from favorites: %1$d</string>
     <string name="discard_changes_message">Changes are not saved. Leave without saving?</string>
     <string name="discard_changes_leave">Leave without saving</string>
+    <string name="card_id_sheet_copy">Copy</string>
+    <string name="card_id_sheet_close">Close</string>
 </resources>

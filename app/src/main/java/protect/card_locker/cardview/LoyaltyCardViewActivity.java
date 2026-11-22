@@ -777,20 +777,32 @@ public class LoyaltyCardViewActivity extends CatimaAppCompatActivity implements 
                 return;
             }
 
-            TextView cardIdView = new TextView(LoyaltyCardViewActivity.this);
-            cardIdView.setAutoLinkMask(Linkify.EMAIL_ADDRESSES | Linkify.PHONE_NUMBERS | Linkify.WEB_URLS);
+            com.google.android.material.bottomsheet.BottomSheetDialog sheet = new com.google.android.material.bottomsheet.BottomSheetDialog(LoyaltyCardViewActivity.this);
+            View content = getLayoutInflater().inflate(R.layout.discard_changes_sheet, null);
+            TextView title = content.findViewById(R.id.discard_sheet_title);
+            title.setText(R.string.cardId);
+            title.setVisibility(View.VISIBLE);
+            TextView cardIdView = content.findViewById(R.id.discard_sheet_message);
+            if (!loyaltyCard.cardId.matches("[0-9 -]+")) {
+                cardIdView.setAutoLinkMask(Linkify.EMAIL_ADDRESSES | Linkify.PHONE_NUMBERS | Linkify.WEB_URLS);
+            }
             cardIdView.setText(loyaltyCard.cardId);
             cardIdView.setTextIsSelectable(true);
-            int contentPadding = getResources().getDimensionPixelSize(R.dimen.alert_dialog_content_padding);
-            cardIdView.setPadding(contentPadding, contentPadding / 2, contentPadding, 0);
-
-            AlertDialog.Builder builder = new MaterialAlertDialogBuilder(LoyaltyCardViewActivity.this);
-            builder.setTitle(R.string.cardId);
-            builder.setView(cardIdView);
-            builder.setPositiveButton(android.R.string.ok, (dialog, which) -> dialog.dismiss());
-            builder.setNeutralButton(R.string.copy_value, (dialog, which) -> copyCardIdToClipboard());
-            AlertDialog dialog = builder.create();
-            dialog.show();
+            cardIdView.setTextSize(22);
+            cardIdView.setFontFeatureSettings("tnum");
+            cardIdView.setPadding(0, getResources().getDimensionPixelSize(R.dimen.alert_dialog_content_padding) / 2, 0, 0);
+            TextView copy = content.findViewById(R.id.discard_sheet_save);
+            copy.setText(R.string.card_id_sheet_copy);
+            copy.setOnClickListener(b -> {
+                sheet.dismiss();
+                copyCardIdToClipboard();
+            });
+            TextView close = content.findViewById(R.id.discard_sheet_leave);
+            close.setText(R.string.card_id_sheet_close);
+            close.setOnClickListener(b -> sheet.dismiss());
+            sheet.setContentView(content);
+            protect.card_locker.DiscardChangesSheet.drawBehindNavigationBar(sheet);
+            sheet.show();
         });
         binding.mainImageDescription.setOnLongClickListener(view -> {
             if (!isShowingCardIdDescription()) {
