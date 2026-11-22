@@ -292,7 +292,7 @@ class ResetAppearancePreference(context: Context, attrs: AttributeSet?) : Prefer
         holder.itemView.isClickable = false
         holder.itemView.isFocusable = false
         val button = holder.findViewById(R.id.reset_button)
-        button.setOnClickListener { performClick() }
+        button.setOnClickListener { onPreferenceClickListener?.onPreferenceClick(this) }
     }
 }
 
