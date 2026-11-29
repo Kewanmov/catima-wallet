@@ -105,7 +105,7 @@ fun AboutScreenContent(
                     content.versionHistory,
                     modifier = Modifier.testTag("card_version_history"),
                     icon = Icons.Filled.DateRange,
-                    onClickUrl = "https://catima.app/changelog/"
+                    onClickUrl = stringResource(R.string.fork_repository_url) + "/releases"
                 )
                 CatimaAboutSection(
                     stringResource(R.string.credits),
@@ -152,7 +152,7 @@ fun AboutScreenContent(
                     stringResource(R.string.on_github),
                     modifier = Modifier.testTag("card_source_github"),
                     icon = Icons.Filled.Build,
-                    onClickUrl = "https://github.com/CatimaLoyalty/Android/"
+                    onClickUrl = stringResource(R.string.fork_repository_url)
                 )
                 CatimaAboutSection(
                     stringResource(R.string.privacy_policy),
@@ -195,7 +195,7 @@ fun AboutScreenContent(
                     stringResource(R.string.on_github),
                     modifier = Modifier.testTag("card_report_error"),
                     icon = Icons.Filled.Warning,
-                    onClickUrl = "https://github.com/CatimaLoyalty/Android/issues"
+                    onClickUrl = stringResource(R.string.fork_repository_url) + "/issues"
                 )
             }
         }
