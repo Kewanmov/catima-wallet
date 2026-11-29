@@ -11,6 +11,7 @@ import android.graphics.PixelFormat
 import android.graphics.drawable.Drawable
 import android.net.Uri
 import androidx.core.graphics.ColorUtils
+import androidx.exifinterface.media.ExifInterface
 import java.io.File
 import java.io.FileOutputStream
 import kotlin.math.max
@@ -26,16 +27,20 @@ object AppBackgroundPhoto {
         val metrics = context.resources.displayMetrics
         val target = max(metrics.widthPixels, metrics.heightPixels)
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-        context.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) } ?: return false
+        val stream = context.contentResolver.openInputStream(uri) ?: return false
+        stream.use { BitmapFactory.decodeStream(it, null, bounds) }
         if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return false
         var sample = 1
         while (max(bounds.outWidth, bounds.outHeight) / (sample * 2) >= target) {
             sample *= 2
         }
-        val bitmap = context.contentResolver.openInputStream(uri)?.use {
+        val decoded = context.contentResolver.openInputStream(uri)?.use {
             BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = sample })
         } ?: return false
+        val exif = context.contentResolver.openInputStream(uri)?.use { ExifInterface(it) }
+        val bitmap = if (exif != null) Utils.rotateBitmap(decoded, exif) else decoded
         FileOutputStream(file(context)).use { bitmap.compress(Bitmap.CompressFormat.JPEG, 90, it) }
+        if (bitmap !== decoded) decoded.recycle()
         bitmap.recycle()
         return true
     }
