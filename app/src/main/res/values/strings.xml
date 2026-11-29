@@ -173,6 +173,7 @@
     <string name="intent_import_card_from_url_share_text">I want to share a card with you</string>
     <string name="intent_import_card_from_url_host_catima_app" translatable="false">catima.app</string>
     <string name="intent_import_card_from_url_path_prefix_catima_app" translatable="false">/share</string>
+    <string name="fork_repository_url" translatable="false">https://github.com/Kewanmov/catima-wallet</string>
     <string name="intent_import_card_from_url_host_thelastproject" translatable="false">thelastproject.github.io</string>
     <string name="intent_import_card_from_url_path_prefix_thelastproject" translatable="false">/Catima/share</string>
     <string name="intent_import_card_from_url_host_brarcher" translatable="false">brarcher.github.io</string>
@@ -475,6 +476,7 @@
     <string name="acra_catima_has_crashed">We\'re sorry, but <xliff:g id="app_name">%s</xliff:g> has crashed. Please help us fix this issue by sending us an error report.</string>
     <string name="acra_explain_crash">If possible, please add more details on what you were doing here:</string>
     <string name="acra_crash_email_subject"><xliff:g id="app_name">%s</xliff:g> crash report</string>
+    <string name="acra_github_hint">The report will open as a new GitHub issue. You can review it before submitting.</string>
     <string name="pref_enable_acra">Ask to send crash reports</string>
     <string name="pref_enable_acra_summary">When enabled, you will be asked to report a crash when it happens. Crash reports are never sent automatically.</string>
     <string name="copy_value">Copy value</string>
